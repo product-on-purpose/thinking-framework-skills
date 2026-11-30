@@ -117,7 +117,7 @@ skills/<name>/
   skill.meta.yml        # rich sidecar (governance, taxonomy, relationships) - draft
 ```
 
-[The authoring contract](docs/reference/authoring-contract.md) maps each of these files, and the other things you author, to the place its rules live and the gate layer that enforces them. Nothing in the gate checks that `references/` and `evidence/` exist, so create all three files for every framework skill.
+[The authoring contract](docs/reference/authoring-contract.md) maps each of these files, and the other things you author, to the place its rules live and the gate layer that enforces them. The gate checks that all three files exist for every skill: `check-registry.mjs` section 3 (referential integrity) requires `references/TEMPLATE.md`, `references/EXAMPLE.md` and `evidence/dossier.md` in every `skills/think-*/` directory. The one exemption is `think-research-framework`, a dispatcher with no artifact or evidence of its own. Create all three files for every framework skill.
 
 ## Conventions
 

@@ -25,7 +25,8 @@
 //   3. Referential - shipped <-> skills/think-<slug>/ (both ways, advisor exempt);
 //                  recipe -> _workflows/think-<slug>.md; foldInto -> a shipped slug;
 //                  family in the families list; dossierPath (!= pending) resolves;
-//                  source URLs well-formed.
+//                  source URLs well-formed; every skills/think-*/ dir has references/TEMPLATE.md,
+//                  references/EXAMPLE.md and evidence/dossier.md (think-research-framework exempt).
 //   4. Completeness - no orphan frameworks/<slug>/dossier.md without an entry.
 //   5. IP lint   - branded -> non-empty attribution + trademark (SP9 enforcement).
 //   6. Eval coupling - every shipped entry's evalCases file exists, is a well-formed
@@ -71,6 +72,7 @@ import { checkTierConsistency } from './lib/tier-lib.mjs';
 import { checkWorkflowMirror, checkWorkflowEntryShape, isWorkflowFile, workflowName } from './lib/workflow-mirror-lib.mjs';
 import { checkManifestRoster, plainScalar } from './lib/manifest-roster-lib.mjs';
 import { frontmatterBlock } from './lib/recipe-command-lib.mjs';
+import { checkSkillFiles } from './lib/skill-files-lib.mjs';
 import { findConfirmNotes, checkReviewedRow, compareToBaseline } from './lib/confirm-notes-lib.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -169,6 +171,10 @@ for (const dir of readdirSync(resolve(ROOT, 'skills'))) {
   const slug = dir.replace(/^think-/, '');
   if (!shipped.has(slug)) fail(`ref: skills/${dir}/ has no matching shipped registry entry (slug "${slug}").`);
 }
+
+// every skill dir (framework and meta-skill alike) carries the three anatomy files;
+// think-research-framework, the dispatcher, is the single exemption (see skill-files-lib.mjs)
+for (const p of checkSkillFiles(readdirSync(resolve(ROOT, 'skills')), (rel) => existsSync(resolve(ROOT, rel)))) fail(p);
 
 // --- 4. Completeness: no orphan dossier without an entry --------------------
 const frameworksDir = resolve(ROOT, 'frameworks');

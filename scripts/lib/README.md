@@ -27,6 +27,7 @@ The shared library the check and generator scripts in [`../`](../README.md) impo
 - `research-appendix-lib.mjs` - the pure renderer behind `research-appendix.mjs`: lists every registry method, grouped by family, with its aliases and disposition.
 - `route-parity-lib.mjs` - the comparison between a committed route baseline (`route-manifest.txt`) and a freshly built site: what was removed (a failure) and what was added (allowed).
 - `selection-lib.mjs` - the pure rules behind the skill-selection behavioral eval: builds the installed roster an agent actually sees and resolves a case against it.
+- `skill-files-lib.mjs` - checks that every skill directory has `references/TEMPLATE.md`, `references/EXAMPLE.md` and `evidence/dossier.md`, with `think-research-framework` exempt.
 - `tier-claim-lib.mjs` - keeps the published conformance tier, medal, and declared Standard version honest against `library.json` everywhere they are asserted in prose.
 - `tier-lib.mjs` - ties a skill's three evidence-tier surfaces together: the `## Evidence` prose, the frontmatter `evidence-tier`, and `frameworks/registry.mjs`.
 - `toolkit-pin-lib.mjs` - recovers which `agent-skills-toolkit` commit this repo grades against, by scanning `.github/workflows/ci.yml`'s checkout step.
