@@ -8,16 +8,16 @@ Curated, user-facing highlights per release. For the full technical history, see
 
 ### For everyone
 
-- **Check a causal claim before you trust it.** `think-causal-dag-adjustment-check` draws the causal graph you state and says what a comparison must adjust for and what it must not. It never invents an arrow and never computes an effect.
-- **List what you want before you list options.** `think-objectives-first-alternative-generation` challenges your objectives for completeness, then generates alternatives from each one on its own. It hands the comparison to the option review.
-- **Check a draft's facts without its influence.** `think-draft-blind-verification` asks one open question per factual claim and answers it in a fresh context that never saw the draft. An agreement reads "not contradicted", never "confirmed".
+- **Check a causal claim before you trust it (tier P, practitioner).** `think-causal-dag-adjustment-check` draws the causal graph you state and says what a comparison must adjust for and what it must not. It never invents an arrow and never computes an effect.
+- **List what you want before you list options (tier P, practitioner).** `think-objectives-first-alternative-generation` challenges your objectives for completeness, then generates alternatives from each one on its own. It hands the comparison to the option review.
+- **Check a draft's facts without its influence (tier C, conceptual: no study tests it on people).** `think-draft-blind-verification` asks one open question per factual claim and answers it in a fresh context that never saw the draft. An agreement reads "not contradicted", never "confirmed".
 - **The new skills were measured.** In the routing eval, all 20 of their should-fire situations went to the right skill, and none of their 22 should-not-fire situations was grabbed. Their artifacts passed 44 of 47 output checks.
-- **The trust page is re-measured.** Routing across all 66 skills scored 396 of 396, with zero false fires on 401 anti-cases, and the page says which figures are open-book.
+- **The trust page is re-measured.** Routing across all 66 skills scored 396 of 396, with zero false fires on 401 anti-cases. That false-fire figure is open-book, because the catalog the routers read lists those cases as anti-triggers, and the page explains the closed-book check.
 
 ### For builders and contributors
 
-- **The eval can split what `none` means.** A separate answer-key file classifies each "names no tool" case as no-tool or as a category of tool, and it is rescoring only. It ships empty, and the maintainer classifies.
-- **Ten wave-4 fold rows are vetted and staged,** with their decisions left to the maintainer.
+- **The eval can split what `none` means.** `none` is the answer key's entry for a should-not-fire case that names no better tool. A separate answer-key file classifies each such case as no-tool or as a category of tool, and it is rescoring only. It ships empty, and the maintainer classifies.
+- **Ten wave-4 fold rows are vetted and staged,** with their decisions left to the maintainer. A fold row is a researched method that would merge into an existing skill rather than ship as its own.
 - **Two eval tools are fixed.** The skill-selection scorecard no longer mislabels a run note or claims context a run did not have. The coverage probe reads a roster's ids.
 
 ## v0.22.0
