@@ -1,0 +1,4 @@
+{
+  "about": "The maintainer's classification of anti cases whose key reads expected none: either no tool fits and the router should decline (no-tool), or the bullet names a category so the listed tools are right answers (category). It lives outside skills/ because gen-recommendable copies the Should NOT trigger bullets into the router corpus, so editing a bullet would move what the routers read. The maintainer fills entries in; an agent must not.",
+  "entries": []
+}

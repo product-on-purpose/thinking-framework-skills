@@ -12,6 +12,7 @@
 //               The scoped stamping matters: finalize's default walks the 63 registry
 //               frameworks, so finalizing a meta-skill run through it would re-date 63
 //               sidecars the run never looked at.
+//               When the cases file carries the `none` split, it records noneSplitSha too.
 // used-by:      run by hand after the skill-selection workflow; see scripts/eval/README.md
 //
 // The sibling of finalize.mjs for the roster corpus. It deliberately REUSES
@@ -77,6 +78,8 @@ const roster = buildRoster(JSON.parse(readFileSync(join(ROOT, 'manifest.generate
 const collisionSet = new Set(roster.collisions);
 const picks = tallyCommandPicks(cases, routes, collisionSet);
 const gateCases = cases.filter((c) => c.type === 'gate');
+// The `none` split: when extract-cases.mjs annotated the key, record the split file's sha.
+const noneSplitSha = casesDoc.summary?.noneSplit?.sha;
 
 const provenance = {
   model,
@@ -88,6 +91,8 @@ const provenance = {
   gateExcluded: gateCases.length,
   commandPicks: { onTrigger: picks.onTrigger, onAnti: picks.onAnti, total: picks.total, collisionNormalized: picks.normalized },
 };
+
+if (noneSplitSha && cases.some((c) => c.noneMeaning)) provenance.noneSplitSha = noneSplitSha;
 
 // A scorecard that was re-scored from stored routes rather than produced by a fresh run has to
 // say so ON ITS FACE, or the date at the top silently claims more than the artifact earned.

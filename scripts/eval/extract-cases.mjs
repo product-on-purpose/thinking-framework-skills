@@ -7,15 +7,16 @@
 // what-it-does: turns each "Should trigger" bullet into a trigger case (expected =
 //               the authoring skill), resolves each "Should NOT trigger" bullet's
 //               named alternative (or "none") against the chosen corpus, and emits
-//               [gate] bullets as excluded-from-scoring gate cases. Prints
-//               { summary, cases } as JSON to stdout.
+//               [gate] bullets as excluded-from-scoring gate cases, then annotates
+//               `none` anti cases from scripts/eval/none-split.json when it has entries.
+//               Prints { summary, cases } as JSON to stdout.
 // why:          router agents must judge cases BLIND, never knowing which skill
 //               authored one, so the score reflects the catalog's discriminability
 //               and not an agent defending itself. This file is the one place that
 //               resolves the answer key, so the blind copies handed to routers can
 //               never see it.
 // used-by:      run manually per scripts/eval/README.md (`node scripts/eval/extract-cases.mjs`
-//               [--roster] [slugs...]); its output feeds route.workflow.mjs /
+//               [--roster] [--none-split <path> | --no-none-split] [slugs...]); its output feeds route.workflow.mjs /
 //               skill-selection.workflow.mjs (the blind prompts) and score.mjs /
 //               finalize.mjs (the answer key).
 // =============================================================================
@@ -45,12 +46,17 @@
 //   node scripts/eval/extract-cases.mjs slugA slugB ...        # a subset (the pilot)
 //   node scripts/eval/extract-cases.mjs --roster               # every skill, roster corpus
 //   node scripts/eval/extract-cases.mjs --roster slugA slugB   # a subset, roster corpus
-// Prints a JSON object { cases: [...], summary } to stdout.
+//   node scripts/eval/extract-cases.mjs --none-split <path>    # use a draft split file
+//   node scripts/eval/extract-cases.mjs --no-none-split        # ignore the split file
+// Prints a JSON object { cases: [...], summary } to stdout. A stale split entry (one that matches
+// no case) is printed to stderr and the run exits 1, so a stale entry cannot pass quietly.
 
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildRoster, resolveExpected, resolveAccepted } from '../lib/selection-lib.mjs';
+import { applyNoneSplit, validateNoneSplit } from '../lib/none-split-lib.mjs';
+import { casesFingerprint } from '../lib/fingerprint-lib.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..');
@@ -58,7 +64,11 @@ const reg = (await import('file://' + join(ROOT, 'frameworks', 'registry.mjs').r
 
 const argv = process.argv.slice(2);
 const useRoster = argv.includes('--roster');
-const want = argv.filter((a) => !a.startsWith('--'));
+const splitFlagAt = argv.indexOf('--none-split');
+const splitPath = splitFlagAt === -1 ? null : argv[splitFlagAt + 1];
+if (splitFlagAt !== -1 && (!splitPath || splitPath.startsWith('--'))) { console.error('extract-cases: --none-split needs a path'); process.exit(2); }
+const skipSplit = argv.includes('--no-none-split');
+const want = argv.filter((a, i) => !a.startsWith('--') && !(splitFlagAt !== -1 && i === splitFlagAt + 1));
 
 const shippedSlugs = reg.frameworks.filter((f) => f.status === 'shipped').map((f) => f.slug);
 
@@ -129,6 +139,26 @@ for (const slug of slugs) {
   }
 }
 
+// The `none` split (scripts/eval/none-split.json): a maintainer-owned file saying what `none` means
+// for specific anti cases. Absent file = no entries. With no entries nothing below changes, so the
+// output stays byte-identical to what it was before the split existed.
+let annotated = cases, noneSplit = null, staleSplit = [];
+if (!skipSplit) {
+  const file = splitPath ? resolve(splitPath) : join(HERE, 'none-split.json');
+  if (existsSync(file)) {
+    const text = readFileSync(file, 'utf8');
+    let doc;
+    try { doc = JSON.parse(text); validateNoneSplit(doc); } catch (err) { console.error(`extract-cases: ${file}: ${err.message}`); process.exit(1); }
+    if (doc.entries.length) {
+      const r = applyNoneSplit(cases, doc, corpus);
+      annotated = r.cases;
+      staleSplit = r.unmatched;
+      noneSplit = { applied: r.applied.length, unmatched: r.unmatched.length, dropped: r.dropped.length, outOfScope: r.outOfScope, sha: casesFingerprint(text) };
+    }
+  }
+}
+for (const u of staleSplit) console.error(`extract-cases: stale none-split entry (${u.entry.skill}): ${u.reason}: "${u.entry.prompt}"`);
+
 const summary = {
   corpus: useRoster ? 'roster' : 'frameworks',
   skills: Object.keys(perSkill).length,
@@ -141,4 +171,6 @@ const summary = {
   perSkill,
 };
 if (rosterMeta) summary.roster = rosterMeta;
-process.stdout.write(JSON.stringify({ summary, cases }, null, 2) + '\n');
+if (noneSplit) summary.noneSplit = noneSplit;
+if (staleSplit.length) process.exit(1);
+process.stdout.write(JSON.stringify({ summary, cases: annotated }, null, 2) + '\n');

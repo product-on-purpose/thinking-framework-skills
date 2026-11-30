@@ -18,6 +18,7 @@ The shared library the check and generator scripts in [`../`](../README.md) impo
 - `eval-results-lib.mjs` - the pure validation rules over `docs/internal/eval-results/`: `.md`/`.json` pairing, plus whether a scorecard overclaims what the skill sidecars record.
 - `example-coverage-lib.mjs` - the set arithmetic behind "every newly shipped skill ships a worked example": given shipped slugs, referenced slugs, and the grandfathered baseline, returns what is uncovered and what fails.
 - `fingerprint-lib.mjs` - the pure functions recording which case set and which model produced a scorecard: fingerprints a skill's `eval/cases.md` (sha256, LF-normalized, first 12 hex) and builds run provenance.
+- `none-split-lib.mjs` - the validator and applier for `scripts/eval/none-split.json`, the maintainer's file saying whether an `expected: none` anti case means "no tool fits" or "a category, so listed tools are right"; annotates copies of cases and reports unmatched, dropped and out-of-scope entries.
 - `lifecycle-lib.mjs` - the rules deciding whether one `skill.meta.yml` tells the truth about that skill's lifecycle and measurement state.
 - `manifest-roster-lib.mjs` - the local, semantic half of the `manifest.generated.json` drift guard: checks `library.json`'s name/version/tier/standard and every on-disk skill and command still matches.
 - `mermaid-lint.mjs` - the zero-dependency structural validator for mermaid code blocks: an unclosed fence, an empty block, or an unrecognized diagram type, without a full semantic parse.

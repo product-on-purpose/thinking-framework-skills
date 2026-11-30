@@ -203,3 +203,56 @@ test('scoreTrigger: a widened key credits any accepted alternative, and only tho
   assert.equal(json.totals.antiRightAlt, 1, 'only the widened case with an accepted pick is credited');
   assert.equal(json.perSkill.swot.miss[0].want, 'red-team-light or premortem');
 });
+
+// --- the `none` split (scripts/eval/none-split.json) ----------------------------------
+// With no annotated case, scoring is byte-identical to before. With annotated cases it scores
+// them and changes no other figure.
+
+const SPLIT_CASES = [
+  { id: 'c1', prompt: 'notool-ok', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'no-tool' },
+  { id: 'c2', prompt: 'notool-bad', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'no-tool' },
+  { id: 'c3', prompt: 'cat-ok', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'category', noneAccept: ['woop', 'command:x'] },
+  { id: 'c4', prompt: 'cat-bad', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'category', noneAccept: ['woop'] },
+  { id: 'c5', prompt: 'plain-other', expected: 'none', type: 'anti', source: 'premortem' },
+  { id: 'c6', prompt: 'notool-fired', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'no-tool' },
+];
+const SPLIT_ROUTES = { routes: [
+  { id: 'c1', top1: 'none', top3: [] },
+  { id: 'c2', top1: 'swot', top3: [] },
+  { id: 'c3', top1: 'command:x', top3: [] },
+  { id: 'c4', top1: 'swot', top3: [] },
+  { id: 'c5', top1: 'swot', top3: [] },
+  { id: 'c6', top1: 'premortem', top3: [] },
+] };
+const strip = (cs) => cs.map(({ noneMeaning, noneAccept, ...rest }) => rest);
+
+test('scoreTrigger: with no annotated case, output carries no split keys or lines', () => {
+  const { md, json } = scoreTrigger(strip(SPLIT_CASES), SPLIT_ROUTES);
+  for (const k of ['noneNoTool', 'noneNoToolHit', 'noneCategory', 'noneCategoryHit']) assert.ok(!(k in json.totals), k);
+  for (const k of ['noneNoTool', 'noneNoToolHit', 'noneNoToolMiss', 'noneCategory', 'noneCategoryHit', 'noneCategoryMiss']) assert.ok(!(k in json.perSkill.premortem), k);
+  assert.doesNotMatch(md, /none-split|maintainer classified|No-tool cases|Category cases/);
+  // The same fixtures the golden test already pins: stripping must be a no-op for them.
+  const g = scoreTrigger(readJson('trigger.cases.json').cases, readJson('trigger.routed.json'));
+  assert.ok(!JSON.stringify(g.json).includes('noneNoTool'));
+});
+
+test('scoreTrigger: annotated cases are scored, listed, and move no other figure', () => {
+  const plain = scoreTrigger(strip(SPLIT_CASES), SPLIT_ROUTES);
+  const split = scoreTrigger(SPLIT_CASES, SPLIT_ROUTES);
+  const t = split.json.totals;
+  assert.deepEqual([t.noneNoTool, t.noneNoToolHit, t.noneCategory, t.noneCategoryHit], [3, 1, 2, 1]);
+  for (const k of ['trigger', 'anti', 'antiNamed', 'antiNoFire', 'antiRightAlt', 'falseFires', 'antiNone', 'antiNoneDeclined', 'triggerTop1']) {
+    assert.equal(t[k], plain.json.totals[k], `${k} must not change`);
+  }
+  const p = split.json.perSkill.premortem;
+  assert.deepEqual(p.noneNoToolMiss.map((m) => m.id), ['c2', 'c6']);
+  assert.deepEqual(p.noneCategoryMiss.map((m) => m.id), ['c4']);
+  assert.equal(p.noneCategoryMiss[0].want, 'woop');
+  // Only the unclassified other-tool pick (c5) stays in the other-tool list.
+  assert.deepEqual(p.noneOther.map((w) => w.id), ['c5']);
+  assert.equal(t.antiNoneOtherPick, 1);
+  assert.match(split.md, /maintainer classified 5 in `scripts\/eval\/none-split\.json`/);
+  assert.match(split.md, /declined 33\.3%\*\* \(1\/3\)/);
+  assert.match(split.md, /accepted tool 50%\*\* \(1\/2\)/);
+  assert.match(split.md, /## Classified `none` cases the router missed/);
+});

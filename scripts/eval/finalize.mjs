@@ -14,6 +14,8 @@
 //               routing every commit through one function makes the pairing
 //               structurally impossible to drop (score-selection.mjs reuses
 //               buildArtifacts rather than re-implementing it, for the same reason).
+//               It also carries noneSplitSha (from the cases file's summary) into the trigger
+//               scorecard's provenance when the answer key was annotated by the `none` split.
 // used-by:      run manually per scripts/eval/README.md (`node scripts/eval/finalize.mjs
 //               <date> --trigger ... --output ...`); scripts/eval/score-selection.mjs
 //               (imports buildArtifacts); tests/finalize.test.mjs (imports
@@ -107,7 +109,15 @@ if (invokedDirectly) {
 
     const opts = { date, prefix };
     const trig = flag('--trigger');
-    if (trig) { const [routed, cases] = trig; opts.trigger = { routedRaw: readJson(routed), cases: readJson(cases).cases }; }
+    if (trig) {
+      const [routed, cases] = trig;
+      const casesDoc = readJson(cases);
+      opts.trigger = { routedRaw: readJson(routed), cases: casesDoc.cases };
+      // The `none` split (scripts/eval/none-split.json): record which version of the file annotated
+      // these cases, from the sha extract-cases.mjs put in its summary. Only when a case is annotated.
+      const splitSha = casesDoc.summary?.noneSplit?.sha;
+      if (splitSha && casesDoc.cases.some((c) => c.noneMeaning)) opts.trigger.provenance = { noneSplitSha: splitSha };
+    }
     const out = flag('--output');
     if (out) opts.output = { rawResults: readJson(out[0]) };
     const prov = flag('--provenance');
