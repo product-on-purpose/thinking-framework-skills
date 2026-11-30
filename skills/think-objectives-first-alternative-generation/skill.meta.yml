@@ -13,7 +13,7 @@ identity:
   display_name: Objectives-First Alternative Generation (objectives-to-alternatives sheet)
   version: 0.1.0
   status: active        # draft | experimental | active | deprecated | archived
-  maturity: alpha       # both eval stamps below are unmeasured; promote to measured only when both read measured-*
+  maturity: measured    # both halves measured 2026-11-30 on claude-opus-5-5: trigger 6/6 top-1 and 9/9 anti no-fire in the framework trigger eval; output 12/13 checks, the miss being the unasked grant amount (docs/internal/eval-results/2026-11-30-four-skills-output-eval.md)
 
 classification:
   primary_family: decision-and-option-evaluation
@@ -68,8 +68,8 @@ relationships:
   variants: []
 
 quality:
-  trigger_eval_status: not-run
-  output_eval_status: not-run
+  trigger_eval_status: measured-2026-11-30
+  output_eval_status: measured-2026-11-30
   known_failure_modes:
     - writing the decision maker's objectives for them, or generating from an unconfirmed agent suggestion
     - treating a means objective (a signup count) as an end, so alternatives come from the means

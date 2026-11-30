@@ -13,7 +13,7 @@ identity:
   display_name: Causal DAG Adjustment Check (causal adjustment audit)
   version: 0.1.0
   status: active        # draft | experimental | active | deprecated | archived
-  maturity: alpha       # both eval stamps below are unmeasured; promote to measured only when both read measured-*
+  maturity: measured    # both halves measured 2026-11-30 on claude-opus-5-5: trigger 7/7 top-1 and 7/7 anti no-fire in the framework trigger eval; output 16/16 checks (docs/internal/eval-results/2026-11-30-four-skills-output-eval.md)
 
 classification:
   primary_family: systems-and-consequences
@@ -65,8 +65,8 @@ relationships:
   variants: []
 
 quality:
-  trigger_eval_status: not-run
-  output_eval_status: not-run
+  trigger_eval_status: measured-2026-11-30
+  output_eval_status: measured-2026-11-30
   known_failure_modes:
     - inventing an arrow, or presenting a model-generated graph as a finding
     - adjusting for a mediator as if it were a confounder (in Ellison 2021, students misclassified mediators far more often than confounders, though competing exposures were misclassified more often still; the study measured classification, not adjustment)
