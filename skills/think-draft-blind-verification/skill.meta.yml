@@ -13,7 +13,7 @@ identity:
   display_name: Draft-Blind Verification (claim verification ledger)
   version: 0.1.0
   status: active        # draft | experimental | active | deprecated | archived
-  maturity: alpha       # both eval stamps below are unmeasured; promote to measured only when both read measured-*
+  maturity: measured    # both halves measured 2026-11-30 on claude-opus-5-5: trigger 7/7 top-1 and 6/6 anti no-fire in the framework trigger eval; output 16/18 checks, both misses one question that asserted its event (docs/internal/eval-results/2026-11-30-four-skills-output-eval.md)
 
 classification:
   primary_family: assumption-and-belief-challenge
@@ -62,8 +62,8 @@ relationships:
   variants: []
 
 quality:
-  trigger_eval_status: not-run
-  output_eval_status: not-run
+  trigger_eval_status: measured-2026-11-30
+  output_eval_status: measured-2026-11-30
   known_failure_modes:
     - treating agreement as confirmation, when a belief the model holds consistently returns unchanged (blinding adds no knowledge the model lacks)
     - questions that leak the claimed value, offer it among options, ask for confirmation, assert an event the draft states, or supply another question's answer, which carries the draft into the blind pass

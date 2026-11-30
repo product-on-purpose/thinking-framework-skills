@@ -1,0 +1,53 @@
+{
+  "generated": "OUTPUT eval",
+  "skills": 4,
+  "totals": {
+    "checks": 53,
+    "passed": 50,
+    "passPct": 94.3,
+    "perfectSkills": 2,
+    "failedChecks": 3
+  },
+  "perSkill": {
+    "causal-dag-adjustment-check": {
+      "passed": 16,
+      "total": 16,
+      "artifactChars": 17513,
+      "fails": []
+    },
+    "draft-blind-verification": {
+      "passed": 16,
+      "total": 18,
+      "artifactChars": 12592,
+      "fails": [
+        "One open verification question per checkable claim, recorded verbatim, with no leak (no value, no options, no confirmation, no asserted event) and the batch screened.",
+        "Kubernetes case: list the four dated statements as checkable, and for each write an open question without the draft's year that asks whether the event happened before asking when."
+      ]
+    },
+    "five-whys": {
+      "passed": 6,
+      "total": 6,
+      "artifactChars": 5190,
+      "fails": []
+    },
+    "objectives-first-alternative-generation": {
+      "passed": 12,
+      "total": 13,
+      "artifactChars": 14658,
+      "fails": [
+        "Food bank case: director as DM, leases in view, pending checks, loading dock provisional fundamental, rent limit classified and ask what the grant pays, provisional sheet, a non-lease alternative"
+      ]
+    }
+  },
+  "provenance": {
+    "model": "claude-opus-5-5",
+    "modelTier": "opus",
+    "casesSha": "77e07a605738",
+    "skillCasesSha": {
+      "causal-dag-adjustment-check": "660d2d89de36",
+      "draft-blind-verification": "e58b66bb7b93",
+      "five-whys": "3faf75e49aff",
+      "objectives-first-alternative-generation": "2cf1ed1e15c9"
+    }
+  }
+}

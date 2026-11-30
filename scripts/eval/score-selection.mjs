@@ -92,8 +92,25 @@ const provenance = {
 // A scorecard that was re-scored from stored routes rather than produced by a fresh run has to
 // say so ON ITS FACE, or the date at the top silently claims more than the artifact earned.
 // Lands in the .json (so it is assertable) and at the TOP of the .md (so it is unmissable).
+// The label is neutral ("Note"), so the note's own text must say what it is: a re-score says
+// it was re-scored, and a fresh run's caveat (such as unrouted ids) says that instead. The
+// label read "Corrected scorecard" until 2026-11-30, which mislabelled a fresh run's caveat.
 const note = flag('--note');
 if (note) provenance.note = note;
+
+// What else the routers had in front of them depends on the agent type the run used. A default
+// Workflow subagent receives this repo's AGENTS.md and the memory index; a named type such as
+// Explore omits them (2026-11-05 router context audit). The sentence used to assert the default
+// unconditionally, which was false for every Explore run.
+const routerContext = routedRaw.agentType
+  ? `The routers ran as the \`${routedRaw.agentType}\` agent type, which omits this repo's \`AGENTS.md\` and the memory index, so this repo's skill table is not in their context. Confirm that from the transcripts, as the eval README says.`
+  : "A default Workflow router also receives this repo's `AGENTS.md` and the memory index, so this is the roster's content and not the router's whole context.";
+
+// The framework corpus size is read from the catalog, not typed: the sentence said "63" after the
+// catalog reached 66.
+const catalogDoc = JSON.parse(readFileSync(join(ROOT, 'skills', 'think-framework-advisor', 'references', 'recommendable.json'), 'utf8'));
+const frameworkCount = (Array.isArray(catalogDoc) ? catalogDoc
+  : catalogDoc.skills || catalogDoc.frameworks || Object.values(catalogDoc).find(Array.isArray) || []).length;
 
 const arts = buildArtifacts({
   date,
@@ -106,10 +123,10 @@ const arts = buildArtifacts({
 // was, and whether a command stole a pick. Both go in the .md, not only the .json.
 // `null` means "omit this block"; '' is a real blank line and must survive.
 const blocks = [
-  note ? `> **Corrected scorecard.** ${note}` : null,
+  note ? `> **Note.** ${note}` : null,
   '## What this scorecard measures (and what it does not)',
-  `Corpus: the **installed roster** - ${roster.counts.skills} skills + ${roster.counts.commands} commands (\`manifest.generated.json\`), each listed in the roster file as name + description only, which is what an installed agent weighs. A default Workflow router also receives this repo's \`AGENTS.md\` and the memory index, so this is the roster's content and not the router's whole context.`,
-  'This is NOT the framework-routing eval. That one routes against `recommendable.json` (the 63 shipped frameworks) and answers "which framework fits this situation?". This one answers "which installed skill would an agent invoke?" - the question the meta-skills\' trigger contracts actually make, and the only one that can see command interference.',
+  `Corpus: the **installed roster** - ${roster.counts.skills} skills + ${roster.counts.commands} commands (\`manifest.generated.json\`), each listed in the roster file as name + description only, which is what an installed agent weighs. ${routerContext}`,
+  `This is NOT the framework-routing eval. That one routes against \`recommendable.json\` (the ${frameworkCount} shipped frameworks) and answers "which framework fits this situation?". This one answers "which installed skill would an agent invoke?" - the question the meta-skills' trigger contracts actually make, and the only one that can see command interference.`,
   `Sampling: ${provenance.sampling}. Cases supplied: ${cases.length}. (The model and the case fingerprint are on the \`Run:\` line under the title.)`,
   `### Command interference (guardrail 6): ${picks.total} command pick(s)`,
   'The nine recipe commands plus `think-research-framework` are always-loaded description surface. Guardrail 6 asks whether adding them degraded skill selection; the framework trigger eval **cannot** answer that, because it routes against a corpus the commands never touched. Here they compete directly.',
