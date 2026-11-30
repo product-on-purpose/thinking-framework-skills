@@ -3,10 +3,10 @@
   "generated_from": "frameworks/registry.mjs + library.json + skills/*/SKILL.md + skills/*/skill.meta.yml + _workflows/*.md + agents/*.md",
   "site": "https://thinking-framework-skills.productonpurpose.com/",
   "counts": {
-    "skills": 63,
+    "skills": 64,
     "tools": 4,
     "recipes": 9,
-    "total": 76
+    "total": 77
   },
   "entries": [
     {
@@ -303,6 +303,39 @@
       ],
       "subagent": null,
       "url": "https://thinking-framework-skills.productonpurpose.com/frameworks/think-brainwriting/"
+    },
+    {
+      "slug": "causal-dag-adjustment-check",
+      "type": "skill",
+      "invocation": "think-causal-dag-adjustment-check",
+      "name": "Causal DAG adjustment check",
+      "family": "systems-and-consequences",
+      "evidence_tier": "P",
+      "mechanism": "draw the causal graph behind an observational claim, then decide which variables the comparison must adjust for and which (colliders, mediators) it must not",
+      "when_to_use": "Use when a causal conclusion rests on data nobody randomized - users who adopted a feature retained better, teams on a tool had fewer incidents - or an analysis controls for a list of variables or keeps only survivors, renewers or respondents. Stops at the adjustment set and its assumptions; never certifies the claim or computes an effect. Not for feedback loops, a single case, or running an experiment.",
+      "artifact": "causal-adjustment-audit",
+      "status": "active",
+      "caveat_first": false,
+      "posture": null,
+      "recommendation_policy": null,
+      "aliases": [
+        "causal DAG",
+        "directed acyclic graph",
+        "DAG causal mapping",
+        "back-door criterion check",
+        "confounder selection",
+        "collider check",
+        "overadjustment check",
+        "causal adjustment audit"
+      ],
+      "in_recipes": [],
+      "likely_companions": [
+        "think-evidence-vs-inference-sort",
+        "think-what-would-have-to-be-true",
+        "think-process-tracing"
+      ],
+      "subagent": null,
+      "url": "https://thinking-framework-skills.productonpurpose.com/frameworks/think-causal-dag-adjustment-check/"
     },
     {
       "slug": "causal-layered-analysis",

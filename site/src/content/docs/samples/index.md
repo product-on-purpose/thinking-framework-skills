@@ -41,6 +41,7 @@ One compact worked example per framework: a realistic situation, the prompt, and
 
 ## Systems and consequences
 
+- [Causal DAG Adjustment Check](./causal-dag-adjustment-check/)
 - [Causal Layered Analysis](./causal-layered-analysis/)
 - [Iceberg Model](./iceberg-model/)
 - [Stocks and Flows Reasoning](./stocks-and-flows-reasoning/)

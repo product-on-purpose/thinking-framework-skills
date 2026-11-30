@@ -72,6 +72,7 @@ The canonical statement of all four commitments is in [Philosophy](https://think
 | [`think-concept-mapping`](skills/think-concept-mapping/SKILL.md) | synthesis | M/P | concept map |
 | [`think-contradiction-tension-mapping`](skills/think-contradiction-tension-mapping/SKILL.md) | synthesis | C | polarity map |
 | [`think-pyramid-principle`](skills/think-pyramid-principle/SKILL.md) | synthesis | P | pyramid |
+| [`think-causal-dag-adjustment-check`](skills/think-causal-dag-adjustment-check/SKILL.md) | systems-and-consequences | P | causal adjustment audit |
 | [`think-causal-layered-analysis`](skills/think-causal-layered-analysis/SKILL.md) | systems-and-consequences | C | four layer matrix |
 | [`think-causal-loop-diagrams`](skills/think-causal-loop-diagrams/SKILL.md) | systems-and-consequences | M/P | signed causal loop diagram |
 | [`think-futures-wheel`](skills/think-futures-wheel/SKILL.md) | systems-and-consequences | P | consequence map |
@@ -83,7 +84,7 @@ The canonical statement of all four commitments is in [Philosophy](https://think
 | [`think-three-horizons`](skills/think-three-horizons/SKILL.md) | systems-and-consequences | C | three horizons transition map |
 | [`think-framework-advisor`](skills/think-framework-advisor/SKILL.md) | meta (router) | M/C | Thinking Plan |
 
-63 skills, 11 at **S**/S-M tier - the named empirical core is fully shipped. **`think-framework-advisor` is the front door / meta-router:** describe a situation and it returns a prioritized, evidence-graded *Thinking Plan* of which of the other skills to use and why (graded M/C - honest that the routing itself is unvalidated; see its dossier). See `docs/internal/research/framework-catalog.md` for the full framework universe and roadmap.
+64 skills, 11 at **S**/S-M tier - the named empirical core is fully shipped. **`think-framework-advisor` is the front door / meta-router:** describe a situation and it returns a prioritized, evidence-graded *Thinking Plan* of which of the other skills to use and why (graded M/C - honest that the routing itself is unvalidated; see its dossier). See `docs/internal/research/framework-catalog.md` for the full framework universe and roadmap.
 <!-- END GENERATED SKILLS -->
 
 ## Recipes

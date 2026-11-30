@@ -1,6 +1,6 @@
 # Thinking Framework Skills - full catalog
 
-> An evidence-graded library of agent-executable thinking-method skills for Claude Code, Codex, and other AI agents. 63 skills, 4 tools, and 9 recipes; every skill produces a concrete, named artifact, and 3 of these components also run as Claude Code subagents. 150 methods were evaluated and graded, 63 ship as skills.
+> An evidence-graded library of agent-executable thinking-method skills for Claude Code, Codex, and other AI agents. 64 skills, 4 tools, and 9 recipes; every skill produces a concrete, named artifact, and 3 of these components also run as Claude Code subagents. 150 methods were evaluated and graded, 64 ship as skills.
 
 This is the expanded llms.txt: every invokable component inlined with its routing metadata, so an agent can ingest the catalog in a single fetch. The compact index is [llms.txt](https://thinking-framework-skills.productonpurpose.com/llms.txt); the structured forms are [catalog.json](https://thinking-framework-skills.productonpurpose.com/catalog.json) and [evaluated.json](https://thinking-framework-skills.productonpurpose.com/evaluated.json).
 
@@ -323,6 +323,17 @@ This is the expanded llms.txt: every invokable component inlined with its routin
 - URL: https://thinking-framework-skills.productonpurpose.com/frameworks/think-woop/
 
 ### Systems and consequences
+
+#### think-causal-dag-adjustment-check
+- Name: Causal DAG adjustment check
+- Family: systems-and-consequences
+- Evidence tier: P
+- Mechanism: draw the causal graph behind an observational claim, then decide which variables the comparison must adjust for and which (colliders, mediators) it must not
+- When to use: Use when a causal conclusion rests on data nobody randomized - users who adopted a feature retained better, teams on a tool had fewer incidents - or an analysis controls for a list of variables or keeps only survivors, renewers or respondents. Stops at the adjustment set and its assumptions; never certifies the claim or computes an effect. Not for feedback loops, a single case, or running an experiment.
+- Produces: causal-adjustment-audit
+- Also known as: causal DAG, directed acyclic graph, DAG causal mapping, back-door criterion check, confounder selection, collider check, overadjustment check, causal adjustment audit
+- Pairs with: think-evidence-vs-inference-sort, think-what-would-have-to-be-true, think-process-tracing
+- URL: https://thinking-framework-skills.productonpurpose.com/frameworks/think-causal-dag-adjustment-check/
 
 #### think-causal-layered-analysis
 - Name: Causal Layered Analysis
@@ -848,12 +859,11 @@ This is the expanded llms.txt: every invokable component inlined with its routin
 
 ## Evaluated, not shipped
 
-The 87 methods that were evaluated and graded but do not ship as skills, with the verdict and where each folds. Full reasoning is in the Framework Library.
+The 86 methods that were evaluated and graded but do not ship as skills, with the verdict and where each folds. Full reasoning is in the Framework Library.
 
 - alternate-uses-constraint-insertion-removal (divergent-ideation-and-idea-expansion; tier P; fold/fold, folds into assumption-reversal): loosen functional fixedness; add/strip a constraint https://thinking-framework-skills.productonpurpose.com/library/alternate-uses-constraint-insertion-removal/
 - belbin-team-roles (self-and-team-awareness; tier C; excl/reject): map a team against nine complementary contribution roles to surface gaps and overlaps https://thinking-framework-skills.productonpurpose.com/library/belbin-team-roles/
 - blue-ocean-tools (strategy-and-opportunity; tier V; flag/reject): strategy canvas / four actions https://thinking-framework-skills.productonpurpose.com/library/blue-ocean-tools/
-- causal-dag-adjustment-check (systems-and-consequences; tier P; cand/build): draw the causal graph behind an observational claim, then decide which variables the comparison must adjust for and which (colliders, mediators) it must not
 - cliftonstrengths (self-and-team-awareness; tier V; excl/reject): rank a person across 34 talent themes from a proprietary forced-choice assessment https://thinking-framework-skills.productonpurpose.com/library/cliftonstrengths/
 - cognitive-bias-checklist (assumption-and-belief-challenge; tier C; excl/reject): run a decision against relevant biases https://thinking-framework-skills.productonpurpose.com/library/cognitive-bias-checklist/
 - concept-knowledge-theory (divergent-ideation-and-idea-expansion; tier C; excl/reject): partition design work into a concept space of undecidable propositions and a knowledge space, and iterate the four operators (C-C, C-K, K-C, K-K) between them https://thinking-framework-skills.productonpurpose.com/library/concept-knowledge-theory/

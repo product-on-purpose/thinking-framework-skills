@@ -1,0 +1,92 @@
+# Rich sidecar for the think-causal-dag-adjustment-check skill.
+# Schema note: this file's SHAPE may still reconcile with agent-skills-toolkit conventions. That is a schema question, not this skill's lifecycle status (see identity.status).
+# A hand-authored summary of evidence/dossier.md (the source of truth).
+#
+# Naming: id = thinking-framework-skills.causal-dag-adjustment-check;
+# slug = bare method = causal-dag-adjustment-check;
+# installable name = prefix + slug = think-causal-dag-adjustment-check (matches the skill directory).
+
+identity:
+  id: thinking-framework-skills.causal-dag-adjustment-check
+  slug: causal-dag-adjustment-check
+  name: think-causal-dag-adjustment-check
+  display_name: Causal DAG Adjustment Check (causal adjustment audit)
+  version: 0.1.0
+  status: active        # draft | experimental | active | deprecated | archived
+  maturity: alpha       # both eval stamps below are unmeasured; promote to measured only when both read measured-*
+
+classification:
+  primary_family: systems-and-consequences
+  secondary_families: [reasoning-clarity]
+  thinking_modes: [critical, systems, causal]
+  problem_contexts: [observational-claim, confounding, sample-selection]
+  use_cases:
+    - audit whether an observational comparison can carry a causal claim
+    - draw the assumed causal graph as an edge list with each arrow's basis (user-stated, cited, assumed)
+    - give each variable its structural role (confounder, mediator, collider) with the path that gives it that role
+    - derive both what the comparison must adjust for and what it must not (mediators, colliders, a sample selected on a collider)
+    - report any plausible alternative graph that changes the adjustment set
+  poor_fit_cases:
+    - a randomized experiment (random assignment answers the back-door question; hand off to pm-skills)
+    - a situation that feeds back on itself (a DAG cannot contain a loop; that is causal-loop-diagrams)
+    - a single case with rival explanations (that is process-tracing)
+    - estimating an effect, a probability or a counterfactual (statistical work this skill refuses)
+    - no structure the user can state, so there is no graph to audit
+
+interface:
+  required_inputs:
+    - an observational causal claim, with the comparison made (what was controlled for and what the sample was filtered on)
+  optional_inputs:
+    - the user's account of how the variables influence each other, with any sources
+    - how and when each variable was measured
+  primary_artifact_type: causal-adjustment-audit
+  output_formats: [markdown]
+
+execution:
+  mode: inline                 # inline | forked
+  recipe_suitable: true
+  likely_companions:
+    - thinking-framework-skills.evidence-vs-inference-sort
+    - thinking-framework-skills.what-would-have-to-be-true
+    - thinking-framework-skills.process-tracing
+
+relationships:
+  often_follows:
+    - thinking-framework-skills.evidence-vs-inference-sort   # label the claim as an inference, then audit the comparison behind it
+  often_precedes:
+    - thinking-framework-skills.what-would-have-to-be-true   # turn the open assumptions into forward truth-conditions
+  complements:
+    - thinking-framework-skills.causal-loop-diagrams         # acyclic adjustment logic vs closed-loop dynamics
+    - thinking-framework-skills.process-tracing              # one case with rivals vs a comparison across many units
+    - thinking-framework-skills.walton-argumentation-schemes # judging one causal argument vs auditing the comparison under it
+  overlaps_with:
+    - thinking-framework-skills.causal-loop-diagrams
+    - thinking-framework-skills.process-tracing
+  variants: []
+
+quality:
+  trigger_eval_status: not-run
+  output_eval_status: not-run
+  known_failure_modes:
+    - inventing an arrow, or presenting a model-generated graph as a finding
+    - treating a mediator as a confounder and adjusting for it (the error people make most, per Ellison 2021)
+    - keeping a sample filtered on a collider, or on the outcome itself, without naming the path
+    - certifying the causal claim, or computing an effect, a probability or a counterfactual
+    - hiding an alternative plausible graph that changes the adjustment set
+    - returning a reassuring adjustment set when an unmeasured common cause leaves the comparison not identifiable
+
+evidence:
+  evidence_tier: "P"   # governing; proven graphical rules, widely used, no controlled outcome study
+  confidence: high that the graphical rules are valid given a correct graph; low that running the check improves causal judgment, and lower for agents (no such study exists)
+  transferred_evidence: true       # all evidence is from human health research; the agent line is mixed and sets no tier
+  lineage:
+    derived_from: [Pearl causal diagrams, back-door criterion, overadjustment bias, collider (endogenous selection) bias]
+  source_dossier: evidence/dossier.md
+  attribution_required: true       # credit Judea Pearl for causal diagrams and the back-door criterion; the terms are generic
+  trademark: none
+
+implementation:
+  skill_path: skills/think-causal-dag-adjustment-check/SKILL.md
+  references_path: skills/think-causal-dag-adjustment-check/references/
+  evidence_path: skills/think-causal-dag-adjustment-check/evidence/dossier.md
+  evals_path: skills/think-causal-dag-adjustment-check/eval/
