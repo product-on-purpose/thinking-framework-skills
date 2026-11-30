@@ -197,7 +197,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Argumentation schemes with critical questions | identify which stereotyped argument pattern is in play, then test it with that scheme's standard critical questions | P | `[shipped]` |
 | Toulmin argument model | lay out a claim as data, warrant, and backing, with qualifier and rebuttal, to test whether it holds | C | `[fold]` -> Argument Mapping |
 | Issue-Position-Argument mapping (IBIS) | capture a deliberation as a typed graph where positions may only answer issues and arguments may only support or attack positions | P | `[recipe]` (ships as a workflow) |
-| Lookahead search with backtracking (Tree of Thoughts) | explore several partial lines of reasoning, score each one, and back up from dead ends instead of committing to the first chain | C | `[cand]` (preliminary) |
+| Lookahead search with backtracking (Tree of Thoughts) | explore several partial lines of reasoning, score each one, and back up from dead ends instead of committing to the first chain | C | `[cand]` |
 
 ## 10. Facilitation and group structures
 
@@ -238,7 +238,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | DISC profile | classify behavioral style across dominance, influence, steadiness, conscientiousness | V | `[excl]` (branded) |
 | Enneagram of Personality | map a person to one of nine interconnected types with wings and stress / growth arrows | C | `[excl]` |
 | Learning-styles inventories | match instruction to a learner's preferred modality (visual, auditory, kinesthetic, and so on) | X | `[excl]` (branded) |
-| Hidden competing-commitments map (Immunity to Change) | map an improvement goal, the behaviors that work against it, the hidden commitments those behaviors serve and the big assumption behind them, then design a small, safe test of that assumption | A | `[cand]` (branded) (preliminary) |
+| Hidden competing-commitments map (Immunity to Change) | map an improvement goal, the behaviors that work against it, the hidden commitments those behaviors serve and the big assumption behind them, then design a small, safe test of that assumption | A | `[cand]` (branded) |
 | Distanced self-reflection | reason about a problem that involves you as an outside observer would, describing your own situation in the third person | M | `[fold]` -> Parallel Perspectives Review (preliminary) |
 
 ## 13. Ethics and values deliberation

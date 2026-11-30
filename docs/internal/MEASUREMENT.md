@@ -4,9 +4,9 @@ The site measures *coverage* through CI (counts, links, example coverage). This 
 
 ## 1. Analytics (aggregate behavior)
 
-GA4 is wired but off by default. `site/astro.config.mjs` injects the gtag snippet only when `PUBLIC_GA_ID` is non-empty, and the deploy workflow passes it from a repository variable. So:
+GA4 is on. `site/astro.config.mjs` injects the gtag snippet only when `PUBLIC_GA_ID` is non-empty, and the deploy workflow passes it from a repository variable. The variable has been set since 2026-06-16, and the live site emits stream `G-4JGFPB770R`. Nobody has read the property yet: the maintainer parked the reading on 2026-11-03. So:
 
-- **To enable:** set the `PUBLIC_GA_ID` repository **variable** (Settings -> Secrets and variables -> Actions -> Variables) to a GA4 measurement id (`G-XXXXXXXXXX`). The next deploy picks it up.
+- **To change or disable:** edit or clear the `PUBLIC_GA_ID` repository **variable** (Settings -> Secrets and variables -> Actions -> Variables). The next deploy picks up the change. Read the data at analytics.google.com.
 - **Privacy:** unset = no tracking at all. Local builds, PR builds, and forks never emit it (it is only passed in `deploy-pages.yml`). A consent banner is a follow-up if the audience needs one.
 - **What to watch:** entry pages, the Showcase and the eval page (`start/does-this-work`) traffic, and where readers drop off. Low non-referral traffic is the signal that the bottleneck is *acquisition*, not conversion.
 
@@ -25,7 +25,7 @@ GA4 is wired but off by default. `site/astro.config.mjs` injects the gtag snippe
 
 ## 4. Re-run the behavioral evals on a cadence
 
-The numbers on `start/does-this-work` are the first full run (47-skill catalog, 2026-06-10). The harness (`scripts/eval/`) is reproducible and runs without an API key. Re-run after catalog changes and refresh the page, so the trust numbers stay live rather than frozen. A full-catalog (56-skill) re-run is the natural next measurement.
+The numbers on `start/does-this-work` come from full runs across all 63 skills. The newest routing scorecard is [`2026-11-07-trigger-eval`](eval-results/2026-11-07-trigger-eval.md), and the newest output and skill-selection scorecards are from 2026-10-20. The first full run, on 2026-06-10, covered a 47-skill catalog. The harness (`scripts/eval/`) is reproducible and runs without an API key. Re-run after catalog changes and refresh the page, so the trust numbers stay live rather than frozen. Compare figures only on the same answer key and agent setup, and check each routing run's coverage with `npm run eval:coverage` before trusting it.
 
 ## 5. How to read the loop
 

@@ -1,6 +1,6 @@
 # Wave-4 vetting: the two documentation candidates (2026-11-29)
 
-> **Status: vetted on 2026-11-29, awaiting the maintainer's decision.** The two documentation candidates that wave 4 admitted on 2026-10-19 were each vetted with the `think-research-framework` engine and then adversarially verified, by the same method as [the build-candidate vetting](2026-10-20-wave4-vetting.md). Both preliminary rows were reproduced. Each candidate is staged at `frameworks/_proposed/<slug>/`, and `frameworks/registry.mjs` is unchanged until the maintainer decides.
+> **Status: vetted and admitted on 2026-11-29.** The two documentation candidates that wave 4 admitted on 2026-10-19 were each vetted with the `think-research-framework` engine and then adversarially verified, by the same method as [the build-candidate vetting](2026-10-20-wave4-vetting.md). Both preliminary rows were reproduced. The maintainer approved both decisions below on 2026-11-29, so the vetted entries replaced the preliminary rows in `frameworks/registry.mjs`.
 
 ## Outcome at a glance
 
@@ -13,11 +13,11 @@
 
 In the registry, verdict `reject` with status `cand` is the "document only" pattern: the dossier is the product, and no skill is built.
 
-Each staged folder holds three files:
+Each candidate was staged with three files, which moved on admission:
 
-- `dossier.md`, the engine's dossier with the verifier's factual corrections applied;
-- `proposed-entry.json`, the replacement registry row, which passes `check-proposed-entry.mjs`;
-- `verify.md`, the verifier's report, unedited, so its findings refer to the files as they were before the corrections.
+- `dossier.md`, the engine's dossier with the verifier's factual corrections applied, is now at `frameworks/<slug>/dossier.md`;
+- `proposed-entry.json`, the replacement registry row, passed `check-proposed-entry.mjs` and is now the registry row, with `dossierPath` added;
+- `verify.md`, the verifier's report, unedited, is now at [`2026-11-29-wave4-verify/<slug>.md`](2026-11-29-wave4-verify/). Its findings refer to the files as they were before the corrections.
 
 ## How the vetting ran
 
@@ -49,14 +49,14 @@ The move, in the map's third column, asks what a self-undermining behavior prote
 - **What changed from the 2026-10-19 row.** The 30 to 40 percent miss rate is the originators' own figure, relayed by Reams (2009), not a field account by Reams. Markus is dated 2013 online and 2016 in print. The vetting adds Philipsen et al. (2024), an uncontrolled survey evaluation with a Minds at Work co-author. The trademark line now cites US Reg. No. 4195109, seen only in search-result text, with its current status unconfirmed.
 - **The verifier's three Major findings.** The dossier overstated Philipsen et al.'s departmental data: most respondents chose at least "somewhat agree", and fewer than half chose agree or strongly agree. The 30 to 40 percent figure belongs to the exercise before 2009, and the originators claim, unaudited, a much lower failure rate after revising it. The decisional-balance caution from Miller and Rose (2015) has two halves: weighing reasons lowered commitment for people still deliberating and raised it for people who had decided.
 
-## Decisions for the maintainer
+## Decisions for the maintainer (both approved 2026-11-29)
 
-1. **Replace each preliminary registry row with its vetted entry: yes or no, for each.** The recommendation is yes for both. Each entry clears the preliminary marker, keeps its verdict and tier, and corrects the facts listed above. Admission would move each dossier to `frameworks/<slug>/dossier.md`, add `dossierPath`, and move each `verify.md` to `2026-11-29-wave4-verify/`, as on 2026-11-03.
-2. **Grant or forbid page fetches in the engine's tool list.** The recommendation is to grant WebFetch for reading only. The 2026-10-20 dossiers had to rely on search-result text, and these two read most of their figures first-hand.
+1. **Replace each preliminary registry row with its vetted entry: yes or no, for each.** The recommendation was yes for both, and the maintainer approved it. Each entry clears the preliminary marker, keeps its verdict and tier, and corrects the facts listed above. Admission would move each dossier to `frameworks/<slug>/dossier.md`, add `dossierPath`, and move each `verify.md` to `2026-11-29-wave4-verify/`, as on 2026-11-03.
+2. **Grant or forbid page fetches in the engine's tool list.** The recommendation was to grant WebFetch for reading only, and the maintainer approved it. The 2026-10-20 dossiers had to rely on search-result text, and these two read most of their figures first-hand.
 
 ## What this vetting does not establish
 
 - No skill was built or measured, and neither verdict proposes one.
 - Several sources stayed out of reach: the Markus full text, the 2001 *Harvard Business Review* article, the USPTO record for the trademark, the Nenkov and Gollwitzer (2012) paper itself, and the full texts behind van Opheusden et al. (2023), de Groot (1965) and Charness (1981).
-- The Kjellström (2009) critique in *Integral Review* has no DOI, and its source link in the Immunity to Change entry points to the journal's home page, not the article. The critique itself was seen only in search-result text. The article URL should be found before admission.
+- The Kjellström (2009) critique in *Integral Review* has no DOI. Before admission, its source link pointed to the journal's home page. It now points to the article PDF that the DOAJ record lists, which resolved on 2026-11-29. The critique itself was still seen only in search-result text.
 - Whether explicit tree search helps current reasoning models was not measured. No study was found, and the question carries no weight in the grade.

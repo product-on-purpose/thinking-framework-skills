@@ -753,7 +753,7 @@
       "status": "cand",
       "verdict": "reject",
       "fold_into": null,
-      "preliminary": true,
+      "preliminary": false,
       "mechanism": "map an improvement goal, the behaviors that work against it, the hidden commitments those behaviors serve and the big assumption behind them, then design a small, safe test of that assumption",
       "url": null
     },
@@ -1029,7 +1029,7 @@
       "status": "cand",
       "verdict": "reject",
       "fold_into": null,
-      "preliminary": true,
+      "preliminary": false,
       "mechanism": "explore several partial lines of reasoning, score each one, and back up from dead ends instead of committing to the first chain",
       "url": null
     },

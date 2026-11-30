@@ -829,7 +829,7 @@ This is the expanded llms.txt: every invokable component inlined with its routin
 #### thinking-framework-skills:think-research-framework
 - Runs: the think-research-framework tool
 - When to delegate: Researches a named thinking method end to end and returns a verdict a human can act on - grades its evidence conservatively on the seven-tier model, proves or disproves distinctness against the shipped catalog, drafts its learning dossier, and emits a schema-valid proposed registry entry. Returns BUILD or FOLD, and folding is a success. Use when the question is whether a method deserves to ship, when an existing catalog judgment needs reproducing against current evidence, or when a family needs uncovered candidates shortlisted. Do NOT use to author a skill whose verdict is already settled, to run a framework on the user's own problem (use that skill, or think-framework-advisor), or for a product or domain question rather than an evaluation of a thinking method. Never writes the registry; a human admits the entry.
-- Tools granted: Read, Glob, Grep, WebSearch, Write, Bash
+- Tools granted: Read, Glob, Grep, WebSearch, WebFetch, Write, Bash
 - URL: https://thinking-framework-skills.productonpurpose.com/tools/think-research-framework/
 
 #### thinking-framework-skills:think-audit-reasoning
@@ -877,7 +877,7 @@ The 87 methods that were evaluated and graded but do not ship as skills, with th
 - fmea-lite (risk-failure-and-resilience; tier P; fold/fold, folds into premortem): list failure modes by likelihood x severity x detection https://thinking-framework-skills.productonpurpose.com/library/fmea-lite/
 - forced-connections (divergent-ideation-and-idea-expansion; tier P; fold/fold, folds into far-analogy-ideation): pair the problem with an unrelated stimulus https://thinking-framework-skills.productonpurpose.com/library/forced-connections/
 - frame-storming (problem-framing-and-reframing; tier P; fold/fold, folds into problem-restatement): brainstorm the framing, not the solution https://thinking-framework-skills.productonpurpose.com/library/frame-storming/
-- hidden-competing-commitments-map (self-and-team-awareness; tier A; cand/reject; preliminary, not yet vetted): map an improvement goal, the behaviors that work against it, the hidden commitments those behaviors serve and the big assumption behind them, then design a small, safe test of that assumption
+- hidden-competing-commitments-map (self-and-team-awareness; tier A; cand/reject): map an improvement goal, the behaviors that work against it, the hidden commitments those behaviors serve and the big assumption behind them, then design a small, safe test of that assumption
 - how-might-we (problem-framing-and-reframing; tier P; fold/fold, folds into problem-restatement): turn an insight into an opportunity question https://thinking-framework-skills.productonpurpose.com/library/how-might-we/
 - ice-rice-wsjf (decision-and-option-evaluation; tier V; flag/reject): prioritization scores https://thinking-framework-skills.productonpurpose.com/library/ice-rice-wsjf/
 - idea-quality-audit (meta-thinking-and-reflection; tier P; recipe/recipe): score and pressure-test a batch of ideas (solo + AI)
@@ -894,7 +894,7 @@ The 87 methods that were evaluated and graded but do not ship as skills, with th
 - learning-styles-inventory (self-and-team-awareness; tier X; excl/reject): match instruction to a learner's preferred modality (visual, auditory, kinesthetic, and so on) https://thinking-framework-skills.productonpurpose.com/library/learning-styles-inventory/
 - leverage-points (systems-and-consequences; tier C; fold/fold, folds into iceberg-model): sketch elements/relationships; find intervention points https://thinking-framework-skills.productonpurpose.com/library/leverage-points/
 - linear-sequential-unmasking (assumption-and-belief-challenge; tier C; fold/fold, folds into belief-update-routine; preliminary, not yet vetted): record a judgment from the task-relevant evidence before any biasing context is revealed, then reveal the context in a fixed order and allow a change only for a named reason
-- lookahead-search-with-backtracking (synthesis-and-reasoning-clarity; tier C; cand/reject; preliminary, not yet vetted): explore several partial lines of reasoning, score each one, and back up from dead ends instead of committing to the first chain
+- lookahead-search-with-backtracking (synthesis-and-reasoning-clarity; tier C; cand/reject): explore several partial lines of reasoning, score each one, and back up from dead ends instead of committing to the first chain
 - lotus-blossom (divergent-ideation-and-idea-expansion; tier P; fold/fold, folds into issue-tree): fan a center into eight sub-themes, re-center each, and expand again into a recursive idea grid https://thinking-framework-skills.productonpurpose.com/library/lotus-blossom/
 - mbti (self-and-team-awareness; tier X; excl/reject): sort a person into one of sixteen types across four dichotomies https://thinking-framework-skills.productonpurpose.com/library/mbti/
 - mece-decomposition (synthesis-and-reasoning-clarity; tier P; fold/fold, folds into issue-tree): mutually-exclusive, collectively-exhaustive split https://thinking-framework-skills.productonpurpose.com/library/mece-decomposition/
