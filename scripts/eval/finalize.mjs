@@ -34,6 +34,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scoreTrigger, scoreOutput } from './score-lib.mjs';
 import { stampMeta, missingStampTargets } from './stamp-meta.mjs';
+import { noneSplitProvenance } from '../lib/none-split-lib.mjs';
 import { resolveRunModel, routerProvenance, runProvenance, withRunLine } from '../lib/fingerprint-lib.mjs';
 
 const OUT_DIR = 'docs/internal/eval-results';
@@ -77,7 +78,7 @@ export function buildArtifacts({ date, prefix, trigger, output, run }) {
   const arts = [];
   if (trigger) {
     const { md, json } = withRun(scoreTrigger(trigger.cases, trigger.routedRaw,
-      { generated: trigger.generated, title: trigger.title, provenance: trigger.provenance }), run, date, routerProvenance(trigger.routedRaw));
+      { generated: trigger.generated, title: trigger.title, provenance: trigger.provenance, noneSplitPath: trigger.noneSplitPath }), run, date, routerProvenance(trigger.routedRaw));
     arts.push({ path: `${base('trigger')}.md`, content: md });
     arts.push({ path: `${base('trigger')}.json`, content: JSON.stringify(json, null, 2) + '\n' });
   }
@@ -115,8 +116,8 @@ if (invokedDirectly) {
       opts.trigger = { routedRaw: readJson(routed), cases: casesDoc.cases };
       // The `none` split (scripts/eval/none-split.json): record which version of the file annotated
       // these cases, from the sha extract-cases.mjs put in its summary. Only when a case is annotated.
-      const splitSha = casesDoc.summary?.noneSplit?.sha;
-      if (splitSha && casesDoc.cases.some((c) => c.noneMeaning)) opts.trigger.provenance = { noneSplitSha: splitSha };
+      const splitProv = noneSplitProvenance(casesDoc);
+      if (splitProv) { opts.trigger.provenance = splitProv; opts.trigger.noneSplitPath = splitProv.noneSplitPath; }
     }
     const out = flag('--output');
     if (out) opts.output = { rawResults: readJson(out[0]) };

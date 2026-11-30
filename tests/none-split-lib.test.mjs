@@ -97,3 +97,55 @@ test('applyNoneSplit counts entries for skills outside the extraction as outOfSc
   assert.equal(r.outOfScope, 1);
   assert.deepEqual([r.applied.length, r.unmatched.length], [0, 0]);
 });
+
+// --- review fixes -----------------------------------------------------------------------
+
+import { noneSplitProvenance } from '../scripts/lib/none-split-lib.mjs';
+
+test('validateNoneSplit: an unknown skill is an error when an inventory is supplied', () => {
+  const inv = new Set(['premortem', 'swot']);
+  assert.doesNotThrow(() => validateNoneSplit(doc(entry()), inv));
+  assert.throws(() => validateNoneSplit(doc(entry({ skill: 'premorten' })), inv), /not a skill with an eval\/cases\.md/);
+  assert.throws(() => applyNoneSplit(CASES, doc(entry({ skill: 'premorten' })), new Set(), { inventory: inv }), /premorten/);
+  // A real skill that this extraction did not include stays out of scope, not an error.
+  const r = applyNoneSplit(CASES, doc(entry({ skill: 'woop' })), new Set(), { inventory: new Set(['premortem', 'swot', 'woop']) });
+  assert.equal(r.outOfScope, 1);
+});
+
+test('validateNoneSplit: own skill in accept, command:think- slugs and impossible dates are rejected', () => {
+  assert.throws(() => validateNoneSplit(doc(entry({ meaning: 'category', accept: ['premortem'] }))), /own skill/);
+  assert.throws(() => validateNoneSplit(doc(entry({ meaning: 'category', accept: ['command:premortem'] }))), /own skill/);
+  assert.throws(() => validateNoneSplit(doc(entry({ meaning: 'category', accept: ['command:think-research-framework'] }))), /bad slug/);
+  assert.throws(() => validateNoneSplit(doc(entry({ decided: '2026-02-30' }))), /decided/);
+  assert.doesNotThrow(() => validateNoneSplit(doc(entry({ decided: '2028-02-29' }))));
+});
+
+test('applyNoneSplit: a prompt shared by two anti cases of one skill is an error naming both', () => {
+  const two = [...CASES, { id: 'c9', prompt: 'p1', expected: 'none', type: 'anti', source: 'premortem' }];
+  const r = applyNoneSplit(two, doc(entry()), new Set());
+  assert.equal(r.unmatched.length, 1);
+  assert.match(r.unmatched[0].reason, /c1, c9/);
+  assert.equal(r.applied.length, 0);
+});
+
+test('applyNoneSplit: a bullet that names a redirect missing from the corpus takes only a category entry that accepts it', () => {
+  const named = new Map([['c1', 'stress-test-decision']]);
+  const noTool = applyNoneSplit(CASES, doc(entry()), new Set(), { named });
+  assert.equal(noTool.unmatched.length, 1);
+  assert.match(noTool.unmatched[0].reason, /no-tool entry is wrong/);
+  const wrong = applyNoneSplit(CASES, doc(entry({ meaning: 'category', accept: ['woop'] })), new Set(['woop']), { named });
+  assert.equal(wrong.unmatched.length, 1);
+  assert.match(wrong.unmatched[0].reason, /accept list must include/);
+  const ok = applyNoneSplit(CASES, doc(entry({ meaning: 'category', accept: ['command:stress-test-decision'] })), new Set(['command:stress-test-decision']), { named });
+  assert.equal(ok.unmatched.length, 0);
+  assert.deepEqual(ok.cases[0].noneAccept, ['command:stress-test-decision']);
+  const bare = applyNoneSplit(CASES, doc(entry({ meaning: 'category', accept: ['stress-test-decision'] })), new Set(['stress-test-decision']), { named });
+  assert.equal(bare.unmatched.length, 0);
+});
+
+test('noneSplitProvenance: only when a case is annotated, and it carries sha and path', () => {
+  const summary = { noneSplit: { sha: 'abc', path: 'scripts/eval/none-split.json' } };
+  assert.equal(noneSplitProvenance({ summary, cases: [{ id: 'c1' }] }), null);
+  assert.equal(noneSplitProvenance({ cases: [{ noneMeaning: 'no-tool' }] }), null);
+  assert.deepEqual(noneSplitProvenance({ summary, cases: [{ noneMeaning: 'no-tool' }] }), { noneSplitSha: 'abc', noneSplitPath: 'scripts/eval/none-split.json' });
+});

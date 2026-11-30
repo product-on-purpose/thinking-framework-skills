@@ -127,6 +127,9 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
       p.noneCategoryMiss ||= [];
     }
   }
+  const splitPath = opts.noneSplitPath || 'scripts/eval/none-split.json';
+  const splitDraft = splitPath === 'scripts/eval/none-split.json' ? '' : ' (not the committed file)';
+  const splitWho = splitDraft ? 'classified' : 'the maintainer classified';
   const tNoTool = anySplit ? sum('noneNoTool') : 0, tNoToolHit = anySplit ? sum('noneNoToolHit') : 0;
   const tCat = anySplit ? sum('noneCategory') : 0, tCatHit = anySplit ? sum('noneCategoryHit') : 0;
 
@@ -135,9 +138,9 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
   md += `- **Trigger accuracy (top1): ${pct(tTrigHit, tTrig)}** (${tTrigHit}/${tTrig}); soft (in top3): ${pct(tTrigSoft, tTrig)}.\n`;
   md += `- **Anti no-false-fire: ${pct(tNoFire, tAnti)}** (${tNoFire}/${tAnti}) - the skill did NOT grab a wrong-tool / no-tool situation. This is the metric that matters.\n`;
   md += `- Anti right-alternative: ${pct(tNamedHit, tNamed)} (${tNamedHit}/${tNamed}) - of the anti cases naming a specific alternative, how many routed there (the rest mostly answered "none" on a genuinely trivial prompt, still not a false-fire).\n`;
-  md += `- Anti cases with no named alternative: ${tNone}. The router declined ${tNoneDeclined} and picked another tool on ${tNoneOther}. The key names no right answer for these, so neither outcome is scored.\n`;
+  md += `- Anti cases with no named alternative: ${tNone}. The router declined ${tNoneDeclined} and picked another tool on ${tNoneOther}${anySplit ? ' unclassified ones' : ''}. The key names no right answer for these, so neither outcome is scored.\n`;
   if (anySplit) {
-    md += `- Of those, the maintainer classified ${tNoTool + tCat} in \`scripts/eval/none-split.json\` (a maintainer decision, not derived from the bullets). **No-tool cases: the router declined ${pct(tNoToolHit, tNoTool)}** (${tNoToolHit}/${tNoTool}). **Category cases: the router picked an accepted tool ${pct(tCatHit, tCat)}** (${tCatHit}/${tCat}). These cases are scored, so they are left out of the other-tool picks below, which is why that count is lower.\n`;
+    md += `- Of those, ${splitWho} ${tNoTool + tCat} in \`${splitPath}\`${splitDraft} (a classification, not derived from the bullets). **No-tool cases: the router declined ${pct(tNoToolHit, tNoTool)}** (${tNoToolHit}/${tNoTool}). **Category cases: the router picked an accepted tool ${pct(tCatHit, tCat)}** (${tCatHit}/${tCat}). These cases are scored, so the other-tool picks below cover only the unclassified ones, which is why that count is lower.\n`;
   }
   md += `\n`;
   md += `| Skill | trigger top1 | top3 | anti no-fire | anti right-alt |\n|---|---|---|---|---|\n`;
@@ -150,13 +153,15 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
   for (const f of fires) md += `- **${f.s}** grabbed \`${f.id}\` (got \`${f.got}\`) - "${f.prompt}"\n`;
   if (!fires.length) md += `_None. No skill triggered on a situation meant for another tool or no tool._\n`;
   const noneOther = skills.flatMap((s) => per[s].noneOther.map((w) => ({ s, ...w })));
-  md += `\n## Other-tool picks on anti cases with no named alternative: ${tNoneOther}\n\n`;
+  md += `\n## ${anySplit ? 'Unclassified other-tool' : 'Other-tool'} picks on anti cases with no named alternative: ${tNoneOther}\n\n`;
   md += `These are not misses. \`none\` in the key means the case names no tool with a \`think-\` slug, not that no tool should fire, so many of these picks are correct redirects. No figure above counts them. Compare this list between runs to see where a router's choice moved.\n\n`;
   for (const w of noneOther) md += `- \`${w.id}\` (authored by **${w.s}**) got \`${w.got}\` - "${w.prompt}"\n`;
-  if (!noneOther.length) md += `_None. Every such case was declined, left unrouted or taken by its authoring skill._\n`;
+  if (!noneOther.length) md += anySplit
+    ? `_None. Every unclassified case was declined, left unrouted or taken by its authoring skill._\n`
+    : `_None. Every such case was declined, left unrouted or taken by its authoring skill._\n`;
   if (anySplit) {
     md += `\n## Classified \`none\` cases the router missed (no-tool: ${tNoTool - tNoToolHit}, category: ${tCat - tCatHit})\n\n`;
-    md += `The split is the maintainer's classification, kept in \`scripts/eval/none-split.json\`. A no-tool miss means the router picked a tool where it should have declined. A category miss means it picked a tool outside the accepted list.\n\n`;
+    md += `The split is ${splitDraft ? 'a classification' : "the maintainer's classification"}, kept in \`${splitPath}\`${splitDraft}. A no-tool miss means the router picked a tool where it should have declined. A category miss means it picked a tool outside the accepted list.\n\n`;
     for (const s of skills) {
       for (const m of per[s].noneNoToolMiss) md += `- (no-tool) **${s}** \`${m.id}\` got \`${m.got}\` - "${m.prompt}"\n`;
       for (const m of per[s].noneCategoryMiss) md += `- (category) **${s}** \`${m.id}\` want \`${m.want}\`, got \`${m.got}\` - "${m.prompt}"\n`;

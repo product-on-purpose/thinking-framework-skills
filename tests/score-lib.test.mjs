@@ -215,6 +215,10 @@ const SPLIT_CASES = [
   { id: 'c4', prompt: 'cat-bad', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'category', noneAccept: ['woop'] },
   { id: 'c5', prompt: 'plain-other', expected: 'none', type: 'anti', source: 'premortem' },
   { id: 'c6', prompt: 'notool-fired', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'no-tool' },
+  { id: 'c7', prompt: 'trig-hit', expected: 'premortem', type: 'trigger', source: 'premortem' },
+  { id: 'c8', prompt: 'trig-miss', expected: 'premortem', type: 'trigger', source: 'premortem' },
+  { id: 'c9', prompt: 'named-hit', expected: 'woop', type: 'anti', source: 'premortem' },
+  { id: 'c10', prompt: 'named-miss', expected: 'woop', type: 'anti', source: 'premortem' },
 ];
 const SPLIT_ROUTES = { routes: [
   { id: 'c1', top1: 'none', top3: [] },
@@ -223,6 +227,10 @@ const SPLIT_ROUTES = { routes: [
   { id: 'c4', top1: 'swot', top3: [] },
   { id: 'c5', top1: 'swot', top3: [] },
   { id: 'c6', top1: 'premortem', top3: [] },
+  { id: 'c7', top1: 'premortem', top3: ['premortem'] },
+  { id: 'c8', top1: 'swot', top3: ['premortem'] },
+  { id: 'c9', top1: 'woop', top3: [] },
+  { id: 'c10', top1: 'swot', top3: [] },
 ] };
 const strip = (cs) => cs.map(({ noneMeaning, noneAccept, ...rest }) => rest);
 
@@ -241,6 +249,7 @@ test('scoreTrigger: annotated cases are scored, listed, and move no other figure
   const split = scoreTrigger(SPLIT_CASES, SPLIT_ROUTES);
   const t = split.json.totals;
   assert.deepEqual([t.noneNoTool, t.noneNoToolHit, t.noneCategory, t.noneCategoryHit], [3, 1, 2, 1]);
+  assert.deepEqual([t.trigger, t.triggerTop1, t.antiNamed, t.antiRightAlt, t.antiNoFire], [2, 1, 2, 1, 7], 'legacy counters are nonzero on both sides');
   for (const k of ['trigger', 'anti', 'antiNamed', 'antiNoFire', 'antiRightAlt', 'falseFires', 'antiNone', 'antiNoneDeclined', 'triggerTop1']) {
     assert.equal(t[k], plain.json.totals[k], `${k} must not change`);
   }
@@ -255,4 +264,19 @@ test('scoreTrigger: annotated cases are scored, listed, and move no other figure
   assert.match(split.md, /declined 33\.3%\*\* \(1\/3\)/);
   assert.match(split.md, /accepted tool 50%\*\* \(1\/2\)/);
   assert.match(split.md, /## Classified `none` cases the router missed/);
+});
+
+test('scoreTrigger: with a split, the other-tool section is labelled unclassified; a draft path is named', () => {
+  const split = scoreTrigger(SPLIT_CASES, SPLIT_ROUTES);
+  assert.match(split.md, /## Unclassified other-tool picks on anti cases with no named alternative: 1/);
+  assert.match(split.md, /picked another tool on 1 unclassified ones/);
+  assert.match(split.md, /the maintainer classified 5 in `scripts\/eval\/none-split\.json` \(a classification/);
+  const none = scoreTrigger(SPLIT_CASES.filter((c) => c.id !== 'c5'), SPLIT_ROUTES);
+  assert.match(none.md, /_None\. Every unclassified case was declined/);
+  const draft = scoreTrigger(SPLIT_CASES, SPLIT_ROUTES, { noneSplitPath: '_local/draft.json' });
+  assert.match(draft.md, /classified 5 in `_local\/draft\.json` \(not the committed file\)/);
+  assert.doesNotMatch(draft.md, /the maintainer classified/);
+  const plain = scoreTrigger(strip(SPLIT_CASES), SPLIT_ROUTES);
+  assert.match(plain.md, /^## Other-tool picks on anti cases/m);
+  assert.doesNotMatch(plain.md, /nclassified/);
 });

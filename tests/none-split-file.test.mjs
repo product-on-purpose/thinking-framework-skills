@@ -46,3 +46,49 @@ test('--no-none-split output has no split annotations', () => {
   assert.equal(r.status, 0);
   assert.ok(!JSON.parse(r.stdout).cases.some((c) => 'noneMeaning' in c));
 });
+
+// --- a populated draft file, through the real CLI ------------------------------------------
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+
+const base = JSON.parse(extract('--no-none-split').stdout);
+const target = base.cases.find((c) => c.type === 'anti' && c.expected === 'none'
+  && base.cases.filter((x) => x.type === 'anti' && x.source === c.source && x.prompt === c.prompt).length === 1);
+const dir = mkdtempSync(join(tmpdir(), 'none-split-'));
+const draft = (entries) => {
+  const p = join(dir, `draft-${Math.random().toString(36).slice(2)}.json`);
+  writeFileSync(p, JSON.stringify({ about: 'test draft', entries }));
+  return p;
+};
+const good = { skill: target.source, prompt: target.prompt, meaning: 'no-tool', decided: '2026-11-30' };
+
+test('a populated --none-split file annotates the key, names its path and records a sha', () => {
+  const p = draft([good]);
+  const r = extract('--none-split', p);
+  assert.equal(r.status, 0, r.stderr);
+  const out = JSON.parse(r.stdout);
+  assert.equal(out.cases.find((c) => c.id === target.id).noneMeaning, 'no-tool');
+  assert.equal(out.summary.noneSplit.applied, 1);
+  assert.match(out.summary.noneSplit.sha, /^[0-9a-f]{12}$/);
+  assert.ok(!out.summary.noneSplit.path.includes(String.fromCharCode(92)), 'path is shown with forward slashes or as a basename');
+  // Annotation adds noneMeaning and nothing else: every other case is unchanged.
+  assert.deepEqual(out.cases.filter((c) => c.id !== target.id), base.cases.filter((c) => c.id !== target.id));
+});
+
+test('--no-none-split really ignores a populated --none-split file', () => {
+  const r = extract('--none-split', draft([good]), '--no-none-split');
+  assert.equal(r.status, 0, r.stderr);
+  const out = JSON.parse(r.stdout);
+  assert.equal(out.summary.noneSplit, undefined);
+  assert.ok(!out.cases.some((c) => 'noneMeaning' in c));
+});
+
+test('a stale entry, a mistyped skill and a bad shape each fail the extraction', () => {
+  assert.equal(extract('--none-split', draft([{ ...good, prompt: good.prompt + 'x' }])).status, 1);
+  const typo = extract('--none-split', draft([{ ...good, skill: 'premorten' }]));
+  assert.equal(typo.status, 1);
+  assert.match(typo.stderr, /premorten/);
+  assert.equal(extract('--none-split', draft([{ ...good, meaning: 'maybe' }])).status, 1);
+});
+
+test('cleanup', () => { rmSync(dir, { recursive: true, force: true }); });

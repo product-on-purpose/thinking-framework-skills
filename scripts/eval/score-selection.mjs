@@ -40,6 +40,7 @@ import { fileURLToPath } from 'node:url';
 import { buildArtifacts, casesReader } from './finalize.mjs';
 import { resolveRunModel } from '../lib/fingerprint-lib.mjs';
 import { stampMeta, missingStampTargets } from './stamp-meta.mjs';
+import { noneSplitProvenance } from '../lib/none-split-lib.mjs';
 import { buildRoster, tallyCommandPicks } from '../lib/selection-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -79,7 +80,7 @@ const collisionSet = new Set(roster.collisions);
 const picks = tallyCommandPicks(cases, routes, collisionSet);
 const gateCases = cases.filter((c) => c.type === 'gate');
 // The `none` split: when extract-cases.mjs annotated the key, record the split file's sha.
-const noneSplitSha = casesDoc.summary?.noneSplit?.sha;
+const splitProv = noneSplitProvenance(casesDoc);
 
 const provenance = {
   model,
@@ -92,7 +93,7 @@ const provenance = {
   commandPicks: { onTrigger: picks.onTrigger, onAnti: picks.onAnti, total: picks.total, collisionNormalized: picks.normalized },
 };
 
-if (noneSplitSha && cases.some((c) => c.noneMeaning)) provenance.noneSplitSha = noneSplitSha;
+if (splitProv) Object.assign(provenance, splitProv);
 
 // A scorecard that was re-scored from stored routes rather than produced by a fresh run has to
 // say so ON ITS FACE, or the date at the top silently claims more than the artifact earned.
@@ -130,7 +131,7 @@ const frameworkPhrase = frameworkCount ? `the ${frameworkCount} shipped framewor
 const arts = buildArtifacts({
   date,
   prefix: 'skill-selection',
-  trigger: { cases, routedRaw, generated: 'SKILL-SELECTION eval', title: 'Skill-selection eval', provenance },
+  trigger: { cases, routedRaw, generated: 'SKILL-SELECTION eval', title: 'Skill-selection eval', provenance, noneSplitPath: splitProv?.noneSplitPath },
   run,
 });
 

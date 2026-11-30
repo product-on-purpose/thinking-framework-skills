@@ -22,9 +22,22 @@ export const MEANINGS = ['no-tool', 'category'];
 
 const SLUG_RE = /^(command:)?[a-z0-9]+(-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const bare = (s) => String(s).replace(/^command:/, '');
+// A slug is acceptable when its bare part is a plain slug without the installable `think-` prefix.
+const goodSlug = (s) => typeof s === 'string' && SLUG_RE.test(s) && !bare(s).startsWith('think-');
+const realDate = (s) => {
+  if (typeof s !== 'string' || !DATE_RE.test(s)) return false;
+  const d = new Date(s);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+};
+export const DEFAULT_SPLIT_PATH = 'scripts/eval/none-split.json';
 
-/** Throws an Error naming the first problem found; returns the entries array when valid. */
-export function validateNoneSplit(doc) {
+/**
+ * Throws an Error naming the first problem found; returns the entries array when valid.
+ * `inventory` (optional Set of every real skill slug, from skills/think-*\/eval/cases.md) makes an
+ * unknown skill an error, so a mistyped or deleted skill cannot pass as out of scope.
+ */
+export function validateNoneSplit(doc, inventory) {
   if (!doc || typeof doc !== 'object' || Array.isArray(doc)) throw new Error('none-split: the file must be a JSON object');
   if (typeof doc.about !== 'string' || !doc.about.trim()) throw new Error('none-split: "about" must be a non-empty string');
   if (!Array.isArray(doc.entries)) throw new Error('none-split: "entries" must be an array');
@@ -32,20 +45,22 @@ export function validateNoneSplit(doc) {
   doc.entries.forEach((e, i) => {
     const where = `none-split: entries[${i}]`;
     if (!e || typeof e !== 'object' || Array.isArray(e)) throw new Error(`${where} must be an object`);
-    if (typeof e.skill !== 'string' || !SLUG_RE.test(e.skill) || e.skill.startsWith('command:') || e.skill.startsWith('think-')) {
+    if (typeof e.skill !== 'string' || !goodSlug(e.skill) || e.skill.startsWith('command:')) {
       throw new Error(`${where}.skill must be a bare slug (no think- prefix)`);
     }
+    if (inventory && !inventory.has(e.skill)) throw new Error(`${where}.skill "${e.skill}" is not a skill with an eval/cases.md (mistyped or deleted?)`);
     if (typeof e.prompt !== 'string' || !e.prompt.trim()) throw new Error(`${where}.prompt must be a non-empty string`);
     if (!MEANINGS.includes(e.meaning)) throw new Error(`${where}.meaning must be one of ${MEANINGS.join(', ')} (got ${JSON.stringify(e.meaning)})`);
     if (e.meaning === 'category') {
       if (!Array.isArray(e.accept) || e.accept.length === 0) throw new Error(`${where}.accept is required and non-empty for meaning "category"`);
       for (const a of e.accept) {
-        if (typeof a !== 'string' || !SLUG_RE.test(a) || a.startsWith('think-')) throw new Error(`${where}.accept has a bad slug ${JSON.stringify(a)} (use a bare slug or "command:<slug>")`);
+        if (!goodSlug(a)) throw new Error(`${where}.accept has a bad slug ${JSON.stringify(a)} (use a bare slug or "command:<slug>", no think- prefix)`);
+        if (bare(a) === e.skill) throw new Error(`${where}.accept lists the case's own skill "${a}", which would score a false fire as a hit`);
       }
     } else if ('accept' in e) {
       throw new Error(`${where}.accept is forbidden for meaning "no-tool"`);
     }
-    if (typeof e.decided !== 'string' || !DATE_RE.test(e.decided) || Number.isNaN(Date.parse(e.decided))) {
+    if (!realDate(e.decided)) {
       throw new Error(`${where}.decided must be a YYYY-MM-DD date`);
     }
     if ('note' in e && typeof e.note !== 'string') throw new Error(`${where}.note must be a string`);
@@ -60,15 +75,22 @@ export function validateNoneSplit(doc) {
  * Annotate copies of the matching anti cases. `corpus` is a Set of slugs as the extraction names
  * them (bare slugs; roster commands appear as `command:<slug>`).
  *
+ * `named` (optional Map of case id -> the raw `think-<slug>` the bullet names) lets the rule see a
+ * redirect that resolved to `none` because the slug is not in this corpus (for example a command in
+ * the frameworks corpus). A no-tool entry for such a case is an error. A category entry for it must
+ * accept the named redirect, as `<slug>` or `command:<slug>`.
+ * `inventory` is passed to validateNoneSplit.
+ *
  * Returns { cases, applied, unmatched, dropped, outOfScope }:
  *   applied    entries that annotated a case
- *   unmatched  entries whose skill is in scope but that match no case, or whose case names a slug
+ *   unmatched  entries (all errors) in scope that match no case, match more than one case, match a
+ *              case whose bullet names a slug, or break the named-redirect rule
  *   dropped    { entry, slugs, reason } where an accept slug is not in this corpus, or a category
  *              ends with no accept slug here (the case is then left un-annotated)
  *   outOfScope count of entries whose skill is not among the cases' sources
  */
-export function applyNoneSplit(cases, doc, corpus) {
-  const entries = validateNoneSplit(doc);
+export function applyNoneSplit(cases, doc, corpus, { named, inventory } = {}) {
+  const entries = validateNoneSplit(doc, inventory);
   const inCorpus = (s) => (corpus instanceof Set ? corpus.has(s) : Array.isArray(corpus) && corpus.includes(s));
   const out = (cases || []).map((c) => ({ ...c }));
   const sources = new Set(out.map((c) => c.source));
@@ -76,9 +98,16 @@ export function applyNoneSplit(cases, doc, corpus) {
   let outOfScope = 0;
   for (const e of entries) {
     if (!sources.has(e.skill)) { outOfScope++; continue; }
-    const c = out.find((x) => x.type === 'anti' && x.source === e.skill && x.prompt === e.prompt);
-    if (!c) { unmatched.push({ entry: e, reason: 'no anti case with this skill and exact prompt' }); continue; }
+    const hits = out.filter((x) => x.type === 'anti' && x.source === e.skill && x.prompt === e.prompt);
+    if (!hits.length) { unmatched.push({ entry: e, reason: 'no anti case with this skill and exact prompt' }); continue; }
+    if (hits.length > 1) { unmatched.push({ entry: e, reason: `the prompt matches ${hits.length} anti cases (${hits.map((h) => h.id).join(', ')}), so the entry cannot say which it classifies` }); continue; }
+    const c = hits[0];
     if (c.expected !== 'none') { unmatched.push({ entry: e, reason: `the bullet names \`${c.expected}\`, so the split must not override it` }); continue; }
+    const redirect = named && named.get(c.id);
+    if (redirect) {
+      if (e.meaning === 'no-tool') { unmatched.push({ entry: e, reason: `the bullet names think-${redirect}, a redirect missing from this corpus, so a no-tool entry is wrong; use a category entry that accepts it` }); continue; }
+      if (!e.accept.some((a) => bare(a) === redirect)) { unmatched.push({ entry: e, reason: `the bullet names think-${redirect}, so the accept list must include \`${redirect}\` or \`command:${redirect}\`` }); continue; }
+    }
     if (e.meaning === 'no-tool') { c.noneMeaning = 'no-tool'; applied.push(e); continue; }
     const kept = e.accept.filter(inCorpus);
     const lost = e.accept.filter((s) => !inCorpus(s));
@@ -89,4 +118,16 @@ export function applyNoneSplit(cases, doc, corpus) {
     applied.push(e);
   }
   return { cases: out, applied, unmatched, dropped, outOfScope };
+}
+
+/**
+ * The provenance a finalizer records for a cases file: the split file's sha and path, but only when
+ * a case in the key really carries a classification. Null otherwise, so an unsplit run records
+ * nothing new. `casesDoc` is the parsed output of extract-cases.mjs.
+ */
+export function noneSplitProvenance(casesDoc) {
+  const ns = casesDoc && casesDoc.summary && casesDoc.summary.noneSplit;
+  const cs = (casesDoc && casesDoc.cases) || [];
+  if (!ns || !ns.sha || !cs.some((c) => c.noneMeaning)) return null;
+  return { noneSplitSha: ns.sha, noneSplitPath: ns.path || DEFAULT_SPLIT_PATH };
 }

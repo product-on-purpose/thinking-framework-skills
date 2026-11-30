@@ -29,12 +29,16 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { scoreTrigger } from './score-lib.mjs';
+import { noneSplitProvenance } from '../lib/none-split-lib.mjs';
 
 const [casesFile, routedFile] = process.argv.slice(2);
 if (!casesFile || !routedFile) { console.error('Usage: node scripts/eval/score.mjs <cases.json> <routed.json>'); process.exit(2); }
-const cases = JSON.parse(readFileSync(casesFile, 'utf8')).cases;
+const casesDoc = JSON.parse(readFileSync(casesFile, 'utf8'));
+const cases = casesDoc.cases;
+// The `none` split: when the key was annotated, record which file did it (same helper as finalize.mjs).
+const splitProv = noneSplitProvenance(casesDoc);
 const routedRaw = JSON.parse(readFileSync(routedFile, 'utf8'));
-const { md, json } = scoreTrigger(cases, routedRaw);
+const { md, json } = scoreTrigger(cases, routedRaw, { provenance: splitProv || undefined, noneSplitPath: splitProv?.noneSplitPath });
 process.stdout.write(md);
 process.stderr.write('[json] ' + JSON.stringify(json.totals) + '\n');
 writeFileSync(routedFile.replace(/routed.*\.json$/, 'scorecard.json'), JSON.stringify(json, null, 2));

@@ -51,8 +51,8 @@
 // Prints a JSON object { cases: [...], summary } to stdout. A stale split entry (one that matches
 // no case) is printed to stderr and the run exits 1, so a stale entry cannot pass quietly.
 
-import { readFileSync, existsSync } from 'node:fs';
-import { resolve, dirname, join } from 'node:path';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { resolve, dirname, join, relative, basename, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildRoster, resolveExpected, resolveAccepted } from '../lib/selection-lib.mjs';
 import { applyNoneSplit, validateNoneSplit } from '../lib/none-split-lib.mjs';
@@ -98,12 +98,16 @@ function section(md, nameRe) {
 }
 const bullets = (ls) => ls.filter((l) => /^\s*-\s+/.test(l));
 const firstQuoted = (s) => { const m = s.match(/"([^"]+)"/); return m ? m[1].trim() : null; };
+// Where the first quoted span ends in `s`, measured on the RAW span (inner whitespace included), so
+// text after the closing quote is never confused with text inside it.
+const quoteEnd = (s) => { const m = s.match(/"([^"]+)"/); return m ? m.index + m[0].length : -1; };
 const namedSkill = (s) => { const m = s.match(/`?think-([a-z0-9-]+)`?/); return m ? m[1] : null; };
 // The tag sits BEFORE the quoted prompt, so neither firstQuoted nor the `after` slice below
 // is affected by its presence.
 const isGate = (b) => /^\s*-\s+\**\[gate\]/i.test(b);
 
 const cases = [];
+const namedById = new Map();
 let id = 0;
 const perSkill = {};
 for (const slug of slugs) {
@@ -131,8 +135,12 @@ for (const slug of slugs) {
       continue;
     }
     // strip the prompt span before looking for the named tool, so a think- inside the prompt is not mistaken for the answer
-    const after = b.slice(b.indexOf(`"${prompt}"`) + prompt.length + 2);
-    const expected = resolveExpected(namedSkill(after), slug, corpus);
+    const after = b.slice(quoteEnd(b));
+    const rawNamed = namedSkill(after);
+    const expected = resolveExpected(rawNamed, slug, corpus);
+    // A redirect that resolved to `none` (absent from this corpus, or the skill itself) is kept aside
+    // for the none-split rule only. It is never put on the case, so the key's bytes do not move.
+    if (rawNamed && expected === 'none' && rawNamed !== slug) namedById.set(`c${id + 1}`, rawNamed);
     const accept = resolveAccepted(after, expected, slug, corpus);
     cases.push({ id: `c${++id}`, prompt, expected, type: 'anti', source: slug, ...(accept ? { accept } : {}) });
     perSkill[slug].anti++;
@@ -148,12 +156,22 @@ if (!skipSplit) {
   if (existsSync(file)) {
     const text = readFileSync(file, 'utf8');
     let doc;
-    try { doc = JSON.parse(text); validateNoneSplit(doc); } catch (err) { console.error(`extract-cases: ${file}: ${err.message}`); process.exit(1); }
-    if (doc.entries.length) {
-      const r = applyNoneSplit(cases, doc, corpus);
+    // Every real skill, whatever this extraction includes: an entry for an unknown skill is an error.
+    const inventory = new Set(readdirSync(join(ROOT, 'skills'), { withFileTypes: true })
+      .filter((d) => d.isDirectory() && d.name.startsWith('think-') && existsSync(join(ROOT, 'skills', d.name, 'eval', 'cases.md')))
+      .map((d) => d.name.slice('think-'.length)));
+    let r;
+    try {
+      doc = JSON.parse(text);
+      validateNoneSplit(doc, inventory);
+      if (doc.entries.length) r = applyNoneSplit(cases, doc, corpus, { named: namedById, inventory });
+    } catch (err) { console.error(`extract-cases: ${file}: ${err.message}`); process.exit(1); }
+    if (r) {
       annotated = r.cases;
       staleSplit = r.unmatched;
-      noneSplit = { applied: r.applied.length, unmatched: r.unmatched.length, dropped: r.dropped.length, outOfScope: r.outOfScope, sha: casesFingerprint(text) };
+      const rel = relative(ROOT, file);
+      const shown = rel && !rel.startsWith('..') && !isAbsolute(rel) ? rel.split(sep).join('/') : basename(file);
+      noneSplit = { applied: r.applied.length, unmatched: r.unmatched.length, dropped: r.dropped.length, outOfScope: r.outOfScope, sha: casesFingerprint(text), path: shown };
     }
   }
 }
