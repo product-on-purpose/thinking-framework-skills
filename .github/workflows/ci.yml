@@ -41,7 +41,7 @@ jobs:
           path: .agent-skills-toolkit
 
       - name: Setup Node (pinned via .nvmrc)
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
           # Cache the toolkit's deps, not this repo's: the npm ci below runs in
@@ -84,7 +84,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Setup Node (pinned via .nvmrc)
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
 
@@ -104,7 +104,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Setup Node (pinned via .nvmrc)
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
           # This job's defaults.run.working-directory is site/, so the npm ci below installs
@@ -149,7 +149,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Setup Node (pinned via .nvmrc)
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
 
