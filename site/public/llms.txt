@@ -1,6 +1,6 @@
 # Thinking Framework Skills
 
-> An evidence-graded library of agent-executable thinking-method skills for Claude Code, Codex, and other AI agents. 64 skills, 4 tools, and 9 recipes; every skill produces a concrete, named artifact, and 3 of these components also run as Claude Code subagents. 150 methods were evaluated and graded, 64 ship as skills.
+> An evidence-graded library of agent-executable thinking-method skills for Claude Code, Codex, and other AI agents. 65 skills, 4 tools, and 9 recipes; every skill produces a concrete, named artifact, and 3 of these components also run as Claude Code subagents. 150 methods were evaluated and graded, 65 ship as skills.
 
 Machine-readable: [catalog.json](https://thinking-framework-skills.productonpurpose.com/catalog.json) (the invokable skills, tools, and recipes) and [evaluated.json](https://thinking-framework-skills.productonpurpose.com/evaluated.json) (all 150 evaluated methods). Full text: [llms-full.txt](https://thinking-framework-skills.productonpurpose.com/llms-full.txt) inlines every component for one-fetch ingestion.
 
@@ -73,6 +73,7 @@ Machine-readable: [catalog.json](https://thinking-framework-skills.productonpurp
 - [think-interest-based-negotiation](https://thinking-framework-skills.productonpurpose.com/frameworks/think-interest-based-negotiation/): separate both sides' interests from their positions, decide against your BATNA inside the mapped ZOPA, and invent options for mutual gain across differently-valued issues before dividing value
 - [think-linear-model-aggregation](https://thinking-framework-skills.productonpurpose.com/frameworks/think-linear-model-aggregation/): combine cues with a simple fixed formula instead of holistic judgment
 - [think-minimax-regret](https://thinking-framework-skills.productonpurpose.com/frameworks/think-minimax-regret/): minimize worst-case regret: build a regret (opportunity-loss) matrix over un-probabilized states and choose the option whose maximum regret is smallest
+- [think-objectives-first-alternative-generation](https://thinking-framework-skills.productonpurpose.com/frameworks/think-objectives-first-alternative-generation/): before listing options, list the decision's objectives, challenge the list for completeness, keep the fundamental objectives apart from the means, then generate alternatives from each fundamental objective in turn
 - [think-one-way-vs-two-way-door](https://thinking-framework-skills.productonpurpose.com/frameworks/think-one-way-vs-two-way-door/): classify by reversibility, match deliberation
 - [think-pairwise-comparison](https://thinking-framework-skills.productonpurpose.com/frameworks/think-pairwise-comparison/): rank when you cannot score: judge items two at a time, tally the binary wins into a comparison matrix, and derive an order without an absolute scale
 
@@ -128,4 +129,4 @@ Machine-readable: [catalog.json](https://thinking-framework-skills.productonpurp
 
 ## Evaluated, not shipped
 
-We evaluated 150 methods; 64 ship as skills. The other 86 are documented with the reasoning in the Framework Library. See [evaluated.json](https://thinking-framework-skills.productonpurpose.com/evaluated.json) and the [Framework Library](https://thinking-framework-skills.productonpurpose.com/library/).
+We evaluated 150 methods; 65 ship as skills. The other 85 are documented with the reasoning in the Framework Library. See [evaluated.json](https://thinking-framework-skills.productonpurpose.com/evaluated.json) and the [Framework Library](https://thinking-framework-skills.productonpurpose.com/library/).

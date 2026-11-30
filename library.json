@@ -502,6 +502,13 @@
         "version": "0.1.0",
         "tier": "universal",
         "status": "active"
+      },
+      {
+        "name": "think-objectives-first-alternative-generation",
+        "path": "skills/think-objectives-first-alternative-generation/SKILL.md",
+        "version": "0.1.0",
+        "tier": "universal",
+        "status": "active"
       }
     ],
     "workflows": [

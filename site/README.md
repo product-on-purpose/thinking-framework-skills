@@ -42,12 +42,12 @@ GitHub Pages via `.github/workflows/deploy-pages.yml` (manual `workflow_dispatch
 
 The site ships as of v0.11.0. All planned content layers are live:
 
-- **S0 + S1 (scaffold + generated pages):** frameworks (64 skills, 7 contested lenses), families (13), recipes (9), bibliography - generated and drift-gated.
+- **S0 + S1 (scaffold + generated pages):** frameworks (65 skills, 7 contested lenses), families (13), recipes (9), bibliography - generated and drift-gated.
 - **Learning layer:** getting-started, evidence model, how-to-read-a-page, does-this-work, build-with-the-library, composing skills, learning tracks.
 - **About / philosophy:** FAQ, philosophy, contributing, why-not index.
 - **Explore:** framework chooser (by job, by tier, explore lenses).
 - **Samples + Showcase:** worked-example corpus (63 skill samples), real-world application stories.
 - **Changelog:** human-readable release log; the changelog pages are generated from the root `CHANGELOG.md` + `RELEASE-NOTES.md`.
-- **Machine-readable surfaces at the site root:** `llms.txt`, `llms-full.txt`, `catalog.json` (77 entries: 64 skills, 4 tools, 9 recipes), `evaluated.json` (150 evaluated methods) - all generated + drift-gated.
+- **Machine-readable surfaces at the site root:** `llms.txt`, `llms-full.txt`, `catalog.json` (78 entries: 65 skills, 4 tools, 9 recipes), `evaluated.json` (150 evaluated methods) - all generated + drift-gated.
 
 Deploy is via GitHub Pages (`deploy-pages.yml`), triggered on push to `main`.

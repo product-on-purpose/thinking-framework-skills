@@ -54,6 +54,7 @@ One compact worked example per framework: a realistic situation, the prompt, and
 - [Fermi Estimation](./fermi-estimation/)
 - [Interest-Based Negotiation](./interest-based-negotiation/)
 - [Minimax Regret](./minimax-regret/)
+- [Objectives-First Alternative Generation](./objectives-first-alternative-generation/)
 - [One-Way vs Two-Way Door](./one-way-vs-two-way-door/)
 
 ## Strategy and opportunity

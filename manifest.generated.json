@@ -210,6 +210,11 @@
       "description": "Converts a conditional-probability or base-rate question into natural frequencies over a concrete population (for example 9 of 1000) to compute the correct posterior and expose base-rate neglect, and refuses to proceed without real input rates. Use when interpreting a test result, screening signal, or any \"given a positive, what is the real probability\" question."
     },
     {
+      "name": "think-objectives-first-alternative-generation",
+      "path": "skills/think-objectives-first-alternative-generation/SKILL.md",
+      "description": "Produces an objectives-to-alternatives sheet - challenges the decision maker's own list of objectives for completeness before any option exists, sorts means from fundamental objectives with one test each, then generates alternatives from each fundamental objective in turn. Use when a consequential choice has only the options already on the table, feels like the least bad of two, or when criteria are about to be picked for options nobody questioned. Never scores, chooses or combines alternatives. Not for climbing a ladder of purposes, comparing existing options, or building configurations."
+    },
+    {
       "name": "think-one-way-vs-two-way-door",
       "path": "skills/think-one-way-vs-two-way-door/SKILL.md",
       "description": "Produces a reversibility classification that triages a decision before any analysis - labeling it a reversible two-way door or a hard-to-reverse one-way door - and matches the deliberation and sign-off level to that verdict, so reversible calls are made fast and irreversible ones get real rigor. Use when it is unclear how much process a decision deserves, when a team is about to rubber-stamp something irreversible or convene a committee over something trivially reversible, or when a chronically slow org needs a defensible reason to move fast or slow down."

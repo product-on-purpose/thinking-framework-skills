@@ -3,10 +3,10 @@
   "generated_from": "frameworks/registry.mjs + library.json + skills/*/SKILL.md + skills/*/skill.meta.yml + _workflows/*.md + agents/*.md",
   "site": "https://thinking-framework-skills.productonpurpose.com/",
   "counts": {
-    "skills": 64,
+    "skills": 65,
     "tools": 4,
     "recipes": 9,
-    "total": 77
+    "total": 78
   },
   "entries": [
     {
@@ -1130,6 +1130,38 @@
       ],
       "subagent": null,
       "url": "https://thinking-framework-skills.productonpurpose.com/frameworks/think-natural-frequency-bayesian/"
+    },
+    {
+      "slug": "objectives-first-alternative-generation",
+      "type": "skill",
+      "invocation": "think-objectives-first-alternative-generation",
+      "name": "Objectives-first alternative generation",
+      "family": "decision-and-option-evaluation",
+      "evidence_tier": "P",
+      "mechanism": "before listing options, list the decision's objectives, challenge the list for completeness, keep the fundamental objectives apart from the means, then generate alternatives from each fundamental objective in turn",
+      "when_to_use": "Use when a consequential choice has only the options already on the table, feels like the least bad of two, or when criteria are about to be picked for options nobody questioned. Never scores, chooses or combines alternatives. Not for climbing a ladder of purposes, comparing existing options, or building configurations.",
+      "artifact": "objectives-to-alternatives-sheet",
+      "status": "active",
+      "caveat_first": false,
+      "posture": null,
+      "recommendation_policy": null,
+      "aliases": [
+        "Value-Focused Thinking",
+        "VFT",
+        "objectives-first thinking",
+        "fundamental objectives hierarchy",
+        "objective elicitation",
+        "means-ends objectives network",
+        "objective-stimulated alternative generation"
+      ],
+      "in_recipes": [],
+      "likely_companions": [
+        "think-decision-option-review",
+        "think-morphological-analysis",
+        "think-abstraction-laddering"
+      ],
+      "subagent": null,
+      "url": "https://thinking-framework-skills.productonpurpose.com/frameworks/think-objectives-first-alternative-generation/"
     },
     {
       "slug": "one-way-vs-two-way-door",

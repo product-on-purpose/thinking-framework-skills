@@ -1,0 +1,96 @@
+# Rich sidecar for the think-objectives-first-alternative-generation skill.
+# Schema note: this file's SHAPE may still reconcile with agent-skills-toolkit conventions. That is a schema question, not this skill's lifecycle status (see identity.status).
+# A hand-authored summary of evidence/dossier.md (the source of truth).
+#
+# Naming: id = thinking-framework-skills.objectives-first-alternative-generation;
+# slug = bare method = objectives-first-alternative-generation;
+# installable name = prefix + slug = think-objectives-first-alternative-generation (matches the skill directory).
+
+identity:
+  id: thinking-framework-skills.objectives-first-alternative-generation
+  slug: objectives-first-alternative-generation
+  name: think-objectives-first-alternative-generation
+  display_name: Objectives-First Alternative Generation (objectives-to-alternatives sheet)
+  version: 0.1.0
+  status: active        # draft | experimental | active | deprecated | archived
+  maturity: alpha       # both eval stamps below are unmeasured; promote to measured only when both read measured-*
+
+classification:
+  primary_family: decision-and-option-evaluation
+  secondary_families: [divergent-ideation, assumption-and-belief-challenge]
+  thinking_modes: [divergent, critical, goal-directed]
+  problem_contexts: [high-stakes, narrow-option-set, unstated-objectives]
+  use_cases:
+    - challenge a decision maker's own list of objectives for completeness before any option exists
+    - sort means objectives from fundamental objectives with one test per objective
+    - generate alternatives from each fundamental objective in turn, each tagged with its source objective
+    - return the options the decision maker arrived with to the pool, tagged original and unscored
+    - hand the fundamental objectives to a separate comparison as proposed criteria
+  poor_fit_cases:
+    - options that are genuinely fixed (a ratification vote or a forced binary choice)
+    - scoring, ranking or choosing between options (that is decision-option-review)
+    - choosing the altitude or framing of the problem (that is abstraction-laddering or problem-restatement)
+    - combining alternatives into configurations (that is morphological-analysis)
+    - a trivial or cheaply reversible decision
+    - a conflict of values between parties (that is interest-based-negotiation or ethical-matrix)
+    - an agent supplying the objectives in place of the decision maker
+
+interface:
+  required_inputs:
+    - the decision, and the decision maker's own statements of what they want from it
+  optional_inputs:
+    - the options already on the table
+    - hard constraints
+    - a master list of objectives for this kind of decision, if a real one exists
+  primary_artifact_type: objectives-to-alternatives-sheet
+  output_formats: [markdown]
+
+execution:
+  mode: inline                 # inline | forked
+  recipe_suitable: true
+  likely_companions:
+    - thinking-framework-skills.decision-option-review
+    - thinking-framework-skills.morphological-analysis
+    - thinking-framework-skills.abstraction-laddering
+
+relationships:
+  often_follows:
+    - thinking-framework-skills.problem-restatement          # settle the frame, then ask what the decision maker wants from it
+  often_precedes:
+    - thinking-framework-skills.decision-option-review       # the fundamental objectives become its criteria
+    - thinking-framework-skills.morphological-analysis       # combining alternatives into configurations
+  complements:
+    - thinking-framework-skills.abstraction-laddering        # one chain of purposes to choose an altitude vs a list of objectives that generate options
+    - thinking-framework-skills.one-way-vs-two-way-door     # depth of deliberation vs the spread of options
+  overlaps_with:
+    - thinking-framework-skills.abstraction-laddering
+    - thinking-framework-skills.decision-option-review
+  variants: []
+
+quality:
+  trigger_eval_status: not-run
+  output_eval_status: not-run
+  known_failure_modes:
+    - writing the decision maker's objectives for them, or generating from an unconfirmed agent suggestion
+    - treating a means objective (a signup count, a loading dock) as an end, so alternatives come from the means
+    - letting the means-ends sort grow into a ladder of purposes, which crosses into abstraction-laddering
+    - offering sample objectives as starting examples, which helped less than a warning and category names in the human studies
+    - scoring, ranking or choosing between the alternatives, or merging them into packages
+    - dropping an alternative because it serves the other objectives badly, which is the comparison step's job
+    - claiming better decisions, or claiming that a fresh-context pass is proven better for this task
+
+evidence:
+  evidence_tier: "P"   # governing; narrow. Completeness M, objective-cued generation M at most and leaning lower, means-ends sort C, better decisions not shown
+  confidence: medium that people omit objectives and that a warning plus a recognition check recovers some; low to medium that objectives raise the number and quality of alternatives; low that the move improves decisions; lower for agents
+  transferred_evidence: true       # all evidence is from human studies, mostly of personal decisions; the one agent study is cautionary and sets no tier
+  lineage:
+    derived_from: [Keeney objectives-first decision analysis, objective elicitation and recognition prompts, objective-stimulated alternative generation]
+  source_dossier: evidence/dossier.md
+  attribution_required: true       # credit Ralph L. Keeney; "Value-Focused Thinking" is his academic term and the skill is not branded with it
+  trademark: none
+
+implementation:
+  skill_path: skills/think-objectives-first-alternative-generation/SKILL.md
+  references_path: skills/think-objectives-first-alternative-generation/references/
+  evidence_path: skills/think-objectives-first-alternative-generation/evidence/dossier.md
+  evals_path: skills/think-objectives-first-alternative-generation/eval/

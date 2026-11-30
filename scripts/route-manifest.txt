@@ -69,6 +69,7 @@
 /frameworks/think-minimax-regret/index.html
 /frameworks/think-morphological-analysis/index.html
 /frameworks/think-natural-frequency-bayesian/index.html
+/frameworks/think-objectives-first-alternative-generation/index.html
 /frameworks/think-one-way-vs-two-way-door/index.html
 /frameworks/think-pairwise-comparison/index.html
 /frameworks/think-parallel-perspectives-review/index.html
@@ -150,6 +151,7 @@
 /library/moat-defensibility-lens/index.html
 /library/multi-criteria-decision-analysis/index.html
 /library/note-and-vote/index.html
+/library/objectives-first-alternative-generation/index.html
 /library/ooda-loop/index.html
 /library/opportunity-solution-tree/index.html
 /library/outside-in-inside-out-framing/index.html
@@ -220,6 +222,7 @@
 /samples/minimax-regret/index.html
 /samples/morphological-analysis/index.html
 /samples/natural-frequency-bayesian/index.html
+/samples/objectives-first-alternative-generation/index.html
 /samples/one-way-vs-two-way-door/index.html
 /samples/parallel-perspectives-review/index.html
 /samples/pyramid-principle/index.html
