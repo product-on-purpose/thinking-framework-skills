@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Added
+
+- **A new skill, `think-causal-dag-adjustment-check`, the 64th (bundle B1).** It audits an observational causal claim. It draws the causal graph the user states as an edge list, gives each variable its structural role, and derives what the comparison must adjust for and what it must not: mediators and other descendants of the exposure, and conditioning that opens a collider path, including a sample filtered on a collider or on the outcome. It stops at the adjustment set and the assumptions it rests on. It never invents an arrow, never certifies a claim, and never computes an effect, a probability or a counterfactual. An experiment is a handoff to pm-skills. The artifact is a causal adjustment audit. Tier P, transferred from human health research and not validated for agent use. The registry row, admitted on 2026-11-03, moves from `cand` to `shipped`, and the catalog grows to 57 core + 7 contested. The always-loaded skill and command descriptions grow by 678 characters, from 35,320 to 35,998 (+1.92%). Two adversarial reviews, by Codex and by an Opus verifier, found errors in the first draft's causal rules (a collider's status is path-specific, an unmeasured common cause can be blocked by measured variables, and a proxy narrows a bias without removing it) and in its worked example, and all were fixed before merge. The skill is not yet measured; bundle B3 measures it.
+
+### Changed
+
+- **`think-process-tracing` routes cross-case comparisons to the new skill.** Its When NOT to Use bullet on cross-case generalization named only QCA. It now also names `think-causal-dag-adjustment-check` for observational comparisons across many units. The bullet reaches the router's catalog as `not_use`.
+
 ## [0.22.0] - 2026-11-29
 
 **The two wave-4 documentation candidates are vetted and admitted, the research engine can read source pages, and the backlog has a priority order (#239-#249).** No new skills and no governing-tier changes; the catalog stays 56 core + 7 contested. The registry stays at 150 evaluated methods, and the rows still marked preliminary fall from 12 to 10.
