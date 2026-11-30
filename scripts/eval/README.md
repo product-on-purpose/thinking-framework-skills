@@ -68,7 +68,7 @@ So there are two questions, and until now only one had an instrument:
 | Question | Corpus | Instrument |
 |---|---|---|
 | Which of the 65 **frameworks** fits this situation? | `recommendable.json` (enriched) | `route.workflow.mjs` |
-| Which **installed tool** would an agent invoke? | `manifest.generated.json` - 67 skills + 10 commands, name + description only | `skill-selection.workflow.mjs` |
+| Which **installed tool** would an agent invoke? | `manifest.generated.json` - 69 skills + 10 commands, name + description only | `skill-selection.workflow.mjs` |
 
 The second is the question the meta-skills' trigger contracts actually make, and it is also the only one that can see **guardrail 6**: the nine recipe commands added always-loaded description surface, but the trigger eval routes against a corpus the commands never touched, so it cannot detect command interference at all.
 
@@ -85,7 +85,7 @@ A "Should NOT trigger" bullet tagged `[gate]` before its quoted prompt means: th
 ### Running it
 
 ```
-node scripts/eval/extract-roster.mjs --corpus > roster.json     # the 77-tool corpus
+node scripts/eval/extract-roster.mjs --corpus > roster.json     # the 79-tool corpus
 node scripts/eval/extract-cases.mjs --roster > cases.json        # answer key, roster resolution
 # write a blind copy ([{id,prompt}] only), then:
 #   Workflow scriptPath: scripts/eval/skill-selection.workflow.mjs
@@ -93,7 +93,7 @@ node scripts/eval/extract-cases.mjs --roster > cases.json        # answer key, r
 node scripts/eval/score-selection.mjs <YYYY-MM-DD> cases.json routed.json --model <resolved model id>
 ```
 
-`score-selection.mjs` reuses `finalize.buildArtifacts` (so the paired `.md`/`.json` cannot drift) and adds what this eval owns: provenance (model, corpus, sampling, gate exclusions), the guardrail-6 command-pick tally, and stamping **only** the skills the run measured. That last point matters: `finalize.mjs`'s default walks the 65 registry frameworks, so finalizing a selection run through it would re-stamp 63 sidecars off a run that never looked at them.
+`score-selection.mjs` reuses `finalize.buildArtifacts` (so the paired `.md`/`.json` cannot drift) and adds what this eval owns: provenance (model, corpus, sampling, gate exclusions), the guardrail-6 command-pick tally, and stamping **only** the skills the run measured. That last point matters: `finalize.mjs`'s default walks the 65 registry frameworks, so finalizing a selection run through it would re-stamp 65 sidecars off a run that never looked at them.
 
 Scorecards land as `<date>-skill-selection-trigger-eval.{md,json}` with `generated: "SKILL-SELECTION eval"` - a distinct kind, so a reader holding both scorecards can tell which question each answers. Gate layer 15 requires `provenance.model` and `provenance.corpus` for this kind (the older trigger runs genuinely carry none, which is why their numbers can only be re-measured, not reproduced).
 
@@ -335,6 +335,6 @@ For every skill the committed scorecards measured, this compares the newest scor
 - **Finalize-driven flow**: implemented. `finalize.mjs` is the canonical commit path; `score.mjs` / `score-output.mjs` are now ad-hoc inspection tools only.
 - **Meta-skill coverage**: **all 4 fully measured** (trigger + output). `think-research-framework` is output-unmeasurable by the *generic* produce-then-judge harness - it dispatches to a subagent with web search and its SKILL.md forbids inline research - so the **dispatch output eval** above was built for it and scored it **6/6 on 2026-09-11** (`docs/internal/eval-results/2026-09-11-research-framework-output-eval.*`). It reads `maturity: measured`; no tool in the library is `alpha` in `docs/internal/backlog.md`.
 - **Dispatch output eval**: implemented - a faithful-dispatch producer in an isolated worktree, a judge that grades only what a model may decide, and a deterministic validator pass for the one check a model must not decide.
-- **Skill-selection eval**: implemented - the sibling instrument that routes against the installed roster (67 skills + 10 commands) instead of the framework catalog. It is the only instrument that can measure the four meta-skills, and the only one that can answer guardrail 6's command-interference question.
+- **Skill-selection eval**: implemented - the sibling instrument that routes against the installed roster (69 skills + 10 commands) instead of the framework catalog. It is the only instrument that can measure the four meta-skills, and the only one that can answer guardrail 6's command-interference question.
 - **Combined run (Task 8)**: implemented - `eval.workflow.mjs` runs both halves in one Workflow call, making a full pass three commands. Its prompts are verbatim copies of the two single-half runners (a Workflow script cannot import) and `tests/eval-workflow-prompts.test.mjs` asserts they stay byte-identical, because a prompt is the instrument.
 - **Scorecard pairing guard**: implemented - `check-eval-results.mjs` is the 14th `check.mjs` layer; reds CI if any committed scorecard is missing its `.md`/`.json` twin or is malformed.

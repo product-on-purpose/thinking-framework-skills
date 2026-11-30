@@ -9,7 +9,7 @@ generated_status: true
 
 ## What it is
 
-Draft-blind verification checks a draft's factual claims by re-asking them, not by re-reading them. The reasoner lists the draft's checkable claims. It turns each claim into an open verification question that does not carry the draft's answer, such as "In what year did the company file for bankruptcy?" rather than "Did it file in 2009?". It answers each question in a fresh context that cannot see the draft. Then it compares each answer with the claim it came from. Where the two disagree, it revises the draft or marks the claim as unverified.
+Draft-blind verification checks a draft's factual claims by re-asking them, not by re-reading them. The reasoner lists the draft's checkable claims. It turns each claim into an open verification question that does not carry the draft's answer, such as "Did the company file for bankruptcy? If so, in what year?" rather than "Did it file in 2009?" or "In what year did the company file for bankruptcy?", which asserts the filing. It answers each question in a fresh context that cannot see the draft. Then it compares each answer with the claim it came from. Where the two disagree, it revises the draft or marks the claim as unverified.
 
 The move has two working parts, and the evidence treats them differently.
 
@@ -48,7 +48,7 @@ Two features of these numbers matter for the grade.
 
 **One source was not assessed in this run.** The wave-4 first-hand check confirmed the record and abstract of George and Stuhlmüller (2023, WIESP), a factored-verification evaluation on HaluEval from authors affiliated with Elicit, a company that sells research tools. It carries a vendor flag. This run had no search budget left to read it, so it is neither graded nor counted here.
 
-**Transferred evidence shows that a separate pass beats an instruction to ignore.** Two studies test the same structural ingredient on input context rather than on a draft. In System 2 Attention, a separate pass rewrote the prompt to remove distracting material, and accuracy rose from 62.8% to 80.3%. An instruction to ignore the distraction reached 71.7% (Weston and Sukhbaatar 2023, arXiv preprint). Weston is also a Chain-of-Verification author, so this is the same research group. In SimToM, a separate pass filtered a story down to what one character knows, and GPT-3.5 on the ToMI benchmark rose from 67.25 to 81.0. A single combined prompt reached 58.75 (Wilf, Lee, Liang and Morency 2024, ACL). Neither study verifies a draft. They are the direct evidence for the library-wide fresh-context rule queued as decision D7, and they transfer to this method only as support for its blindness ingredient.
+**Transferred evidence shows that a separate pass beats an instruction to ignore.** Two studies test the same structural ingredient on input context rather than on a draft. In System 2 Attention, a separate pass rewrote the prompt to remove distracting material, and LLaMA-2-70B-chat's accuracy on factual questions rose from 62.8%, the baseline on the original distractor prompt, to 80.3%. An instruction to ignore the distraction reached 71.7% (Weston and Sukhbaatar 2023, arXiv preprint). Weston is also a Chain-of-Verification author, so this is the same research group. In SimToM, a separate pass filtered a story down to what one character knows, and GPT-3.5-turbo on the ToMI benchmark's false-belief questions rose from 67.25 to 81.0. A single combined prompt reached 58.75. Those three scores are for the false-belief subset only; on all ToMI questions the baseline scored 68.6, the separate pass 72.8 and the single prompt 67.5 (Wilf, Lee, Liang and Morency 2024, ACL, Table 2; the subset qualifier was added after a first-hand re-read on 2026-11-30). Neither study verifies a draft. They are the direct evidence for the library-wide fresh-context rule queued as decision D7, and they transfer to this method only as support for its blindness ingredient.
 
 **Three other groups bound the move.**
 
@@ -73,7 +73,7 @@ Read together, these results place draft-blind verification in a narrow class: d
 
 ## Why it is / is not a skill here
 
-Verdict: **Build, as a candidate (`cand`), governed at C.** This keeps the verdict and tier of the wave-4 admission, decision D3 (admit draft-blind verification), recorded in `docs/internal/research/2026-10-19-wave4-external-research.md`. It corrects the admission's reasoning in three places.
+Verdict: **Build, governed at C.** At vetting (2026-10-20) the status stayed `cand`. The candidate was admitted on 2026-11-03 and built as the skill `think-draft-blind-verification` on 2026-11-30. This keeps the verdict and tier of the wave-4 admission, decision D3 (admit draft-blind verification), recorded in `docs/internal/research/2026-10-19-wave4-external-research.md`. It corrects the admission's reasoning in three places.
 
 **Correction 1: the move has one direct test, not three.** The admission said that three ablations from two research groups isolate the ingredient. Only Chain-of-Verification verifies a draft. System 2 Attention, from the same group, and SimToM remove input context in a separate pass. They support the blindness ingredient by transfer, and they are the direct evidence for decision D7.
 

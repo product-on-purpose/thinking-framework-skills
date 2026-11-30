@@ -29,7 +29,7 @@ classification:
     - claims the model cannot know (private, obscure or newer than its training), where blinding adds no knowledge
     - arithmetic, logic, planning, forecasts or opinion (the move is shown only for closed-book factual recall)
     - a source or tool is available (it outranks the blind answers)
-    - a person checking alone with no second reader or delay (an instruction to disregard does not work)
+    - a person checking alone with no second reader or delay (an instruction to disregard did not fully remove influence)
     - attacking a thesis (red-team-light), labelling claim types (evidence-vs-inference-sort), sharpening one numeric estimate (dialectical-bootstrapping)
 
 interface:
@@ -66,7 +66,7 @@ quality:
   output_eval_status: not-run
   known_failure_modes:
     - treating agreement as confirmation, when a belief the model holds consistently returns unchanged (blinding adds no knowledge the model lacks)
-    - questions that leak the claimed value, offer it among options, or ask for confirmation, which carries the draft's answer into the blind pass
+    - questions that leak the claimed value, offer it among options, ask for confirmation, assert an event the draft states, or supply another question's answer, which carries the draft into the blind pass
     - running the joint, draft-visible variant and reporting it as a blind result
     - verifying judgments, forecasts, arithmetic or reasoning steps, which the move is not shown to improve and which self-correction can make worse
     - swapping the blind answer into the draft on a conflict without a source, or editing rows that did not conflict
