@@ -4,7 +4,7 @@ Curated, user-facing highlights per release. For the full technical history, see
 
 ## v0.23.0
 
-**Three new thinking skills ship, and each was measured before release.** No existing skill's overall evidence grade changes; the catalog grows to 59 evidence-graded core skills plus 7 contested lenses.
+**Three new thinking skills ship, and each was measured before release.** One measured miss led to a procedure fix in `think-objectives-first-alternative-generation` after its measurement, so that fix ships unmeasured. No existing skill's overall evidence grade changes; the catalog grows to 59 evidence-graded core skills plus 7 contested lenses.
 
 ### For everyone
 
