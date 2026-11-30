@@ -2,6 +2,24 @@
 
 Curated, user-facing highlights per release. For the full technical history, see [`CHANGELOG.md`](CHANGELOG.md). For everything in the library, browse the [live docs site](https://thinking-framework-skills.productonpurpose.com/).
 
+## v0.23.0
+
+**Three new thinking skills ship, and each was measured before release.** One measured miss led to a procedure fix in `think-objectives-first-alternative-generation` after its measurement, so that fix ships unmeasured. No existing skill's overall evidence grade changes; the catalog grows to 59 evidence-graded core skills plus 7 contested lenses.
+
+### For everyone
+
+- **Check a causal claim before you trust it.** `think-causal-dag-adjustment-check` draws the causal graph you state and says what a comparison must adjust for and what it must not. It never invents an arrow and never computes an effect.
+- **List what you want before you list options.** `think-objectives-first-alternative-generation` challenges your objectives for completeness, then generates alternatives from each one on its own. It hands the comparison to the option review.
+- **Check a draft's facts without its influence.** `think-draft-blind-verification` asks one open question per factual claim and answers it in a fresh context that never saw the draft. An agreement reads "not contradicted", never "confirmed".
+- **The new skills were measured.** In the routing eval, all 20 of their should-fire situations went to the right skill, and none of their 22 should-not-fire situations was grabbed. Their artifacts passed 44 of 47 output checks.
+- **The trust page is re-measured.** Routing across all 66 skills scored 396 of 396, with zero false fires on 401 anti-cases, and the page says which figures are open-book.
+
+### For builders and contributors
+
+- **The eval can split what `none` means.** A separate answer-key file classifies each "names no tool" case as no-tool or as a category of tool, and it is rescoring only. It ships empty, and the maintainer classifies.
+- **Ten wave-4 fold rows are vetted and staged,** with their decisions left to the maintainer.
+- **Two eval tools are fixed.** The skill-selection scorecard no longer mislabels a run note or claims context a run did not have. The coverage probe reads a roster's ids.
+
 ## v0.22.0
 
 **Two more methods are vetted and documented, and the research engine can now read its sources.** No new frameworks and no changes to any skill's overall evidence grade; the catalog stays 56 evidence-graded core skills plus 7 contested lenses.
