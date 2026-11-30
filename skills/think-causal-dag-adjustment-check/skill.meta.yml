@@ -23,8 +23,8 @@ classification:
   use_cases:
     - audit whether an observational comparison can carry a causal claim
     - draw the assumed causal graph as an edge list with each arrow's basis (user-stated, cited, assumed)
-    - give each variable its structural role (confounder, mediator, collider) with the path that gives it that role
-    - derive both what the comparison must adjust for and what it must not (mediators, colliders, a sample selected on a collider)
+    - give each variable its structural role on each path (confounder, mediator, collider, proxy) with the path that gives it that role
+    - derive both what the comparison must adjust for and what it must not (descendants of the exposure such as mediators, and any control or sample filter that opens a collider path)
     - report any plausible alternative graph that changes the adjustment set
   poor_fit_cases:
     - a randomized experiment (random assignment answers the back-door question; hand off to pm-skills)
@@ -69,15 +69,16 @@ quality:
   output_eval_status: not-run
   known_failure_modes:
     - inventing an arrow, or presenting a model-generated graph as a finding
-    - treating a mediator as a confounder and adjusting for it (the error people make most, per Ellison 2021)
+    - adjusting for a mediator as if it were a confounder (in Ellison 2021, students misclassified mediators far more often than confounders, though competing exposures were misclassified more often still; the study measured classification, not adjustment)
     - keeping a sample filtered on a collider, or on the outcome itself, without naming the path
     - certifying the causal claim, or computing an effect, a probability or a counterfactual
     - hiding an alternative plausible graph that changes the adjustment set
-    - returning a reassuring adjustment set when an unmeasured common cause leaves the comparison not identifiable
+    - returning a reassuring adjustment set when an unmeasured common cause leaves a back-door path that no measured set blocks, or presenting a proxy as a resolution
+    - treating collider status as a property of a variable rather than of a path (a variable can be a confounder on one path and a collider on another)
 
 evidence:
   evidence_tier: "P"   # governing; proven graphical rules, widely used, no controlled outcome study
-  confidence: high that the graphical rules are valid given a correct graph; low that running the check improves causal judgment, and lower for agents (no such study exists)
+  confidence: high that the graphical rules are valid given a correct graph; low that running the check improves causal judgment, and lower for agents (the research review found no such study)
   transferred_evidence: true       # all evidence is from human health research; the agent line is mixed and sets no tier
   lineage:
     derived_from: [Pearl causal diagrams, back-door criterion, overadjustment bias, collider (endogenous selection) bias]
