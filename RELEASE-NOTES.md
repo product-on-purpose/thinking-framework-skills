@@ -2,6 +2,24 @@
 
 Curated, user-facing highlights per release. For the full technical history, see [`CHANGELOG.md`](CHANGELOG.md). For everything in the library, browse the [live docs site](https://thinking-framework-skills.productonpurpose.com/).
 
+## v0.22.0
+
+**Two more methods are vetted and documented, and the research engine can now read its sources.** No new frameworks and no changes to any skill's overall evidence grade; the catalog stays 56 evidence-graded core skills plus 7 contested lenses.
+
+### For everyone
+
+- **Tree of Thoughts and Immunity to Change are vetted.** Both stay documentation pages, not skills. Tree of Thoughts helps on puzzles whose partial steps can be checked, and it needs several model calls. Immunity to Change has been compared with anything only as a multi-week coached program. Each page now carries corrected facts and its verifier's findings.
+- **Five-whys is stricter.** When the chain of causes branches, the skill now names no fix and hands the problem to the issue tree.
+- **Three figures in the library pages are corrected** from the vendors' own websites.
+- **The docs site is up to date,** with no known dependency advisories, and its diagrams were checked in a browser.
+
+### For builders and contributors
+
+- **The research engine has `WebFetch`, for reading sources only,** and must say which sources it read in full.
+- **The gate checks that every skill has its template, example and dossier files.**
+- **Dependabot watches `site/` and the GitHub Actions.**
+- **The backlog has a priority order.** The next bundles are three new skill builds, a causal DAG adjustment check first, then their measurement.
+
 ## v0.21.0
 
 **The routing eval now makes sure its agents read the whole catalog, and its figures held when they did.** No new frameworks and no changes to any skill's overall evidence grade; the catalog stays 56 evidence-graded core skills plus 7 contested lenses.
