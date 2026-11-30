@@ -23,7 +23,7 @@ Reasoning degrades when evidence (what is actually observed or verifiable) is bl
 
 ## When NOT to Use
 
-- As a fact-checker. It labels what *kind* of claim something is, not whether it is true.
+- As a fact-checker. It labels what *kind* of claim something is, not whether it is true. To check a draft's factual claims against answers from a context that never saw the draft, use `think-draft-blind-verification`, which reports an agreement as "not contradicted", never as confirmed.
 - On creative or exploratory work where rigor is not the point.
 - On trivial claims, where sorting produces only noise.
 - When the claims are already well-sourced and the leaps are already explicit.

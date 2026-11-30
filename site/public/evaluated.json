@@ -3,8 +3,8 @@
   "generated_from": "frameworks/registry.mjs",
   "counts": {
     "total": 150,
-    "shipped": 65,
-    "not_shipped": 85
+    "shipped": 66,
+    "not_shipped": 84
   },
   "families": [
     {
@@ -534,12 +534,12 @@
       "name": "Draft-blind verification",
       "family": "assumption-and-belief-challenge",
       "tier": "C",
-      "status": "cand",
+      "status": "shipped",
       "verdict": "build",
       "fold_into": null,
       "preliminary": false,
       "mechanism": "check a draft's claims in a fresh pass that cannot see the draft: list the claims, answer a verification question for each independently, then reconcile",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/frameworks/think-draft-blind-verification/"
     },
     {
       "slug": "e-prime-translation",

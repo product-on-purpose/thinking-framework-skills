@@ -101,7 +101,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Consider the unknowns | before committing to a judgment, explicitly list the relevant variables you cannot observe and weigh the gap they leave | M | `[shipped]` |
 | Ideological Turing Test | state an opposing view well enough that its holders cannot tell you are not one of them | C | `[fold]` -> Red Team / Blue Team |
 | Analysis of Competing Hypotheses (ACH) | score every piece of evidence against every hypothesis for its power to disprove, and favor the hypothesis with the least inconsistent evidence | X | `[shipped]` |
-| Draft-blind verification | check a draft's claims in a fresh pass that cannot see the draft: list the claims, answer a verification question for each independently, then reconcile | C | `[cand]` |
+| Draft-blind verification | check a draft's claims in a fresh pass that cannot see the draft: list the claims, answer a verification question for each independently, then reconcile | C | `[shipped]` |
 | Linear Sequential Unmasking (sequential evaluation) | record a judgment from the task-relevant evidence before any biasing context is revealed, then reveal the context in a fixed order and allow a change only for a named reason | C | `[fold]` -> Belief-update routine (preliminary) |
 | E-Prime translation | restate each 'X is Y' conclusion without any form of the verb to be, so that it says who observed what | A | `[fold]` -> Evidence vs Inference Sort (preliminary) |
 | Structured Self-Critique | have the team that produced an analysis critique it against a fixed set of questions about its sources, assumptions and alternative outcomes before it is finalized | P | `[fold]` -> Red Team / Blue Team (preliminary) |

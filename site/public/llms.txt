@@ -1,6 +1,6 @@
 # Thinking Framework Skills
 
-> An evidence-graded library of agent-executable thinking-method skills for Claude Code, Codex, and other AI agents. 65 skills, 4 tools, and 9 recipes; every skill produces a concrete, named artifact, and 3 of these components also run as Claude Code subagents. 150 methods were evaluated and graded, 65 ship as skills.
+> An evidence-graded library of agent-executable thinking-method skills for Claude Code, Codex, and other AI agents. 66 skills, 4 tools, and 9 recipes; every skill produces a concrete, named artifact, and 3 of these components also run as Claude Code subagents. 150 methods were evaluated and graded, 66 ship as skills.
 
 Machine-readable: [catalog.json](https://thinking-framework-skills.productonpurpose.com/catalog.json) (the invokable skills, tools, and recipes) and [evaluated.json](https://thinking-framework-skills.productonpurpose.com/evaluated.json) (all 150 evaluated methods). Full text: [llms-full.txt](https://thinking-framework-skills.productonpurpose.com/llms-full.txt) inlines every component for one-fetch ingestion.
 
@@ -39,6 +39,7 @@ Machine-readable: [catalog.json](https://thinking-framework-skills.productonpurp
 - [think-argument-mapping](https://thinking-framework-skills.productonpurpose.com/frameworks/think-argument-mapping/): diagram claim, reasons, co-premises, objections
 - [think-authentic-dissent](https://thinking-framework-skills.productonpurpose.com/frameworks/think-authentic-dissent/): engineer for genuine minority dissent (not role-played)
 - [think-consider-the-unknowns](https://thinking-framework-skills.productonpurpose.com/frameworks/think-consider-the-unknowns/): before committing to a judgment, explicitly list the relevant variables you cannot observe and weigh the gap they leave
+- [think-draft-blind-verification](https://thinking-framework-skills.productonpurpose.com/frameworks/think-draft-blind-verification/): check a draft's claims in a fresh pass that cannot see the draft: list the claims, answer a verification question for each independently, then reconcile
 - [think-evidence-vs-inference-sort](https://thinking-framework-skills.productonpurpose.com/frameworks/think-evidence-vs-inference-sort/): label claims evidence / inference / assumption
 - [think-ladder-of-inference-check](https://thinking-framework-skills.productonpurpose.com/frameworks/think-ladder-of-inference-check/): reconstruct the climb from data to conclusion
 - [think-natural-frequency-bayesian](https://thinking-framework-skills.productonpurpose.com/frameworks/think-natural-frequency-bayesian/): re-express conditional probabilities as frequencies
@@ -129,4 +130,4 @@ Machine-readable: [catalog.json](https://thinking-framework-skills.productonpurp
 
 ## Evaluated, not shipped
 
-We evaluated 150 methods; 65 ship as skills. The other 85 are documented with the reasoning in the Framework Library. See [evaluated.json](https://thinking-framework-skills.productonpurpose.com/evaluated.json) and the [Framework Library](https://thinking-framework-skills.productonpurpose.com/library/).
+We evaluated 150 methods; 66 ship as skills. The other 84 are documented with the reasoning in the Framework Library. See [evaluated.json](https://thinking-framework-skills.productonpurpose.com/evaluated.json) and the [Framework Library](https://thinking-framework-skills.productonpurpose.com/library/).

@@ -134,8 +134,8 @@ A skill's procedure sometimes tells the agent to set material aside for a later 
 
 Three results support this, checked first-hand on 2026-10-19. See [`research/2026-10-19-wave4-external-research.md`](research/2026-10-19-wave4-external-research.md), "First-hand checks."
 
-- **System 2 Attention** (Weston and Sukhbaatar, 2023, arXiv 2311.11829). An instruction to ignore distracting text reached 71.7 percent accuracy. A separate rewrite pass that never saw the distracting text reached 80.3 percent.
-- **SimToM** (Wilf et al., 2024, ACL, arXiv 2311.10227). A single combined prompt reached 58.75 on ToMI with GPT-3.5. A separate perspective-taking pass reached 81.0.
+- **System 2 Attention** (Weston and Sukhbaatar, 2023, arXiv 2311.11829). On LLaMA-2-70B-chat, the original distractor prompt reached 62.8 percent accuracy and an instruction to ignore the distracting text reached 71.7 percent. A separate rewrite pass that never saw the distracting text reached 80.3 percent.
+- **SimToM** (Wilf et al., 2024, ACL, arXiv 2311.10227). On ToMI's false-belief questions with GPT-3.5-turbo, a single combined prompt reached 58.75 and a separate perspective-taking pass reached 81.0. Those are false-belief-subset scores; on all ToMI questions the two reached 67.5 and 72.8 (Table 2, re-read 2026-11-30).
 - **People**, not agents, show the same gap. Instructions to disregard evidence do not remove its influence (Steblay, Hosch, Culhane and McWethy, 2006, *Law and Human Behavior* 30(4):469-492, a meta-analysis of 48 studies).
 
 Applied 2026-10-20 to four skills: `think-brainwriting`, `think-veil-of-ignorance-reasoning`, `think-after-action-review`, and `think-reference-class-forecasting`. Applied 2026-11-03 to the two skills left as a follow-up, because another agent was editing both on 2026-10-20: `think-red-team-light` (step 2, where the critic would otherwise attack a thesis it argued for) and `think-parallel-perspectives-review` (step 3, one subagent per lens).

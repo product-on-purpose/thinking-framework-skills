@@ -5,7 +5,7 @@
 > component is not listed here, the advisor must describe the step in plain language
 > rather than name a skill. Regenerate when components change.
 
-## Skills (65)
+## Skills (66)
 
 | Skill (`name`) | Family | Tier | What it does |
 |---|---|---|---|
@@ -31,6 +31,7 @@
 | `think-decision-journal` | meta-thinking-and-reflection | P | Produces a decision journal entry that records a consequential decision at the moment it is made - the decision, the rationale, the predicted outcome, an expli... |
 | `think-decision-option-review` | decision-and-option-evaluation | P | Produces a criteria-weighted option matrix by comparing a set of options against weighted criteria, scoring each, surfacing the explicit tradeoffs, and recomme... |
 | `think-dialectical-bootstrapping` | decision-and-option-evaluation | M | Produces a dialectical estimate that improves a single committed number by polling the inner crowd, make a first estimate, assume it is wrong and list why, rea... |
+| `think-draft-blind-verification` | assumption-and-belief-challenge | C | Checks a draft's factual claims by listing them, writing an open verification question for each, answering those questions in a fresh context that never sees t... |
 | `think-eisenhower-moscow-pareto` | decision-and-option-evaluation | P | Runs one of the three lightweight prioritization presets (Eisenhower urgent-important 2x2, MoSCoW Must/Should/Could/Wont bucketing, or Pareto vital-few cut) ca... |
 | `think-ethical-matrix` | ethics-values-deliberation | P | Produces an ethical matrix, a grid that cross-references affected parties (rows, deliberately including voiceless ones such as future generations and the envir... |
 | `think-evidence-vs-inference-sort` | reasoning-clarity | P | Produces an evidence/inference ledger by sorting the claims in a prompt, document, or proposed conclusion into evidence, inference, and assumption, attaching a... |
