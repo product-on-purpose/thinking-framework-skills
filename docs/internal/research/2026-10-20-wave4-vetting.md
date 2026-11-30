@@ -62,4 +62,4 @@ The move is to write verification questions about a draft's claims and answer th
 
 - No skill was built and no eval measured any of the three. The grades describe the evidence for each move, not how well a built skill would perform.
 - The engine runs had no page-fetch tool. The verifiers re-checked the load-bearing figures first-hand, but they could not reach two sources: Ellison's 2020 preprint, and the methods section of Siebert and Keeney (2015).
-- The two documentation candidates from wave 4, Tree of Thoughts and Immunity to Change, were not vetted in this round.
+- The two documentation candidates from wave 4, Tree of Thoughts and Immunity to Change, were not vetted in this round. They were vetted on 2026-11-29, in [the documentation-candidate vetting](2026-11-29-wave4-doc-vetting.md).
