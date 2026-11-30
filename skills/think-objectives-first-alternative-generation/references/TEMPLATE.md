@@ -53,11 +53,11 @@ A link joins two objectives that are both on the list. An end named in an answer
 
 ## Fundamental objective set
 
-The objectives valued for their own sake in this decision, with provenance. Only these generate alternatives, plus, on a provisional sheet, the provisional fundamental and deferred objectives, whose alternatives are flagged.
+The objectives valued for their own sake in this decision, with provenance. Only these generate alternatives, plus, on a provisional sheet, the provisional fundamental objectives, whose alternatives are flagged. A deferred objective generates nothing until it is resolved.
 
 | # | Fundamental objective | Provenance | Means objectives that seed it |
 |---|---|---|---|
-| O[n] | [objective] | stated / recovered (...) | [O[n], O[n]; strip-pass candidates whose link the decision maker confirmed] |
+| O[n] | [objective] | stated / recovered (...) | [means linked by the decision maker or by a link they confirmed; strip-pass candidates whose link they confirmed. A provisional link seeds nothing.] |
 
 ## Alternatives, by objective
 
@@ -75,7 +75,7 @@ Each alternative has exactly one source objective. Seeds are the means objective
 
 ## Hand-off
 
-- **Proposed criteria for `think-decision-option-review`:** [the fundamental objectives. The means objectives are not criteria, because carrying them would double count.]
+- **Proposed criteria for `think-decision-option-review`:** [the fundamental objectives. The means objectives are not criteria, because carrying them would double count. Provisional fundamental and deferred objectives are withheld until they are classed fundamental.]
 - **Wish to combine alternatives:** [any alternatives the decision maker wants to combine into packages. That is `think-morphological-analysis`, and nothing was combined here.]
 - **Not done here:** nothing was scored, ranked, recommended or chosen.
 
@@ -84,7 +84,7 @@ Each alternative has exactly one source objective. Seeds are the means objective
 - **Pending checks:** [the warning or the recognition check, if either has no reply yet]
 - **Unconfirmed candidates and links:** [each agent-suggested objective awaiting the decision maker, and each strip-pass link awaiting confirmation, with the question to ask]
 - **Provisional and deferred objectives:** [each one, with the question to ask. A provisional objective's question names the likely link, or says none is visible. A deferred objective's question names the unlisted end its answer gave.]
-- **Next generation run:** [objectives that would get their single test, and then generate if classed fundamental, once confirmed]
+- **Next generation run:** [on the reply, every outstanding test, deferred objective and provisional link is resolved, and the alternatives and criteria are rebuilt from the updated classes]
 
 **Column notes:**
 - **Provenance:** stated means the decision maker said it. Recovered means the decision maker added or accepted it after the warning, a category prompt, a master list, or an end named in their own answer to the sort. Unconfirmed (sort answer) means an end named in their own answer that they have not yet recognized as theirs. Agent-suggested, unconfirmed means only an agent proposed it. Neither generates anything.

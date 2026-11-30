@@ -1,6 +1,6 @@
 ---
 title: "Objectives-First Alternative Generation - quick sample"
-description: Objectives-First Alternative Generation on a founder's first key hire, run in one turn, so the sheet and all its alternatives are provisional and the completeness checks wait on her reply.
+description: Objectives-First Alternative Generation on a founder's first key hire, run in one turn, so the sheet is provisional, generates only two alternatives, and is mostly the questions that would firm it up.
 sidebar:
   label: objectives-first-alternative-generation
 ---
@@ -22,10 +22,10 @@ first real hire this month and we can afford exactly one: head of sales or a 2nd
 
 ## The decision
 
-- **Decision:** Which first key hire to make this month, or whether to meet the need another way.
+- **Decision:** Which first key hire to make this month.
 - **Decision maker:** Mira, the founder.
 - **Scope:** One hire's worth of budget at an 8-person seed-stage company.
-- **Hard constraints:** The step is taken this month ("first real hire this month"). Spending is capped at one hire's cost ("we can afford exactly one").
+- **Hard constraints:** A real hire is made this month ("first real hire this month"). Spending is capped at one hire's cost ("we can afford exactly one").
 - **Options in view (set aside):** (1) hire a head of sales; (2) hire a second senior engineer.
 - **Scope check:** The options are not fixed, the task is not a comparison, and the question is not about altitude or framing. The tool applies.
 - **Set-aside method:** No fresh subagent was used. This context saw the options in view. It drafted no candidates, because the recognition check waits on Mira's answer to the warning.
@@ -33,7 +33,7 @@ first real hire this month and we can afford exactly one: head of sales or a 2nd
 
 ## Summary
 
-The sheet is provisional, because Mira has not yet replied, and so is every alternative on it. It holds 3 objectives, all of which Mira stated. Her own words give a reason for two of them: M1 reads as a means for M3, a link she has not confirmed, and M3's reason ("for the product") names an end that is not on the list, so M3 is deferred. M2 has no reason yet and is provisional fundamental. The warning was given, and the recognition check waits on her reply, so no candidate of the agent's own is shown. Six alternatives were generated from M2 and M3, one more was dropped for breaking the this-month constraint, and nothing was scored, ranked or chosen.
+The sheet is provisional, because Mira has not yet replied, and so is every alternative on it. It holds 3 objectives, all of which Mira stated. Her own words give a reason for two of them: M1 reads as a means for M3, a link she has not confirmed, and M3's reason ("for the product") names an end that is not on the list, so M3 is deferred. M2 has no reason yet and is provisional fundamental. The warning was given, and the recognition check waits on her reply, so no candidate of the agent's own is shown. Only M2 can generate on this sheet, because M3 is deferred and M1's link is a reading Mira has not confirmed. Two alternatives were generated, one more was dropped for breaking the hire-this-month constraint, and no criteria are proposed yet. That is a thin sheet, and it is the honest output of one turn. Nothing was scored, ranked or chosen.
 
 ## The decision maker's unaided objectives
 
@@ -65,12 +65,11 @@ No reason was invented. M1's reason and M3's reason are Mira's own words, quoted
 
 ## Fundamental objective set
 
-On this provisional sheet, the generators are the provisional fundamental and deferred objectives. Their alternatives are flagged.
+No objective is classed fundamental yet. On this provisional sheet, the provisional fundamental objective generates, and its alternatives are flagged. M3 is deferred, so it generates nothing, and M1's provisional link seeds nothing until Mira confirms it.
 
 | # | Objective that generates | Provenance | Means objectives that seed it |
 |---|---|---|---|
 | M2 | Do not blow the runway (provisional fundamental) | stated | none |
-| M3 | Get her own time back for the product (deferred) | stated | M1 (provisional link) |
 
 ## Alternatives, by objective
 
@@ -79,35 +78,31 @@ For each objective in turn, the question was: "what alternative would serve this
 | # | Alternative | Source objective | Seed | Flag |
 |---|---|---|---|---|
 | A1 | A hire paid partly in equity, with a lower cash salary, so the monthly burn rises less | M2 | - | provisional |
-| A2 | A three-month contract-to-hire, so the cost can stop if the role does not pay off | M2 | - | provisional |
-| A3 | A commission-only sales contractor, paid only on closed deals | M3 | M1 | provisional |
-| A4 | Record two of Mira's demos as a playbook, have a trained teammate run first calls, and keep Mira for the closing call only | M3 | M1 | provisional |
-| A5 | An operations hire who takes over scheduling, admin and recruiting coordination | M3 | - | provisional |
-| A6 | An executive assistant for ten hours a week to take the inbox and calendar | M3 | - | provisional |
+| A2 | A hire whose salary steps up only when revenue reaches a set level, so cost follows income | M2 | - | provisional |
 
-- **Dropped for a hard constraint:** one alternative from M2, "hold the hire for one quarter and keep the money as runway", was dropped because it breaks the this-month constraint.
+- **Dropped for a hard constraint:** one alternative from M2, "hold the hire for one quarter and keep the money as runway", was dropped because it makes no hire this month.
 - **Repeats skipped:** none.
 - **Duplicates merged:** none.
 - **Original options (arrived with, not generated):** Orig1, hire a head of sales. Orig2, hire a second senior engineer. Both are unscored.
 - **Agent-suggested options (from the strip pass, not generated):** none, because the strip pass has not run.
 
-Count check: A1 and A2 (M2), and A3 to A6 (M3) make 6 generated alternatives.
+Count check: A1 and A2 (M2) make 2 generated alternatives. M3 and M1 will generate or seed only once Mira resolves them.
 
 ## Hand-off
 
-- **Proposed criteria for `think-decision-option-review`:** M2 and M3, both provisional. M1 is not a criterion if Mira confirms that it is a means for M3. If she accepts C1, C1 takes M3's place among the criteria once its test classes it fundamental.
+- **Proposed criteria for `think-decision-option-review`:** none yet. M2 is provisional fundamental and M3 is deferred, so both are withheld until they are classed fundamental. M1 is not a criterion if Mira confirms that it is a means.
 - **Wish to combine alternatives:** none stated. Combining alternatives into packages would be `think-morphological-analysis`, and nothing was combined here.
 - **Not done here:** nothing was scored, ranked, recommended or chosen.
 
 ## Open questions
 
 - **Pending checks:** the warning, "What else do you want from this hire?" The recognition check runs after Mira answers it.
-- **Unconfirmed candidates and links:** C1, "is progress on the product something you want from this hire in its own right?" The M1 link, "does closing the next 10 customers matter mainly because it gets you off sales calls and gives you time back for the product (M3)? If not, why does it matter?"
+- **Unconfirmed candidates and links:** C1, "is progress on the product something you want from this hire in its own right?" The M1 link: "your reason was 'so I'm not on every call'. We read that as a way of getting your time back for the product (M3). Is that right? If not, which objective does it serve, or does being off every call matter to you for its own sake?"
 - **Provisional and deferred objectives:** M2, "why does not blowing the runway matter?" No link to another listed objective is visible. Is it a hard number? If so, say how much, and it becomes a hard constraint that limits the alternatives. M3 is deferred until Mira answers the C1 question.
-- **Next generation run:** each objective that Mira adds after the warning, or accepts in the recognition check or at C1, gets its single test first, and generates only once it is classed fundamental.
+- **Next generation run:** on Mira's reply, the warning and the recognition check run, M2 gets its single test, M3 and the M1 link are resolved, and each new objective gets its test. The alternatives and criteria are then rebuilt from the updated classes.
 
 *Note: this sheet is a structured aid, not a decision. Its evidence tier is P, with the honest read split by step: objective completeness is moderate, objective-cued generation is moderate at most and leans lower, the means-ends sort is conceptual, and no study shows better final decisions. In four of five studies by the method's own authors, objectives raised the number and quality of the alternatives people created, but the abstract does not say who rated quality. The evidence is transferred from human studies, mostly of personal decisions, and is not agent-validated. The sheet scores and chooses nothing. See the [framework page](../../frameworks/think-objectives-first-alternative-generation/) for the evidence and caveats.*
 
 ## Why this framework fits
 
-Mira's two options came from the roles she happened to be thinking about, and her prompt already holds three things she wants, including her own time. Run in one turn, the skill does not pretend to know what she wants beyond what she said. It reads the reasons she gave, without inventing any, so her customer goal becomes a seed for her time goal rather than a second generator. It holds its own suggestions until she answers the warning, and it marks the sheet and every alternative on it as provisional. Unaided, the usual answer would be a pros-and-cons list for the two roles, with criteria picked afterwards. This sheet gives Mira six options that start from what she said, including ways to meet the need without either hire, and a short list of questions that would firm it up.
+Mira's two options came from the roles she happened to be thinking about, and her prompt already holds three things she wants, including her own time. Run in one turn, the skill does not pretend to know what she wants beyond what she said. It reads the reasons she gave, without inventing any, and it does not generate from a goal whose reason points past it. It holds its own suggestions until she answers the warning, and it says plainly that one turn yields a thin, provisional sheet. Unaided, the usual answer would be a pros-and-cons list for the two roles, with criteria picked afterwards. This sheet gives Mira two hire shapes that start from her runway goal and a short list of questions. Her answers decide which goals generate the rest.
