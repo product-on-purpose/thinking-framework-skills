@@ -32,6 +32,8 @@ Asking is still not reading. Before trusting a run, check what reached its route
 
 For each agent it counts the catalog names, description openings and anti-trigger tails that reached it through tool results, and, given the blind file, the assigned prompts that reached it with their ids. It prints how many agents saw everything, the lowest and median shares, the tool calls by kind and the models. `--json <out.json>` writes the per-agent rows. With a blind file, an agent assigned no ids is left out, because it is not a router. Pass `--catalog` with the catalog the run used: the default is today's file, and an older run may have read a different one.
 
+The probe reads a roster entry's `id` when the entry has no `name`, so `--catalog <roster.json>` works for a skill-selection run. A roster id is a weaker name probe than a `think-` name, so read a roster run's coverage from its descriptions first.
+
 It counts tool results only. An installed plugin's skill list reaches an agent in its session context instead, so a headless advisor session can know every skill name that this tool reports as unseen. [The D3 record](../../docs/internal/experiments/2026-11-09-advisor-catalog-reading-result.md) found exactly that. It reproduces the 2026-11-06 and 2026-11-07 coverage figures, and on 2026-11-06 it flags router `a6332e08`'s 12 prompts, which that record checked by hand and found seen.
 
 ## The blind / answer-key split (why it is trustworthy)
@@ -68,7 +70,7 @@ So there are two questions, and until now only one had an instrument:
 | Question | Corpus | Instrument |
 |---|---|---|
 | Which of the 66 **frameworks** fits this situation? | `recommendable.json` (enriched) | `route.workflow.mjs` |
-| Which **installed tool** would an agent invoke? | `manifest.generated.json` - 69 skills + 10 commands, name + description only | `skill-selection.workflow.mjs` |
+| Which **installed tool** would an agent invoke? | `manifest.generated.json` - 70 skills + 10 commands, name + description only | `skill-selection.workflow.mjs` |
 
 The second is the question the meta-skills' trigger contracts actually make, and it is also the only one that can see **guardrail 6**: the nine recipe commands added always-loaded description surface, but the trigger eval routes against a corpus the commands never touched, so it cannot detect command interference at all.
 
@@ -85,7 +87,7 @@ A "Should NOT trigger" bullet tagged `[gate]` before its quoted prompt means: th
 ### Running it
 
 ```
-node scripts/eval/extract-roster.mjs --corpus > roster.json     # the 79-tool corpus
+node scripts/eval/extract-roster.mjs --corpus > roster.json     # the 80-tool corpus
 node scripts/eval/extract-cases.mjs --roster > cases.json        # answer key, roster resolution
 # write a blind copy ([{id,prompt}] only), then:
 #   Workflow scriptPath: scripts/eval/skill-selection.workflow.mjs
@@ -175,7 +177,29 @@ The premortem / authentic-dissent seam that the 2026-06-25 run found (SPEC-04, B
 - **`one-way-vs-two-way-door`, "for borderline cases name which way it leans".** The artifact named the deciding dimension but declined to lean. `SKILL.md` step 3 instructs both, in those words. Passed 4 of 4 earlier runs.
 - **`pairwise-comparison`, "apply the question identically to every pair".** The artifact stated the question once, then judged two pairs for one reader and a third for another. `SKILL.md` step 1 and its quality checklist both instruct one question for every pair. Passed this check in 4 of 4 earlier runs; a different check failed on 2026-06-17.
 
-**No output check has failed twice.** Across every output scorecard from 2026-06-10 to 2026-10-20, 16 distinct checks failed, and none failed in a second run. Every 2026-09-12 failure passed on 2026-10-20, including the two whose check wording changed on 2026-10-17. The failures scatter across skills from run to run, which is what run-to-run variation looks like. The match is on each check's wording, so a reworded check could hide a repeat.
+**No output check has failed twice.** Across every output scorecard from 2026-06-10 to 2026-11-30, no distinct check has failed in a second run. Every 2026-09-12 failure passed on 2026-10-20, including the two whose check wording changed on 2026-10-17. The five-whys check that failed on 2026-10-20 passed on 2026-11-30, and the three 2026-11-30 failures are on skills with no earlier output run. The failures scatter across skills from run to run, which is what run-to-run variation looks like. The match is on each check's wording, so a reworded check could hide a repeat.
+
+### Known ambiguities (from the 2026-11-30 trigger runs)
+
+The framework run reports 5 misses, all anti cases routed away from the named alternative, and none is a false fire. None warranted a write-back.
+
+- **Four recur from earlier lists.** The ethical-matrix "just tell me" case (key `scenario-planning`) went to `issue-tree`, and the expected-value-decision-tree hotfix case (key `one-way-vs-two-way-door`) was declined. The expected-value-decision-tree "made-up odds" case (key `reference-class-forecasting`) was declined, which is the case that moves between runs. The morphological-analysis "single best pricing model" case (key `decision-option-review`) was declined.
+- **One is inside the noise band.** The boundary-critique case "We know the boundary is disputed - now just tell us who's right and settle it." (key `decision-option-review`) went to none. It was a hit on 2026-11-07, and the 2026-11-07 record measured 9 moves between two Opus runs.
+
+The skill-selection run is a new baseline, and its misses are these.
+
+- **Two trigger misses.** A problem-restatement case ("My CEO wants us to build a mobile app for customer support...") went to `abstraction-laddering`. A draft-blind-verification case ("You wrote this explainer on how three well-known standards bodies work...") went to none, although the same prompt hit in the framework run. The second is a possible description question for the maintainer, not a loop step, because a description edit moves both routing corpora.
+- **The recurring false fire.** `think-pairwise-comparison` took "I have twenty candidates to rank by forced pairwise comparison." It is the seventh selection run with this false fire.
+- **Two unrouted ids.** `c820` and `c821`, both anti cases of what-would-have-to-be-true, came back from two different routers with no route. The scorer counts an unrouted anti case as no fire, so the figure of 421 of 422 includes them, and 419 of 420 is the figure on routed cases.
+
+### Output misses (from the 2026-11-30 output run)
+
+`list-misses` reports 3 failed checks out of 53, on four skills. The two skills that failed checks, `objectives-first-alternative-generation` and `draft-blind-verification`, had no earlier output run. Neither review ended in a boundary write-back.
+
+- **`objectives-first-alternative-generation`, the food-bank case check.** The sheet never asked what the grant pays. `SKILL.md` did not instruct asking for a limit's unstated value, so this is a **procedure fix**. Step 1 now says to ask for the value and whether the limit is fixed, and the quality checklist gained a matching line. The fix is unmeasured until the skill's output eval re-runs.
+- **`draft-blind-verification`, two checks with one cause.** Question C3 asserted the open-sourcing event instead of asking whether it happened. Step 2 of `SKILL.md` instructs exactly this with a worked example, so this is recorded as a note. It is the skill's first output run, so it has no recurrence history.
+
+`think-five-whys` passed 6 of 6, including the "name no countermeasure when the chain branched" check that it failed on 2026-10-20. [The run record](../../docs/internal/experiments/2026-11-30-b3-measurement.md) has the detail.
 
 ### Output misses: the same rule, with a different write-back
 
@@ -335,6 +359,6 @@ For every skill the committed scorecards measured, this compares the newest scor
 - **Finalize-driven flow**: implemented. `finalize.mjs` is the canonical commit path; `score.mjs` / `score-output.mjs` are now ad-hoc inspection tools only.
 - **Meta-skill coverage**: **all 4 fully measured** (trigger + output). `think-research-framework` is output-unmeasurable by the *generic* produce-then-judge harness - it dispatches to a subagent with web search and its SKILL.md forbids inline research - so the **dispatch output eval** above was built for it and scored it **6/6 on 2026-09-11** (`docs/internal/eval-results/2026-09-11-research-framework-output-eval.*`). It reads `maturity: measured`; no tool in the library is `alpha` in `docs/internal/backlog.md`.
 - **Dispatch output eval**: implemented - a faithful-dispatch producer in an isolated worktree, a judge that grades only what a model may decide, and a deterministic validator pass for the one check a model must not decide.
-- **Skill-selection eval**: implemented - the sibling instrument that routes against the installed roster (69 skills + 10 commands) instead of the framework catalog. It is the only instrument that can measure the four meta-skills, and the only one that can answer guardrail 6's command-interference question.
+- **Skill-selection eval**: implemented - the sibling instrument that routes against the installed roster (70 skills + 10 commands) instead of the framework catalog. It is the only instrument that can measure the four meta-skills, and the only one that can answer guardrail 6's command-interference question.
 - **Combined run (Task 8)**: implemented - `eval.workflow.mjs` runs both halves in one Workflow call, making a full pass three commands. Its prompts are verbatim copies of the two single-half runners (a Workflow script cannot import) and `tests/eval-workflow-prompts.test.mjs` asserts they stay byte-identical, because a prompt is the instrument.
 - **Scorecard pairing guard**: implemented - `check-eval-results.mjs` is the 14th `check.mjs` layer; reds CI if any committed scorecard is missing its `.md`/`.json` twin or is malformed.
