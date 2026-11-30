@@ -19,20 +19,21 @@ Fill this in. The deliverable is the structured ledger plus the summary at its t
 
 ## Claim table
 
-Each question is recorded verbatim so a reader can check it for a leak. A question leaks if it contains the claimed value, offers it among options, asks to confirm it, asserts an event or fact the draft states that the ledger does not test, or supplies another question's answer.
+Each question is recorded verbatim so a reader can check it for a leak. A question leaks if it contains the claimed value, offers it among options, asks to confirm it, asserts as a given an event or fact from the draft or from an earlier answer, or supplies another question's answer.
 
 Title the answer column **Independent answer** only for a blind or second-reader run. For a delay or joint run, title it **Answer**.
 
 | # | Claim (from the draft) | Verification question (verbatim) | Independent answer | Basis | Verdict | Action on the draft |
 |---|---|---|---|---|---|---|
 | C1 | [one discrete factual claim] | [open question that does not carry the claimed value or assert an untested premise] | [the answer as returned] | recall / source: [name] | agree / conflict / cannot answer / source match / source conflict | [unchanged / corrected from [source] / flagged unverified with both values / settled against a source / cut] |
-| C2 | [a claim whose first question had two readings] | 1: [first question] 2: [rewritten question, re-tested for leaks] | 1: [first answer] 2: [second answer] | recall | conflict (both answers the same) / cannot answer (answers differ) | [as above] |
+| C2 | [a claim whose first question or wording had two readings] | 1: [first question] 2: [rewritten question that names the readings and supplies none as a given] | 1: [first answer] 2: [second answer] | recall | conflict (the answers contradict the claim's own proposition under its only reading) / cannot answer (the answers differ, or the ambiguity persists) | [as above] |
+| C3 | [a blind conflict later settled against a source] | [the question, kept] | [the recall answer, kept] | recall, then source: [name] | source match / source conflict (against the original claim) | [unchanged, source named / corrected from [source]] |
 
 **Column notes:**
-- **Verdict:** **agree** means the answer determines the claimed value at the scope the claim states, and means "not contradicted". **Conflict** means a determinate different value, or "the premise is wrong". **Cannot answer** means the answer declined, hedged, gave only part of what was asked, or turned on an ambiguity that was not resolved. **Source match** and **source conflict** are for a claim checked against a source; write "none (checked against [source])" in the question column.
-- **Re-asked rows:** a re-ask happens only for a conflict that may come from two readings. Record both questions and both answers. Differing answers give cannot answer, and a re-ask never gives agree.
+- **Verdict:** **agree** means the answer determines the claimed value at the scope the claim states, and means "not contradicted". **Conflict** means the answer contradicts the claim's own proposition at its scope (a different value for the same event, or "the premise is wrong"); a value for a different milestone is cannot answer. **Cannot answer** means the answer declined, hedged, gave only part of what was asked, or turned on an ambiguity that was not resolved. **Source match** and **source conflict** are for a claim checked against a source, judged against the original claim and its proposition. For a claim checked against a source before any blind question, write "none (checked against [source])" in the question column. For a claim settled against a source during reconciliation, keep the question and the recall answer and add the source to the Basis column.
+- **Re-asked rows:** a re-ask happens only for a different value that may come from two readings. The rewrite names the readings and supplies none as a given. Record both questions and both answers. Differing answers or a persisting ambiguity give cannot answer, and a re-ask never gives agree.
 - **Basis:** a sourced answer outranks a recall answer, and a source outranks both when it is available.
-- **Action on the draft:** only conflict and source-conflict rows change the draft. Agree, source-match and cannot-answer rows stay as written.
+- **Action on the draft:** only conflict and source-conflict rows change the draft. Agree, source-match and cannot-answer rows stay as written; a source-match row names its source.
 
 ## Source-required claims (never sent to the blind pass)
 

@@ -17,7 +17,7 @@ Priya is an analyst at a federal agency. She has written the background section 
 /think-draft-blind-verification
 Draft: the background section of a briefing note for my division director on our public
 records backlog. Full text: "The Administrative Procedure Act was enacted in 1948 and set
-the baseline for how agencies make rules. The Freedom of Information Act followed in 1966.
+the baseline for how agencies make rules. The Freedom of Information Act was enacted in 1966.
 The Paperwork Reduction Act was first enacted in 1980. Last year the agency received 4,200
 public-records requests and closed 83 percent of them within the statutory deadline.
 Response times have become unacceptable."
@@ -53,10 +53,10 @@ The second-reader variant ran. Three factual claims were checked: one agrees (no
 | # | Claim (from the draft) | Verification question (verbatim) | Independent answer | Basis | Verdict | Action on the draft |
 |---|---|---|---|---|---|---|
 | C1 | The Administrative Procedure Act was enacted in 1948. | "Was the Administrative Procedure Act enacted into US law? If so, in what year?" | "Yes, in 1946." | recall | **conflict** | flagged unverified with both values |
-| C2 | The Freedom of Information Act followed in 1966. | "Was the Freedom of Information Act enacted into US law? If so, in what year?" | "Yes, in 1966." | recall | agree | unchanged |
+| C2 | The Freedom of Information Act was enacted in 1966. | "Was the Freedom of Information Act enacted into US law? If so, in what year?" | "Yes, in 1966." | recall | agree | unchanged |
 | C3 | The Paperwork Reduction Act was first enacted in 1980. | "Has a US law called the Paperwork Reduction Act been enacted? If so, in what year was the earliest one enacted?" | "Yes. Around 1980, or maybe the early eighties. I am not sure." | recall | **cannot answer** (a hedge, so it does not determine the year) | unchanged; listed as unverified |
 
-None of the three questions contains the year the draft states, offers it among options, or asks for confirmation. Each asks whether the law was enacted before asking when, and the C3 question asks for the earliest law of that name, so it does not assert the draft's premise that the Act was enacted more than once. Screened as a batch, no question gives another's year, and none carries the draft's "followed". A leaked version of C1 would read "Was the Administrative Procedure Act enacted in 1948?", which hands the colleague the draft's answer.
+None of the three questions contains the year the draft states, offers it among options, or asks for confirmation. Each asks whether the law was enacted before asking when, and the C3 question asks for the earliest law of that name, so it does not assert the draft's premise that the Act was enacted more than once. Screened as a batch, no question gives another's year, and none says which law came first. A leaked version of C1 would read "Was the Administrative Procedure Act enacted in 1948?", which hands the colleague the draft's answer.
 
 ## Source-required claims (never sent to the blind pass)
 
