@@ -115,6 +115,11 @@
       "description": "Produces a dialectical estimate that improves a single committed number by polling the inner crowd, make a first estimate, assume it is wrong and list why, read whether that pushes the answer too high or too low, make a second estimate from those changed assumptions, then mechanically average the two. Use when a hard, one-off, bounded-scale numeric estimate (a year, a percentage, a count, a forecast) is about to be committed and no second judge, no real reference class, and no better data are available. Not for easy questions, not for unbounded order-of-magnitude unknowns, and never a cherry-picked single number in place of the average."
     },
     {
+      "name": "think-draft-blind-verification",
+      "path": "skills/think-draft-blind-verification/SKILL.md",
+      "description": "Checks a draft's factual claims by listing them, writing an open verification question for each, answering those questions in a fresh context that never sees the draft, and revising only where the answers conflict, giving a claim verification ledger. Use when an agent or person is about to hand over a factual summary, briefing or research note (names, dates, counts, attributions, published figures) and no source is to hand. Not for attacking a thesis, labelling claim types, or reasoning and numeric estimates; a source outranks it when one exists."
+    },
+    {
       "name": "think-eisenhower-moscow-pareto",
       "path": "skills/think-eisenhower-moscow-pareto/SKILL.md",
       "description": "Runs one of the three lightweight prioritization presets (Eisenhower urgent-important 2x2, MoSCoW Must/Should/Could/Wont bucketing, or Pareto vital-few cut) caveat-first. It leads with the fact that this is a bundle of three different operations stapled by the word \"prioritization\", not one move, and each is weakly evidenced, then produces the one preset the user named with the discipline a canned template lacks. Use only when an Eisenhower matrix, MoSCoW list, or Pareto chart is asked for by name; for the rigorous versions prefer think-theory-of-constraints, think-one-way-vs-two-way-door, or think-decision-option-review."

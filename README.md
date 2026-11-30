@@ -159,7 +159,7 @@ flowchart TB
     DI["2. Divergent Ideation (6) - generate options"]:::gen
     PM["3. Perspective & Multi-Lens (2) - see it from other angles"]:::gen
     SC["4. Systems & Consequences (10) - trace consequences"]:::analyze
-    AB["5. Assumption & Belief Challenge (5) - challenge assumptions"]:::analyze
+    AB["5. Assumption & Belief Challenge (6) - challenge assumptions"]:::analyze
     RC["6. Reasoning Clarity (5) - clarify the reasoning"]:::analyze
     DO["7. Decision & Option Evaluation (13) - decide between options"]:::decide
     SO["8. Strategy & Opportunity (2) - test strategy against alternative futures"]:::decide
@@ -247,12 +247,13 @@ All 65 frameworks, by family. **Seven are contested lenses** (SWOT, ACH, Five Wh
 | [**Theory of Constraints**](https://thinking-framework-skills.productonpurpose.com/frameworks/think-theory-of-constraints/) | `P` | Find the single binding constraint capping throughput and attach its exploit / subordinate / elevate decisions (the five focusing steps) |
 | [**Qualitative Comparative Analysis (QCA)**](https://thinking-framework-skills.productonpurpose.com/frameworks/think-qualitative-comparative-analysis/) | `P` | *Contested lens (warn-and-redirect, explicit-request-only).* Certifies configurations from noise at session scale (Lucas and Szatrowski 2014); does not build the truth table, it warns and routes to reference-class-forecasting |
 
-### Assumption & Belief Challenge - challenge assumptions (5)
+### Assumption & Belief Challenge - challenge assumptions (6)
 
 | Skill | Tier | What it does |
 |---|---|---|
 | [**Authentic Dissent**](https://thinking-framework-skills.productonpurpose.com/frameworks/think-authentic-dissent/) | `S` | Cultivate genuine minority disagreement, which improves reasoning where role-played dissent does not |
 | [**Consider the Unknowns**](https://thinking-framework-skills.productonpurpose.com/frameworks/think-consider-the-unknowns/) | `M` | Before committing to a judgment, explicitly list the relevant variables you cannot observe and weigh the gap they leave |
+| [**Draft-Blind Verification**](https://thinking-framework-skills.productonpurpose.com/frameworks/think-draft-blind-verification/) | `C` | List a draft's factual claims, ask an open question for each in a fresh context that never sees the draft, and revise only where the answers conflict |
 | [**Ladder of Inference Check**](https://thinking-framework-skills.productonpurpose.com/frameworks/think-ladder-of-inference-check/) | `P` | Trace how you climbed from raw data to conclusion to catch where interpretation crept in |
 | [**Red Team Light**](https://thinking-framework-skills.productonpurpose.com/frameworks/think-red-team-light/) | `P` | A lightweight adversarial pass that attacks a plan to surface its weak points |
 | [**Analysis of Competing Hypotheses (ACH)**](https://thinking-framework-skills.productonpurpose.com/frameworks/think-analysis-of-competing-hypotheses/) | `X` | *Contested lens (warn-and-redirect, explicit-request-only).* Controlled trials found ACH raises confidence without accuracy, so it does not build the matrix as if valid; it leads with that evidence and routes to a better-grounded move |

@@ -32,6 +32,7 @@ One compact worked example per framework: a realistic situation, the prompt, and
 
 - [Authentic Dissent](./authentic-dissent/)
 - [Consider the Unknowns](./consider-the-unknowns/)
+- [Draft-Blind Verification](./draft-blind-verification/)
 - [Natural-Frequency Bayesian Framing](./natural-frequency-bayesian/)
 
 ## Risk, failure, and resilience

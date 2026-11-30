@@ -39,6 +39,7 @@ Machine-readable: [catalog.json](https://thinking-framework-skills.productonpurp
 - [think-argument-mapping](https://thinking-framework-skills.productonpurpose.com/frameworks/think-argument-mapping/): diagram claim, reasons, co-premises, objections
 - [think-authentic-dissent](https://thinking-framework-skills.productonpurpose.com/frameworks/think-authentic-dissent/): engineer for genuine minority dissent (not role-played)
 - [think-consider-the-unknowns](https://thinking-framework-skills.productonpurpose.com/frameworks/think-consider-the-unknowns/): before committing to a judgment, explicitly list the relevant variables you cannot observe and weigh the gap they leave
+- [think-draft-blind-verification](https://thinking-framework-skills.productonpurpose.com/frameworks/think-draft-blind-verification/): check a draft's claims in a fresh pass that cannot see the draft: list the claims, answer a verification question for each independently, then reconcile
 - [think-evidence-vs-inference-sort](https://thinking-framework-skills.productonpurpose.com/frameworks/think-evidence-vs-inference-sort/): label claims evidence / inference / assumption
 - [think-ladder-of-inference-check](https://thinking-framework-skills.productonpurpose.com/frameworks/think-ladder-of-inference-check/): reconstruct the climb from data to conclusion
 - [think-natural-frequency-bayesian](https://thinking-framework-skills.productonpurpose.com/frameworks/think-natural-frequency-bayesian/): re-express conditional probabilities as frequencies

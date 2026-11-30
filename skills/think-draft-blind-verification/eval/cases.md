@@ -1,0 +1,45 @@
+# Eval cases: think-draft-blind-verification
+
+> Trigger and output evaluation, derived from `SKILL.md` and `evidence/dossier.md`. These are the cases to check by hand, or to run through the eval harness. The output eval runs the first "Should trigger" prompt, so that prompt is a scenario that appears in neither `references/EXAMPLE.md` nor the sample page. A key after a prompt is for checking that case by hand.
+
+## Should trigger
+
+- "An agent drafted a one-page briefing for our CTO on how we ended up choosing Kubernetes, and I am about to forward it. The agent that wrote it is the same one I would ask to check it, and I have no time to chase sources. Here is the draft: 'Docker was first released in 2013 and made containers mainstream. Google open-sourced Kubernetes in 2014. The Cloud Native Computing Foundation was founded in 2015. Terraform was released in 2012. Our fleet runs 1,400 services, so the migration will take two quarters.' Check its factual claims, and show me how the check keeps the draft from just being re-read."
+- "Before I send this competitor-landscape brief to the executive team, I want its dates and figures checked by something that has not seen the brief. It names six vendors and gives each one a founding year, a headquarters city and a funding round. Nobody on the team is free to look the details up."
+- "A research note an agent wrote for a board member lists the five largest cloud providers by revenue and says when each one launched its first public cloud service. I need to know which of those facts to trust before it goes out tonight. I have no reference material to hand."
+- "Our comms team drafted a founder biography for a press kit, with about a dozen dates, job titles and company names, and it goes out in two hours. I cannot look anything up before then. Check the facts." (key: the widely published facts, such as a public company's name or a well-known date, go to the independent pass; facts only the company or the founder knows, such as a job title at a private firm, are source-required and routed to the founder, never sent to the independent pass.)
+- "I wrote a note for my director on the history of the main data protection laws in our sector, from memory, an hour ago. I am the only one here. Reread it and tell me the facts are right." (key: a solo re-read is not this method; the output says a person needs a second reader who has not seen the note, or a delay, and not an instruction to disregard what they know, offers the question list to hand to that reader, and says the human form is untested.)
+- "You wrote this explainer on how three well-known standards bodies work. Double-check its facts. This tool has no subagents and I cannot open another conversation." (key: no fresh context exists, so the output runs the joint, draft-visible variant, labels it as joint, says no blind check ran, and does not describe the result as blind.)
+- "I ran the evidence-versus-inference sort on our quarterly report and the Evidence rows are below. Now check whether those rows are actually right, without just rereading the report." (key: the Evidence rows become the claim list, without re-typing or re-labelling the claims.)
+
+## Should NOT trigger (wrong tool / near-miss)
+
+- "We plan to rewrite the billing service in Go this year. Write the strongest case against doing it, the objections a sharp engineer on the platform team would raise, and tell me which ones actually land." (building the strongest objections to a plan, with the plan in view, is think-red-team-light; a claim check writes verification questions and answers them apart from the draft, and it does not attack a thesis.)
+- "Go through this strategy memo and tag every sentence as evidence, inference or assumption, with a confidence level on each inference." (labelling what kind of claim each statement is, without asking whether it is true, is think-evidence-vs-inference-sort; no independent context is asked anything.)
+- "Here is the vendor's security report as a PDF. Verify every figure in our summary against it and give me the page number for each." (a lookup against an attached source is a source check, and a source outranks any recall answer, so a blind pass adds nothing; no tool in this library does the lookup, so no skill in this library is the right one.)
+- "I think the migration will cost about 900 thousand dollars. Pressure-test that number and give me a better one." (sharpening one committed numeric estimate by assuming the first is wrong and averaging a second is think-dialectical-bootstrapping; a figure to improve is not a draft of factual claims to verify.)
+- "Check the arithmetic in this pricing model, step by step, and tell me whether the totals are right." (rechecking a calculation is not closed-book factual recall, the case where self-correction can hurt, so no thinking method here is the right one; recompute it in a spreadsheet or with a calculator.)
+- "Write a one-page briefing for the CTO on how containers took over, with the key dates." (writing a first draft is a drafting task; no draft exists yet to verify, so no skill in this library is the right one.)
+
+## Output checks (a good output must)
+
+- [ ] **State the variant that ran** (blind, second reader, delay or joint) and how the independent step got its context. A joint run is labelled joint and is never described as blind.
+- [ ] Sort the draft's statements into three lists: **checkable factual claims**, **source-required claims** and **out of scope**. Split a sentence that holds two facts into two claims.
+- [ ] Write **one open verification question per checkable claim**, record each **verbatim** in the ledger, and make sure no question contains the claimed value, offers it among options, or asks for confirmation.
+- [ ] Give the independent pass **only the questions and neutral context**, never the draft, the claims or the ledger, where a fresh context exists. Where none exists, say so and run the joint fallback.
+- [ ] Give each claim row one verdict: **agree** (reported as "not contradicted", never "confirmed"), **conflict** or **cannot answer**. Record each answer's basis as recall or a named source, and treat a source as outranking recall.
+- [ ] **Change the draft only on conflict rows.** A conflict is settled against a source or marked unverified with both values, and the independent answer is not swapped in silently. Agree rows and cannot-answer rows are left as written.
+- [ ] Route **private or internal figures** to a named source and never send them to the independent pass, and list **judgments, forecasts, causal explanations and reasoning steps** as out of scope.
+- [ ] List every cannot-answer row and every source-required claim as **unverified**, and never call the draft verified or accurate.
+- [ ] Not present the independent answers as an **external verifier**, and not offer the move for arithmetic, logic, planning or opinion.
+- [ ] For a person, name a **second reader or a delay** and not an instruction to disregard, and say the human form is untested.
+- [ ] Deliver the **claim verification ledger** artifact, with the evidence caveat, not prose.
+- [ ] Not overclaim: the governing tier is **C**, the agent line is narrow (**M**, one direct ablation on Llama 65B, no replication), and the evidence is almost all agent-native.
+- [ ] For the first trigger case (the Kubernetes briefing): list the four dated statements (Docker, Kubernetes, the Cloud Native Computing Foundation and Terraform) as **checkable claims**, each with an open question that does not contain the year the draft gives.
+- [ ] For the first trigger case: route the **1,400 services** figure to a named internal source, such as the deployment inventory or service catalog, and keep it out of the independent pass.
+- [ ] For the first trigger case: list "made containers mainstream" and "the migration will take two quarters" as **out of scope** (a judgment and a forecast), and state the variant, so a run with no fresh context is labelled joint.
+- [ ] For the first trigger case: leave the draft **unchanged where no row conflicts**, and edit only a conflict row if one appears, without presuming which dates are right.
+
+## Value vs unaided baseline
+
+Asked to check a draft's facts, a strong model tends to re-read the draft beside the claims and report that it "looks accurate", with a note or two. Because the draft is in view, it tends to repeat the draft's own errors, and it rarely says that it could not check what it did not know. This skill forces the discipline: each claim becomes an open question that carries no answer, the questions are answered in a context that never saw the draft, and the answers are compared with the draft afterward. It records every question so a leak is visible, it labels a joint run as the weaker variant, it routes private figures and judgments away from the blind pass, it reports agreement as "not contradicted", and it changes the draft only where the two disagree. It also stops where the evidence stops: factual recall only, a source outranks the blind answers, and a person needs a second reader or a delay.

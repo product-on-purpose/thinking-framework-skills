@@ -509,6 +509,13 @@
         "version": "0.1.0",
         "tier": "universal",
         "status": "active"
+      },
+      {
+        "name": "think-draft-blind-verification",
+        "path": "skills/think-draft-blind-verification/SKILL.md",
+        "version": "0.1.0",
+        "tier": "universal",
+        "status": "active"
       }
     ],
     "workflows": [

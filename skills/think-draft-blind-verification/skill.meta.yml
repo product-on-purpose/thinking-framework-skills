@@ -1,0 +1,91 @@
+# Rich sidecar for the think-draft-blind-verification skill.
+# Schema note: this file's SHAPE may still reconcile with agent-skills-toolkit conventions. That is a schema question, not this skill's lifecycle status (see identity.status).
+# A hand-authored summary of evidence/dossier.md (the source of truth).
+#
+# Naming: id = thinking-framework-skills.draft-blind-verification;
+# slug = bare method = draft-blind-verification;
+# installable name = prefix + slug = think-draft-blind-verification (matches the skill directory).
+
+identity:
+  id: thinking-framework-skills.draft-blind-verification
+  slug: draft-blind-verification
+  name: think-draft-blind-verification
+  display_name: Draft-Blind Verification (claim verification ledger)
+  version: 0.1.0
+  status: active        # draft | experimental | active | deprecated | archived
+  maturity: alpha       # both eval stamps below are unmeasured; promote to measured only when both read measured-*
+
+classification:
+  primary_family: assumption-and-belief-challenge
+  secondary_families: [reasoning-clarity]
+  thinking_modes: [critical, verification]
+  problem_contexts: [factual-draft, hallucination-risk, handoff-to-a-reader]
+  use_cases:
+    - check a draft's discrete factual claims (names, dates, counts, attributions, published figures) before it is handed to a reader
+    - write an open verification question per claim and answer it in a fresh context that never saw the draft
+    - compare the independent answers with the draft and change it only on conflicts
+    - route private or internal figures to a named source and judgments or forecasts out of scope
+  poor_fit_cases:
+    - claims the model cannot know (private, obscure or newer than its training), where blinding adds no knowledge
+    - arithmetic, logic, planning, forecasts or opinion (the move is shown only for closed-book factual recall)
+    - a source or tool is available (it outranks the blind answers)
+    - a person checking alone with no second reader or delay (an instruction to disregard does not work)
+    - attacking a thesis (red-team-light), labelling claim types (evidence-vs-inference-sort), sharpening one numeric estimate (dialectical-bootstrapping)
+
+interface:
+  required_inputs:
+    - a draft that states factual claims
+  optional_inputs:
+    - an evidence-vs-inference-sort ledger of the draft, whose Evidence rows become the claim list
+    - any source or tool that can settle a claim
+    - the reader of the draft and what they will do with it
+  primary_artifact_type: claim-verification-ledger
+  output_formats: [markdown-table]
+
+execution:
+  mode: inline                 # inline | forked
+  recipe_suitable: true
+  likely_companions:
+    - thinking-framework-skills.evidence-vs-inference-sort
+    - thinking-framework-skills.red-team-light
+
+relationships:
+  often_follows:
+    - thinking-framework-skills.evidence-vs-inference-sort   # its Evidence rows become the claim list
+  often_precedes: []
+  complements:
+    - thinking-framework-skills.red-team-light               # attack the thesis with the draft in view vs check its facts apart from it
+    - thinking-framework-skills.dialectical-bootstrapping    # a second pass on one number vs many discrete claims
+  overlaps_with:
+    - thinking-framework-skills.evidence-vs-inference-sort
+    - thinking-framework-skills.red-team-light
+  variants: []
+
+quality:
+  trigger_eval_status: not-run
+  output_eval_status: not-run
+  known_failure_modes:
+    - treating agreement as confirmation, when a belief the model holds consistently returns unchanged (blinding adds no knowledge the model lacks)
+    - questions that leak the claimed value, offer it among options, or ask for confirmation, which carries the draft's answer into the blind pass
+    - running the joint, draft-visible variant and reporting it as a blind result
+    - verifying judgments, forecasts, arithmetic or reasoning steps, which the move is not shown to improve and which self-correction can make worse
+    - swapping the blind answer into the draft on a conflict without a source, or editing rows that did not conflict
+    - sending private or internal figures to the blind pass, which cannot answer them
+    - presenting the blind answers as an external verifier, or ranking them above a source
+    - a person checking alone and calling a re-read a verification
+
+evidence:
+  evidence_tier: "C"   # governing; describes people. The agent line is M, narrow, one direct ablation, and cannot raise the grade.
+  confidence: medium that a verifier blind to the draft beats one that sees it, for closed-book factual recall on the models tested; low for current frontier models, for any task that is not factual recall, and for people
+  transferred_evidence: true       # almost all evidence is agent-native; for people it is a transfer of an agent result with no human study
+  lineage:
+    derived_from: [Chain-of-Verification, SelfCheckGPT, System 2 Attention, SimToM, editorial fact-checking]
+  source_dossier: evidence/dossier.md
+  attribution_required: true       # credit Dhuliawala et al. for Chain-of-Verification; the method name is generic
+  trademark: none
+
+implementation:
+  skill_path: skills/think-draft-blind-verification/SKILL.md
+  references_path: skills/think-draft-blind-verification/references/
+  evidence_path: skills/think-draft-blind-verification/evidence/dossier.md
+  evals_path: skills/think-draft-blind-verification/eval/

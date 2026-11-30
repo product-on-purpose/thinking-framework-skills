@@ -21,6 +21,7 @@ The canonical statement of all four commitments is in [Philosophy](https://think
 | [`think-analysis-of-competing-hypotheses`](skills/think-analysis-of-competing-hypotheses/SKILL.md) | assumption-and-belief-challenge | X | honest redirect brief |
 | [`think-authentic-dissent`](skills/think-authentic-dissent/SKILL.md) | assumption-and-belief-challenge | **S** | dissent audit |
 | [`think-consider-the-unknowns`](skills/think-consider-the-unknowns/SKILL.md) | assumption-and-belief-challenge | M | known unknowns ledger |
+| [`think-draft-blind-verification`](skills/think-draft-blind-verification/SKILL.md) | assumption-and-belief-challenge | C | claim verification ledger |
 | [`think-ladder-of-inference-check`](skills/think-ladder-of-inference-check/SKILL.md) | assumption-and-belief-challenge | P | reasoning trace |
 | [`think-red-team-light`](skills/think-red-team-light/SKILL.md) | assumption-and-belief-challenge | M | adversarial critique |
 | [`think-complexity-domain-sort`](skills/think-complexity-domain-sort/SKILL.md) | decision-and-option-evaluation | C | complexity domain sort with actions |

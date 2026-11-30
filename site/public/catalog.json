@@ -625,6 +625,36 @@
       "url": "https://thinking-framework-skills.productonpurpose.com/frameworks/think-dialectical-bootstrapping/"
     },
     {
+      "slug": "draft-blind-verification",
+      "type": "skill",
+      "invocation": "think-draft-blind-verification",
+      "name": "Draft-blind verification",
+      "family": "assumption-and-belief-challenge",
+      "evidence_tier": "C",
+      "mechanism": "check a draft's claims in a fresh pass that cannot see the draft: list the claims, answer a verification question for each independently, then reconcile",
+      "when_to_use": "Use when an agent or person is about to hand over a factual summary, briefing or research note (names, dates, counts, attributions, published figures) and no source is to hand. Not for attacking a thesis, labelling claim types, or reasoning and numeric estimates; a source outranks it when one exists.",
+      "artifact": "claim-verification-ledger",
+      "status": "active",
+      "caveat_first": false,
+      "posture": null,
+      "recommendation_policy": null,
+      "aliases": [
+        "draft-blind claim verification",
+        "blind re-derivation check",
+        "independent factored verification",
+        "factored verification",
+        "Chain-of-Verification",
+        "CoVe"
+      ],
+      "in_recipes": [],
+      "likely_companions": [
+        "think-evidence-vs-inference-sort",
+        "think-red-team-light"
+      ],
+      "subagent": null,
+      "url": "https://thinking-framework-skills.productonpurpose.com/frameworks/think-draft-blind-verification/"
+    },
+    {
       "slug": "eisenhower-moscow-pareto",
       "type": "skill",
       "invocation": "think-eisenhower-moscow-pareto",

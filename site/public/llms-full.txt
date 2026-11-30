@@ -229,6 +229,17 @@ This is the expanded llms.txt: every invokable component inlined with its routin
 - Pairs with: think-reference-class-forecasting, think-red-team-light, think-what-would-have-to-be-true
 - URL: https://thinking-framework-skills.productonpurpose.com/frameworks/think-consider-the-unknowns/
 
+#### think-draft-blind-verification
+- Name: Draft-blind verification
+- Family: assumption-and-belief-challenge
+- Evidence tier: C
+- Mechanism: check a draft's claims in a fresh pass that cannot see the draft: list the claims, answer a verification question for each independently, then reconcile
+- When to use: Use when an agent or person is about to hand over a factual summary, briefing or research note (names, dates, counts, attributions, published figures) and no source is to hand. Not for attacking a thesis, labelling claim types, or reasoning and numeric estimates; a source outranks it when one exists.
+- Produces: claim-verification-ledger
+- Also known as: draft-blind claim verification, blind re-derivation check, independent factored verification, factored verification, Chain-of-Verification, CoVe
+- Pairs with: think-evidence-vs-inference-sort, think-red-team-light
+- URL: https://thinking-framework-skills.productonpurpose.com/frameworks/think-draft-blind-verification/
+
 #### think-evidence-vs-inference-sort
 - Name: Evidence vs Inference Sort
 - Family: assumption-and-belief-challenge
@@ -889,7 +900,6 @@ The 85 methods that were evaluated and graded but do not ship as skills, with th
 - distanced-self-reflection (self-and-team-awareness; tier M; fold/fold, folds into parallel-perspectives-review; preliminary, not yet vetted): reason about a problem that involves you as an outside observer would, describing your own situation in the third person
 - dot-voting (facilitation-and-group-structures; tier P; flag/reject): allocate limited votes https://thinking-framework-skills.productonpurpose.com/library/dot-voting/
 - double-crux (assumption-and-belief-challenge; tier C; excl/reject): find the single belief whose change would flip each side of a disagreement https://thinking-framework-skills.productonpurpose.com/library/double-crux/
-- draft-blind-verification (assumption-and-belief-challenge; tier C; cand/build): check a draft's claims in a fresh pass that cannot see the draft: list the claims, answer a verification question for each independently, then reconcile
 - e-prime-translation (assumption-and-belief-challenge; tier A; fold/fold, folds into evidence-vs-inference-sort; preliminary, not yet vetted): restate each 'X is Y' conclusion without any form of the verb to be, so that it says who observed what
 - enneagram (self-and-team-awareness; tier C; excl/reject): map a person to one of nine interconnected types with wings and stress / growth arrows https://thinking-framework-skills.productonpurpose.com/library/enneagram/
 - estimate-talk-estimate (facilitation-and-group-structures; tier P; excl/reject): collect independent estimates, share only the anonymized spread and rationales, discuss the variance, then re-estimate independently https://thinking-framework-skills.productonpurpose.com/library/estimate-talk-estimate/

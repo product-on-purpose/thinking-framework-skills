@@ -611,6 +611,39 @@
       ]
     },
     {
+      "name": "think-draft-blind-verification",
+      "id": "thinking-framework-skills.draft-blind-verification",
+      "family": "assumption-and-belief-challenge",
+      "tier": "C",
+      "recommendation_policy": "default",
+      "caveat_first": false,
+      "description": "Checks a draft's factual claims by listing them, writing an open verification question for each, answering those questions in a fresh context that never sees the draft, and revising only where the answers conflict, giving a claim verification ledger. Use when an agent or person is about to hand over a factual summary, briefing or research note (names, dates, counts, attributions, published figures) and no source is to hand. Not for attacking a thesis, labelling claim types, or reasoning and numeric estimates; a source outranks it when one exists.",
+      "anti_triggers": [
+        "\"We plan to rewrite the billing service in Go this year. Write the strongest case against doing it, the objections a sharp engineer on the platform team would raise, and tell me which ones actually land.\" (building the strongest objections to a plan, with the plan in view, is think-red-team-light; a claim check writes verification questions and answers them apart from the draft, and it does not attack a thesis.)",
+        "\"Go through this strategy memo and tag every sentence as evidence, inference or assumption, with a confidence level on each inference.\" (labelling what kind of claim each statement is, without asking whether it is true, is think-evidence-vs-inference-sort; no independent context is asked anything.)",
+        "\"Here is the vendor's security report as a PDF. Verify every figure in our summary against it and give me the page number for each.\" (a lookup against an attached source is a source check, and a source outranks any recall answer, so a blind pass adds nothing; no tool in this library does the lookup, so no skill in this library is the right one.)",
+        "\"I think the migration will cost about 900 thousand dollars. Pressure-test that number and give me a better one.\" (sharpening one committed numeric estimate by assuming the first is wrong and averaging a second is think-dialectical-bootstrapping; a figure to improve is not a draft of factual claims to verify.)",
+        "\"Check the arithmetic in this pricing model, step by step, and tell me whether the totals are right.\" (rechecking a calculation is not closed-book factual recall, the case where self-correction can hurt, so no thinking method here is the right one; recompute it in a spreadsheet or with a calculator.)",
+        "\"Write a one-page briefing for the CTO on how containers took over, with the key dates.\" (writing a first draft is a drafting task; no draft exists yet to verify, so no skill in this library is the right one.)"
+      ],
+      "not_use": [
+        "Blinding adds no knowledge the model lacks. A belief the model holds consistently comes back the same way in the blind pass, so the ledger shows an agreement that is really a shared error. The move catches inconsistent errors, not confident ones. A claim about something newer than the model's training, or about a private or obscure fact, comes back as cannot answer or as a false conflict. Do not read agreement as truth, and do not call the draft verified.",
+        "The claims are not factual recall. The move is shown only for closed-book factual claims. It is not shown for arithmetic, logic, planning, forecasts or opinion, and intrinsic self-correction can hurt (Huang et al. 2024). Self-critique lowered GPT-4's performance on some planning tasks while a sound external verifier raised it (Stechly, Valmeekam and Kambhampati 2025), and prompted self-correction is shown only on tasks suited to it (Kamoi et al. 2024). Do not offer this as a general accuracy check, and leave judgments, forecasts and reasoning steps in the out-of-scope list.",
+        "No fresh context is available. If the questions are answered in the draft's own context, the move degrades to the joint, draft-visible variant. The evidence shows that variant is weaker, and it loses what makes this method distinct. Label the output as the joint variant and never present it as a blind result. The blind pass uses a subagent, a new conversation or a separate pass where the host allows it, and Instructions step 3 says what to do when none exists.",
+        "A source or tool is available. Check the claim against the source. The blind answers are a fallback for claims no source covers, and they are never an external verifier.",
+        "A person is running it alone. An instruction to disregard what you have seen does not remove its influence (Steblay et al. 2006), and no study tests a person who checks claims blind to their own draft. A person needs a second reader who has not seen the draft, or a delay. Without either, a solo check is a re-read, which this method is not.",
+        "The draft is short or the stakes are low. A ledger for a three-sentence answer costs more than the check is worth.",
+        "The task is attacking a thesis. Building the strongest objections against a position, with the draft in view, is `think-red-team-light`. That skill writes no verification questions and answers nothing independently.",
+        "The task is labelling the claims. Sorting statements into evidence, inference and assumption is `think-evidence-vs-inference-sort`, which does not say whether a claim is true. Run it first when the draft mixes facts with conclusions, and take its Evidence rows as this skill's claim list instead of typing the claims again.",
+        "The task is sharpening one number. A hard one-off numeric estimate, where the second answer is built from the first and the two are averaged, is `think-dialectical-bootstrapping`."
+      ],
+      "overlaps": [
+        "think-dialectical-bootstrapping",
+        "think-evidence-vs-inference-sort",
+        "think-red-team-light"
+      ]
+    },
+    {
       "name": "think-eisenhower-moscow-pareto",
       "id": "thinking-framework-skills.eisenhower-moscow-pareto",
       "family": "decision-and-option-evaluation",

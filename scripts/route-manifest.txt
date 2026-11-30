@@ -50,6 +50,7 @@
 /frameworks/think-decision-journal/index.html
 /frameworks/think-decision-option-review/index.html
 /frameworks/think-dialectical-bootstrapping/index.html
+/frameworks/think-draft-blind-verification/index.html
 /frameworks/think-eisenhower-moscow-pareto/index.html
 /frameworks/think-ethical-matrix/index.html
 /frameworks/think-evidence-vs-inference-sort/index.html
@@ -124,6 +125,7 @@
 /library/disney-creative-strategy/index.html
 /library/dot-voting/index.html
 /library/double-crux/index.html
+/library/draft-blind-verification/index.html
 /library/eisenhower-moscow-pareto/index.html
 /library/enneagram/index.html
 /library/estimate-talk-estimate/index.html
@@ -210,6 +212,7 @@
 /samples/contradiction-resolution/index.html
 /samples/contradiction-tension-mapping/index.html
 /samples/dialectical-bootstrapping/index.html
+/samples/draft-blind-verification/index.html
 /samples/eisenhower-moscow-pareto/index.html
 /samples/far-analogy-ideation/index.html
 /samples/fermi-estimation/index.html
