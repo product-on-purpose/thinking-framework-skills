@@ -3,8 +3,8 @@
   "generated_from": "frameworks/registry.mjs",
   "counts": {
     "total": 150,
-    "shipped": 64,
-    "not_shipped": 86
+    "shipped": 65,
+    "not_shipped": 85
   },
   "families": [
     {
@@ -1170,12 +1170,12 @@
       "name": "Objectives-first alternative generation",
       "family": "decision-and-option-evaluation",
       "tier": "P",
-      "status": "cand",
+      "status": "shipped",
       "verdict": "build",
       "fold_into": null,
       "preliminary": false,
       "mechanism": "before listing options, list the decision's objectives, challenge the list for completeness, keep the fundamental objectives apart from the means, then generate alternatives from each fundamental objective in turn",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/frameworks/think-objectives-first-alternative-generation/"
     },
     {
       "slug": "one-way-vs-two-way-door",

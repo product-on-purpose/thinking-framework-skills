@@ -5,7 +5,7 @@
 > component is not listed here, the advisor must describe the step in plain language
 > rather than name a skill. Regenerate when components change.
 
-## Skills (64)
+## Skills (65)
 
 | Skill (`name`) | Family | Tier | What it does |
 |---|---|---|---|
@@ -49,6 +49,7 @@
 | `think-minimax-regret` | decision-and-option-evaluation | P | Produces a regret (opportunity-loss) matrix with the minimax pick and the binding worst-case state, choosing among options over un-probabilized states of natur... |
 | `think-morphological-analysis` | divergent-ideation | P | Produces a morphological field (a Zwicky box of independent parameters by their possible values) plus a cross-consistency-pruned set of internally consistent c... |
 | `think-natural-frequency-bayesian` | reasoning-clarity | S | Converts a conditional-probability or base-rate question into natural frequencies over a concrete population (for example 9 of 1000) to compute the correct pos... |
+| `think-objectives-first-alternative-generation` | decision-and-option-evaluation | P | Produces an objectives-to-alternatives sheet - challenges the decision maker's own list of objectives for completeness before any option exists, sorts means fr... |
 | `think-one-way-vs-two-way-door` | decision-and-option-evaluation | P | Produces a reversibility classification that triages a decision before any analysis - labeling it a reversible two-way door or a hard-to-reverse one-way door -... |
 | `think-pairwise-comparison` | decision-and-option-evaluation | P | Produces a binary-vote comparison matrix (every pair judged A-beats-B), a derived ranking, and a consistency check, ordering options without any criteria axis... |
 | `think-parallel-perspectives-review` | perspective-and-multi-lens | P | Evaluates a decision or idea through several deliberately separated lenses in turn (facts, upside, risks, intuition, alternatives, process) so that no single m... |
