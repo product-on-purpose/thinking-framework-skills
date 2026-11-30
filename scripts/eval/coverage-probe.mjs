@@ -70,9 +70,11 @@ export function antiTail(line) {
 /** The probes for one catalog: entry names, description openings and anti-trigger tails. */
 // An entry is named by `name` in the advisor catalog and by `id` in a skill-selection roster
 // (extract-roster.mjs --corpus). Reading `name` alone gave a roster zero names, so the 2026-11-30
-// selection run had to be probed through an adapter copy. A roster id such as `top3` is a weaker
-// name probe than a `think-` name, so read a roster's coverage from its descriptions first.
-const entryName = (e) => e.name || e.id;
+// selection run had to be probed through an adapter copy. A roster id is probed with its JSON
+// quotes, so `"research-framework"` is not credited when only `"command:research-framework"`
+// reached the agent. A short id such as `top3` is still a weaker probe than a `think-` name, so
+// read a roster's coverage from its descriptions first.
+const entryName = (e) => e.name || (e.id ? `"${e.id}"` : undefined);
 
 export function catalogProbes(catalog) {
   const list = !catalog ? [] : Array.isArray(catalog) ? catalog

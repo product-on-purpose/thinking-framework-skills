@@ -102,15 +102,25 @@ if (note) provenance.note = note;
 // Workflow subagent receives this repo's AGENTS.md and the memory index; a named type such as
 // Explore omits them (2026-11-05 router context audit). The sentence used to assert the default
 // unconditionally, which was false for every Explore run.
-const routerContext = routedRaw.agentType
-  ? `The routers ran as the \`${routedRaw.agentType}\` agent type, which omits this repo's \`AGENTS.md\` and the memory index, so this repo's skill table is not in their context. Confirm that from the transcripts, as the eval README says.`
-  : "A default Workflow router also receives this repo's `AGENTS.md` and the memory index, so this is the roster's content and not the router's whole context.";
+// Only the two setups the audit established get a context claim; any other recorded type is
+// reported as recorded, with the transcripts named as the place to check.
+const routerContext = routedRaw.agentType === 'Explore'
+  ? "The routers ran as the `Explore` agent type, which the 2026-11-05 audit found omits this repo's `AGENTS.md` and the memory index, so this repo's skill table is not in their context. Confirm that from each run's transcripts, as the eval README says."
+  : routedRaw.agentType
+    ? `The routers ran as the \`${routedRaw.agentType}\` agent type. What that type receives has not been audited, so check the transcripts before saying what else was in their context.`
+    : "No agent type is recorded, which means default Workflow subagents. Those received this repo's `AGENTS.md` and the memory index in the 2026-11-05 audit, so this is the roster's content and not the router's whole context.";
 
 // The framework corpus size is read from the catalog, not typed: the sentence said "63" after the
 // catalog reached 66.
-const catalogDoc = JSON.parse(readFileSync(join(ROOT, 'skills', 'think-framework-advisor', 'references', 'recommendable.json'), 'utf8'));
-const frameworkCount = (Array.isArray(catalogDoc) ? catalogDoc
-  : catalogDoc.skills || catalogDoc.frameworks || Object.values(catalogDoc).find(Array.isArray) || []).length;
+// The count is incidental to this scorecard, so an unreadable catalog drops the count from the
+// sentence rather than failing the scoring.
+let frameworkCount = null;
+try {
+  const catalogDoc = JSON.parse(readFileSync(join(ROOT, 'skills', 'think-framework-advisor', 'references', 'recommendable.json'), 'utf8'));
+  const list = Array.isArray(catalogDoc) ? catalogDoc : (catalogDoc && Array.isArray(catalogDoc.skills) ? catalogDoc.skills : null);
+  if (list) frameworkCount = list.length;
+} catch { frameworkCount = null; }
+const frameworkPhrase = frameworkCount ? `the ${frameworkCount} shipped frameworks` : 'the shipped frameworks';
 
 const arts = buildArtifacts({
   date,
@@ -126,7 +136,7 @@ const blocks = [
   note ? `> **Note.** ${note}` : null,
   '## What this scorecard measures (and what it does not)',
   `Corpus: the **installed roster** - ${roster.counts.skills} skills + ${roster.counts.commands} commands (\`manifest.generated.json\`), each listed in the roster file as name + description only, which is what an installed agent weighs. ${routerContext}`,
-  `This is NOT the framework-routing eval. That one routes against \`recommendable.json\` (the ${frameworkCount} shipped frameworks) and answers "which framework fits this situation?". This one answers "which installed skill would an agent invoke?" - the question the meta-skills' trigger contracts actually make, and the only one that can see command interference.`,
+  `This is NOT the framework-routing eval. That one routes against \`recommendable.json\` (${frameworkPhrase}) and answers "which framework fits this situation?". This one answers "which installed skill would an agent invoke?" - the question the meta-skills' trigger contracts actually make, and the only one that can see command interference.`,
   `Sampling: ${provenance.sampling}. Cases supplied: ${cases.length}. (The model and the case fingerprint are on the \`Run:\` line under the title.)`,
   `### Command interference (guardrail 6): ${picks.total} command pick(s)`,
   'The nine recipe commands plus `think-research-framework` are always-loaded description surface. Guardrail 6 asks whether adding them degraded skill selection; the framework trigger eval **cannot** answer that, because it routes against a corpus the commands never touched. Here they compete directly.',

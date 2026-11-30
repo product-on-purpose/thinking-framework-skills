@@ -82,12 +82,18 @@ test('a probe too short to be unique is dropped and reported, not counted as see
 test('a skill-selection roster, which names entries by id, is probed by id', () => {
   const roster = [{ id: 'premortem', kind: 'skill', description: 'Imagine the project has already failed, then work back.' }, { id: 'command:audit-reasoning', kind: 'command', description: 'Runs the audit-reasoning recipe end to end on one claim.' }];
   const p = catalogProbes(roster);
-  assert.deepEqual(p.names, ['premortem', 'command:audit-reasoning']);
-  assert.equal(p.desc[0].name, 'premortem');
-  const c = coverage('premortem Imagine the project has already failed, then work back.', p);
+  assert.deepEqual(p.names, ['"premortem"', '"command:audit-reasoning"']);
+  assert.equal(p.desc[0].name, '"premortem"');
+  const c = coverage('{"id": "premortem", "description": "Imagine the project has already failed, then work back."}', p);
   assert.deepEqual(c.names, { seen: 1, probed: 2, of: 2 });
   assert.equal(c.descriptions.seen, 1);
-  assert.deepEqual(c.descriptions.missing, ['command:audit-reasoning']);
+  assert.deepEqual(c.descriptions.missing, ['"command:audit-reasoning"']);
+});
+
+test('a command id does not credit the skill id it contains', () => {
+  const p = catalogProbes([{ id: 'research-framework', kind: 'skill', description: 'x' }, { id: 'command:research-framework', kind: 'command', description: 'y' }]);
+  const c = coverage('{"id": "command:research-framework"}', p);
+  assert.deepEqual(c.names, { seen: 1, probed: 2, of: 2 });
 });
 
 test('names, descriptions and tails are counted per agent, with the missing names listed', () => {

@@ -1,4 +1,4 @@
-# B3 measurement: the three new skills, a routing pair, and four output checks
+# B3 measurement: the three new skills, a routing pair, and a four-skill output eval
 
 **Date:** 2026-11-30.
 **Instrument:** the whole-read routing workflows with `agentType: "Explore"` and `interleave: true`, as on 2026-11-07, and the default-agent output workflow. Every agent ran on `claude-opus-5-5`.
@@ -18,7 +18,7 @@ The three runs used 11,663,127 workflow tokens in total. The maintainer approved
 
 ## What the routers read
 
-The coverage probe (`npm run eval:coverage`) found that all 32 framework routers saw every catalog name, every description, every anti-trigger line and every assigned prompt. All 34 selection routers saw every roster name, every description and every assigned prompt. The roster has no anti-trigger lines, so that measure does not apply to the selection run.
+The coverage probe (`npm run eval:coverage`) found that all 32 framework routers saw every catalog name, every description and every assigned prompt. They also saw every anti-trigger line the probe can test: 371 of the 401 lines have a usable probe, and the other 30 are too short or too alike to test, so their coverage is not measured. All 34 selection routers saw every roster name, every description and every assigned prompt. The roster has no anti-trigger lines, so that measure does not apply to the selection run.
 
 No framework router received `AGENTS.md` text: 0 of 33 transcripts contain it. In the selection run, 0 of 35 transcripts contain it. The output run used default Workflow agents, and 8 of its 9 transcripts contain `AGENTS.md` text, as in earlier output runs.
 
@@ -37,7 +37,7 @@ The framework trigger eval covered 797 cases across 66 skills: 396 trigger cases
 
 **The 63-skill comparison with 2026-11-07.** All 755 cases of the 63 skills measured on 2026-11-07 matched that run's answer key by skill and exact prompt, and no key changed. On those cases the figures were 376/376 top-1, 379/379 no false fire and 164/169 right-alternative. The 2026-11-07 figures were 376/376, 379/379 and 165/169. The top-1 picks agreed on 751 of 755 cases (99.5%).
 
-The 2026-11-07 record measured 9 moves between two Opus runs a day apart. Four moves is inside that noise band, so none of the differences is a regression or an improvement. The four moves were these.
+The 2026-11-07 record counted 9 moves between two Opus runs a day apart that also differed in prompt wording, so that figure mixes noise with the wording's effect. No same-setup repeat exists, so the four moves are small, but whether the lost right-alternative will recur is not known. Neither comparison shows a regression or an improvement. The four moves were these.
 
 - `c95` (assumption-reversal anti case, no named alternative): decision-option-review became none.
 - `c151` (boundary-critique anti case, key decision-option-review): decision-option-review became none. This is the one right-alternative lost.
@@ -99,7 +99,7 @@ The output eval ran four skills and passed 50 of 53 checks. It is not added to t
 
 Every miss ends in a write-back, a procedure fix, or a note.
 
-- **The five framework misses end in the known-ambiguities note, with no write-back.** All five are anti cases routed away from the named alternative, and none is a false fire. Four recur from earlier lists: ethical-matrix (scenario-planning), the two expected-value-decision-tree cases and morphological-analysis (decision-option-review). The fifth, boundary-critique, is `c151`, which is inside the noise band.
+- **The five framework misses end in the known-ambiguities note, with no write-back.** All five are anti cases routed away from the named alternative, and none is a false fire. Four recur from earlier lists: ethical-matrix (scenario-planning), the two expected-value-decision-tree cases and morphological-analysis (decision-option-review). The fifth, boundary-critique, is `c151`, a hit on 2026-11-07. One run cannot say whether it will recur, so it is recorded rather than cured.
 - **The objectives-first miss is a procedure fix.** Step 1 of `SKILL.md` now says to ask for the value of a limit and whether the limit is fixed, and the quality checklist gained a matching line. The generators were re-run, and `recommendable.json`, the manifest and the catalog files did not change. The fix is unmeasured until the skill's output eval re-runs.
 - **The draft-blind-verification misses are a note.** Step 2 of `SKILL.md` instructs exactly this behavior, with a worked example. This is the skill's first output run, so there is no recurrence history to weigh.
 - **The selection trigger misses and the recurring false fire** go in the known-ambiguities note of `scripts/eval/README.md`. The draft-blind-verification trigger miss is also a backlog item, because a description edit would move both routing corpora.
@@ -107,12 +107,12 @@ Every miss ends in a write-back, a procedure fix, or a note.
 ## Tooling fixes
 
 - **`scripts/eval/score-selection.mjs`.** The `--note` label read "Corrected scorecard", which mislabelled a fresh run's caveat. It now reads "Note". The corpus sentence claimed that routers received `AGENTS.md` even on Explore runs. It now depends on the run's `agentType`. The framework count is read from the catalog instead of a typed "63".
-- **`scripts/eval/coverage-probe.mjs`.** Roster entries carry `id`, not `name`, so the probe saw zero names on a roster. It now reads `name` or `id`, and a test covers it.
+- **`scripts/eval/coverage-probe.mjs`.** Roster entries carry `id`, not `name`, so the probe saw zero names on a roster. It now reads `name`, or the `id` in its JSON quotes, so a command id such as `command:research-framework` does not credit the skill id `research-framework`. Two tests cover it.
 - **The `none` answer-key split** ships in its own PR with an empty entries file. Classifying those cases is the maintainer's decision.
 
 ## What this does not show
 
-- **Each instrument ran once.** The framework eval, the selection eval and the output eval each have one run on this setup. The noise band of 9 moves comes from 2026-11-07, not from this day.
+- **Each instrument ran once.** The framework eval, the selection eval and the output eval each have one run on this setup. The 9 moves counted on 2026-11-07 came from two runs that also differed in prompt wording, so no pure same-setup noise figure exists for this instrument.
 - **Selection is not comparable with earlier scorecards.** The instrument changed in agent type, batching and prompt, and the roster grew from 67 to 70 skills. A difference from 392/393 would measure all of those together.
 - **Output is not summed with 2026-10-20.** The four-skill run has no earlier output score for three of its skills, and five-whys is the only repeat.
 - **The objectives-first fix is unmeasured.** The skill has not been re-run since step 1 changed.

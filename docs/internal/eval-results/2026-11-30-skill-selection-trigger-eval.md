@@ -8,7 +8,7 @@ Cases: 835 (413 trigger, 422 anti; 198 of the anti cases name a specific alterna
 
 ## What this scorecard measures (and what it does not)
 
-Corpus: the **installed roster** - 70 skills + 10 commands (`manifest.generated.json`), each listed in the roster file as name + description only, which is what an installed agent weighs. The routers ran as the `Explore` agent type, which omits this repo's `AGENTS.md` and the memory index, so this repo's skill table is not in their context. Confirm that from the transcripts, as the eval README says.
+Corpus: the **installed roster** - 70 skills + 10 commands (`manifest.generated.json`), each listed in the roster file as name + description only, which is what an installed agent weighs. The routers ran as the `Explore` agent type, which the 2026-11-05 audit found omits this repo's `AGENTS.md` and the memory index, so this repo's skill table is not in their context. Confirm that from each run's transcripts, as the eval README says.
 
 This is NOT the framework-routing eval. That one routes against `recommendable.json` (the 66 shipped frameworks) and answers "which framework fits this situation?". This one answers "which installed skill would an agent invoke?" - the question the meta-skills' trigger contracts actually make, and the only one that can see command interference.
 
