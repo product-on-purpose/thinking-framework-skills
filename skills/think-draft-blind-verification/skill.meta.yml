@@ -36,7 +36,7 @@ interface:
   required_inputs:
     - a draft that states factual claims
   optional_inputs:
-    - an evidence-vs-inference-sort ledger of the draft, whose Evidence rows become the claim list
+    - an evidence-vs-inference-sort ledger of the draft, whose Evidence rows become the candidate claims
     - any source or tool that can settle a claim
     - the reader of the draft and what they will do with it
   primary_artifact_type: claim-verification-ledger
@@ -51,7 +51,7 @@ execution:
 
 relationships:
   often_follows:
-    - thinking-framework-skills.evidence-vs-inference-sort   # its Evidence rows become the claim list
+    - thinking-framework-skills.evidence-vs-inference-sort   # its Evidence rows become the candidate claims
   often_precedes: []
   complements:
     - thinking-framework-skills.red-team-light               # attack the thesis with the draft in view vs check its facts apart from it

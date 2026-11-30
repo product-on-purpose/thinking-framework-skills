@@ -46,7 +46,7 @@ Judgments, forecasts, causal explanations, plans, recommendations, opinions and 
 
 ## Unverified after this run
 
-[Every cannot-answer row and every source-required claim, each with the source that would settle it. A cannot-answer row is not a pass.]
+[Every cannot-answer row, every source-required claim and every conflict not settled against a source, each with the source that would settle it. A cannot-answer row is not a pass.]
 
 ## Changes to the draft
 
