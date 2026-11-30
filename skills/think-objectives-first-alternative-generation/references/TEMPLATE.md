@@ -15,10 +15,11 @@ Fill this in. The deliverable is the structured sheet plus the summary at its to
 - **Options in view (set aside):** [the options already on the table. They stay here and are not consulted while the objectives are listed. They return to the pool tagged original.]
 - **Scope check:** [confirm the options are not fixed, the task is not a comparison, and the question is not about altitude or framing. If any is true, stop and route.]
 - **Set-aside method:** [fresh subagent used for the objective steps, for the strip pass and for each objective's generation, or "this context also saw the options and drafted the candidates"]
+- **Exchange:** [the order of the turns: the request, the warning and its reply, the recognition questions and their replies, the sort questions and their replies. Or "one turn, no reply: this sheet is provisional, and so is every alternative on it".]
 
 ## Summary (top of the artifact)
 
-[3-5 sentences a reader can stop at. State how many objectives the sheet holds and how many of them the decision maker stated unaided, how many are fundamental, how many alternatives were generated, and what is provisional or unconfirmed. Say plainly that nothing was scored, ranked or chosen.]
+[3-5 sentences a reader can stop at. State how many objectives the sheet holds and how many of them the decision maker stated unaided, how many are fundamental, how many alternatives were generated, and what is provisional, deferred, pending or unconfirmed. If the sheet is provisional, say that every alternative on it is provisional. Say plainly that nothing was scored, ranked or chosen.]
 
 ## The decision maker's unaided objectives
 
@@ -30,15 +31,15 @@ Each objective is quoted from the decision maker, or marked as paraphrased. Noth
 
 ## Completeness log
 
-Every objective added after the unaided list, and every agent-drafted candidate that was removed or rejected. Counts here must match the tables below.
+Every objective added after the unaided list, and every candidate that was offered, removed or rejected. Counts here must match the tables below.
 
 | # | Objective or candidate | How it arose | Provenance | Outcome |
 |---|---|---|---|---|
-| O[n] | [objective] | warning pass / category: [name] / master list: [name] / sort | recovered (warning) / recovered (category) / recovered (master list) / recovered (sort) / agent-suggested, unconfirmed | added, rejected by the decision maker, or removed by the strip pass: [means for O[n], or duplicate of O[n]] |
+| O[n] or C[n] | [objective or candidate] | warning / category: [name] / master list: [name] / sort answer to O[n] | recovered (warning) / recovered (category) / recovered (master list) / recovered (sort answer) / unconfirmed (sort answer) / agent-suggested, unconfirmed | added; rejected by the decision maker; or removed by the strip pass as a duplicate of O[n] or C[n], as a means for O[n] (link confirmed, or pending), or as an option (moved to the pool) |
 
-- **Warning given:** [yes, the wording used]
-- **Prompts used:** [category names and their source, and the master list if a real one exists. State that the studies disagree on which prompt helps more.]
-- **Strip pass:** [candidates tested, candidates removed, and what the removal reason was for each]
+- **Warning:** [the wording used, and the reply, or "pending: no reply yet"]
+- **Recognition check:** [category names and their source, and the master list if a real one exists. State that the studies point different ways, and that one only implies its result. Or "pending until the warning is answered".]
+- **Strip pass:** [candidates tested; duplicates, means and options removed, each with its reason; each means link confirmed or pending]
 
 ## Means-ends sort
 
@@ -46,17 +47,17 @@ One test per objective: "why does this matter?" Each row holds the answer as giv
 
 | # | Objective | Answer to the single test | Whose answer | Class | Serves |
 |---|---|---|---|---|---|
-| O1 | [objective] | [answer] | decision maker / proposed, unconfirmed | means / fundamental / provisional fundamental | [O[n] already on the list, or "-"] |
+| O1 | [objective] | [answer, or "none yet"] | decision maker (reply) / decision maker (own words in the request) / none yet | means / fundamental / deferred / provisional fundamental | [O[n] already on the list, with "provisional" if the link is your reading; the unlisted end named, for a deferred objective; or "-"] |
 
-A link joins two objectives that are already on the list. No rung is added, and an altitude question routes to `think-abstraction-laddering`.
+A link joins two objectives that are both on the list. An end named in an answer joins the list only when the decision maker recognizes it, and an altitude question routes to `think-abstraction-laddering`.
 
 ## Fundamental objective set
 
-The objectives valued for their own sake in this decision, with provenance. Only these generate alternatives.
+The objectives valued for their own sake in this decision, with provenance. Only these generate alternatives, plus, on a provisional sheet, the provisional fundamental and deferred objectives, whose alternatives are flagged.
 
 | # | Fundamental objective | Provenance | Means objectives that seed it |
 |---|---|---|---|
-| O[n] | [objective] | stated / recovered (...) | [O[n], O[n]; removed candidates that serve it] |
+| O[n] | [objective] | stated / recovered (...) | [O[n], O[n]; strip-pass candidates whose link the decision maker confirmed] |
 
 ## Alternatives, by objective
 
@@ -69,6 +70,7 @@ Each alternative has exactly one source objective. Seeds are the means objective
 - **Dropped for a hard constraint:** [each alternative and the constraint it broke, or "none"]
 - **Duplicates merged:** [each alternative kept under its first source, and the second source noted, or "none"]
 - **Original options (arrived with, not generated):** [each option from the set-aside box, tagged original. Unscored.]
+- **Agent-suggested options (from the strip pass, not generated):** [each option-like candidate, tagged agent-suggested. Unscored. Or "none".]
 
 ## Hand-off
 
@@ -78,16 +80,17 @@ Each alternative has exactly one source objective. Seeds are the means objective
 
 ## Open questions
 
-- **Unconfirmed candidates:** [each agent-suggested objective awaiting the decision maker, with the question to ask]
-- **Provisional objectives and unconfirmed links:** [each one, with the question to ask]
-- **Next generation run:** [objectives that would generate once confirmed]
+- **Pending checks:** [the warning or the recognition check, if either has no reply yet]
+- **Unconfirmed candidates and links:** [each agent-suggested objective awaiting the decision maker, and each strip-pass link awaiting confirmation, with the question to ask]
+- **Provisional and deferred objectives:** [each one, with the question to ask. A provisional objective's question names the likely link, or says none is visible. A deferred objective's question names the unlisted end its answer gave.]
+- **Next generation run:** [objectives that would get their single test, and then generate if classed fundamental, once confirmed]
 
 **Column notes:**
-- **Provenance:** stated means the decision maker said it. Recovered means the decision maker added or accepted it after the warning, a category prompt, a master list, or the sort. Agent-suggested, unconfirmed means only an agent proposed it, and it generates nothing.
-- **Class:** fundamental means valued for its own sake in this decision. Means serves another objective already on the list. Provisional fundamental means the single test has not been answered yet.
+- **Provenance:** stated means the decision maker said it. Recovered means the decision maker added or accepted it after the warning, a category prompt, a master list, or an end named in their own answer to the sort. Unconfirmed (sort answer) means an end named in their own answer that they have not yet recognized as theirs. Agent-suggested, unconfirmed means only an agent proposed it. Neither generates anything.
+- **Class:** fundamental means valued for its own sake in this decision. Means serves another objective already on the list. Deferred means the answer named an end that is not on the list, so the objective waits on the decision maker's recognition of that end. Provisional fundamental means the single test has not been answered yet.
 
 ---
 
 ## Evidence caveat (ships with the artifact - do not delete)
 
-> This sheet is a structured aid, not a decision. The method's governing evidence tier is **P (practitioner)**, with the honest read split by step: objective completeness is moderate, objective-cued generation is moderate at most and leans lower, the means-ends sort is conceptual, and better final decisions are not shown by any study. The evidence is **transferred from human studies, mostly of personal decisions, and is not agent-validated**. People left out nearly half of the objectives they later recognized as relevant, and objectives raised the number and quality of the alternatives people created, but one independent study found fewer ideas. Model-generated objective sets include means objectives even when told not to, so the decision maker's own list comes first and a separate pass strips the means. The sheet scores and chooses nothing. See `evidence/dossier.md`.
+> This sheet is a structured aid, not a decision. The method's governing evidence tier is **P (practitioner)**, with the honest read split by step: objective completeness is moderate, objective-cued generation is moderate at most and leans lower, the means-ends sort is conceptual, and better final decisions are not shown by any study. The evidence is **transferred from human studies, mostly of personal decisions, and is not agent-validated**. People left out nearly half of the objectives they later recognized as relevant. In four of five studies by the method's own authors, objectives raised the number and quality of the alternatives people created, though the abstract does not say who rated quality, and one independent study found fewer ideas. Model-generated objective sets include means objectives even when told not to, so the decision maker's own list comes first and a separate pass strips the means. The sheet scores and chooses nothing. See `evidence/dossier.md`.

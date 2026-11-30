@@ -72,7 +72,7 @@ quality:
   output_eval_status: not-run
   known_failure_modes:
     - writing the decision maker's objectives for them, or generating from an unconfirmed agent suggestion
-    - treating a means objective (a signup count, a loading dock) as an end, so alternatives come from the means
+    - treating a means objective (a signup count) as an end, so alternatives come from the means
     - letting the means-ends sort grow into a ladder of purposes, which crosses into abstraction-laddering
     - offering sample objectives as starting examples, which helped less than a warning and category names in the human studies
     - scoring, ranking or choosing between the alternatives, or merging them into packages
