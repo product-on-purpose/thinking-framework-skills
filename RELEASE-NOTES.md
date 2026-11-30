@@ -11,7 +11,7 @@ Curated, user-facing highlights per release. For the full technical history, see
 - **Tree of Thoughts and Immunity to Change are vetted.** Both stay documentation pages, not skills. Tree of Thoughts helps on puzzles whose partial steps can be checked, and it needs several model calls. Immunity to Change has been compared with anything only as a multi-week coached program. Each page now carries corrected facts and its verifier's findings.
 - **Five-whys is stricter.** When the chain of causes branches, the skill now names no fix and hands the problem to the issue tree.
 - **Three figures in the library pages are corrected** from the vendors' own websites.
-- **The docs site is up to date,** with no known dependency advisories, and its diagrams were checked in a browser.
+- **The docs site is up to date,** with no known dependency advisories, and its diagrams were spot-checked in a browser.
 
 ### For builders and contributors
 
