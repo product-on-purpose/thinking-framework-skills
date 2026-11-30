@@ -59,7 +59,7 @@ An anti case scores against the first `think-<slug>` named after its prompt. Whe
 
 ## The skill-selection eval (a different question, a different corpus)
 
-The trigger eval above routes against `skills/think-framework-advisor/references/recommendable.json` - the **65 shipped frameworks**, enriched with `anti_triggers` / `not_use` / `overlaps`. That corpus is the advisor's list of things to *recommend*. It correctly contains no meta-skills.
+The trigger eval above routes against `skills/think-framework-advisor/references/recommendable.json` - the **66 shipped frameworks**, enriched with `anti_triggers` / `not_use` / `overlaps`. That corpus is the advisor's list of things to *recommend*. It correctly contains no meta-skills.
 
 Which means a blind router reading it **can never return `think-framework-advisor` as a pick**. The four meta-skills (`framework-advisor`, `top3`, `random-frameworks`, `research-framework`) are not failing that eval - they are invisible to it. Running it over their cases would publish "the front door triggers 0% of the time", a number measuring only the advisor's absence from its own corpus.
 
@@ -67,7 +67,7 @@ So there are two questions, and until now only one had an instrument:
 
 | Question | Corpus | Instrument |
 |---|---|---|
-| Which of the 65 **frameworks** fits this situation? | `recommendable.json` (enriched) | `route.workflow.mjs` |
+| Which of the 66 **frameworks** fits this situation? | `recommendable.json` (enriched) | `route.workflow.mjs` |
 | Which **installed tool** would an agent invoke? | `manifest.generated.json` - 69 skills + 10 commands, name + description only | `skill-selection.workflow.mjs` |
 
 The second is the question the meta-skills' trigger contracts actually make, and it is also the only one that can see **guardrail 6**: the nine recipe commands added always-loaded description surface, but the trigger eval routes against a corpus the commands never touched, so it cannot detect command interference at all.
@@ -93,7 +93,7 @@ node scripts/eval/extract-cases.mjs --roster > cases.json        # answer key, r
 node scripts/eval/score-selection.mjs <YYYY-MM-DD> cases.json routed.json --model <resolved model id>
 ```
 
-`score-selection.mjs` reuses `finalize.buildArtifacts` (so the paired `.md`/`.json` cannot drift) and adds what this eval owns: provenance (model, corpus, sampling, gate exclusions), the guardrail-6 command-pick tally, and stamping **only** the skills the run measured. That last point matters: `finalize.mjs`'s default walks the 65 registry frameworks, so finalizing a selection run through it would re-stamp 65 sidecars off a run that never looked at them.
+`score-selection.mjs` reuses `finalize.buildArtifacts` (so the paired `.md`/`.json` cannot drift) and adds what this eval owns: provenance (model, corpus, sampling, gate exclusions), the guardrail-6 command-pick tally, and stamping **only** the skills the run measured. That last point matters: `finalize.mjs`'s default walks the 66 registry frameworks, so finalizing a selection run through it would re-stamp 66 sidecars off a run that never looked at them.
 
 Scorecards land as `<date>-skill-selection-trigger-eval.{md,json}` with `generated: "SKILL-SELECTION eval"` - a distinct kind, so a reader holding both scorecards can tell which question each answers. Gate layer 15 requires `provenance.model` and `provenance.corpus` for this kind (the older trigger runs genuinely carry none, which is why their numbers can only be re-measured, not reproduced).
 
@@ -275,7 +275,7 @@ edit; it cannot catch a wrong reason, which is why the comment is written by han
 It emits the standard `OUTPUT` scorecard kind deliberately, rather than inventing a new one: gate
 layer 15 validates scorecard shapes per kind, so a new kind would red CI until
 `eval-results-lib.mjs` learned it. The `--stamp` is scoped for the same reason the selection eval's
-is - `finalize.mjs`'s default walks the 65 registry frameworks and would re-date every one of them
+is - `finalize.mjs`'s default walks the 66 registry frameworks and would re-date every one of them
 off a run that measured a single tool.
 
 ## Finalizing a run (one command, guaranteed paired artifacts)

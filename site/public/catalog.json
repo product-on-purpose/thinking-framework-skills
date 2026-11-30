@@ -3,10 +3,10 @@
   "generated_from": "frameworks/registry.mjs + library.json + skills/*/SKILL.md + skills/*/skill.meta.yml + _workflows/*.md + agents/*.md",
   "site": "https://thinking-framework-skills.productonpurpose.com/",
   "counts": {
-    "skills": 65,
+    "skills": 66,
     "tools": 4,
     "recipes": 9,
-    "total": 78
+    "total": 79
   },
   "entries": [
     {

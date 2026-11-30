@@ -5,7 +5,7 @@
 > component is not listed here, the advisor must describe the step in plain language
 > rather than name a skill. Regenerate when components change.
 
-## Skills (65)
+## Skills (66)
 
 | Skill (`name`) | Family | Tier | What it does |
 |---|---|---|---|
