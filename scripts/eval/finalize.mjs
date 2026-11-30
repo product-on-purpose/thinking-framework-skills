@@ -14,6 +14,8 @@
 //               routing every commit through one function makes the pairing
 //               structurally impossible to drop (score-selection.mjs reuses
 //               buildArtifacts rather than re-implementing it, for the same reason).
+//               It also carries noneSplitSha (from the cases file's summary) into the trigger
+//               scorecard's provenance when the answer key was annotated by the `none` split.
 // used-by:      run manually per scripts/eval/README.md (`node scripts/eval/finalize.mjs
 //               <date> --trigger ... --output ...`); scripts/eval/score-selection.mjs
 //               (imports buildArtifacts); tests/finalize.test.mjs (imports
@@ -32,6 +34,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scoreTrigger, scoreOutput } from './score-lib.mjs';
 import { stampMeta, missingStampTargets } from './stamp-meta.mjs';
+import { noneSplitProvenance } from '../lib/none-split-lib.mjs';
 import { resolveRunModel, routerProvenance, runProvenance, withRunLine } from '../lib/fingerprint-lib.mjs';
 
 const OUT_DIR = 'docs/internal/eval-results';
@@ -75,7 +78,7 @@ export function buildArtifacts({ date, prefix, trigger, output, run }) {
   const arts = [];
   if (trigger) {
     const { md, json } = withRun(scoreTrigger(trigger.cases, trigger.routedRaw,
-      { generated: trigger.generated, title: trigger.title, provenance: trigger.provenance }), run, date, routerProvenance(trigger.routedRaw));
+      { generated: trigger.generated, title: trigger.title, provenance: trigger.provenance, noneSplitPath: trigger.noneSplitPath }), run, date, routerProvenance(trigger.routedRaw));
     arts.push({ path: `${base('trigger')}.md`, content: md });
     arts.push({ path: `${base('trigger')}.json`, content: JSON.stringify(json, null, 2) + '\n' });
   }
@@ -107,7 +110,15 @@ if (invokedDirectly) {
 
     const opts = { date, prefix };
     const trig = flag('--trigger');
-    if (trig) { const [routed, cases] = trig; opts.trigger = { routedRaw: readJson(routed), cases: readJson(cases).cases }; }
+    if (trig) {
+      const [routed, cases] = trig;
+      const casesDoc = readJson(cases);
+      opts.trigger = { routedRaw: readJson(routed), cases: casesDoc.cases };
+      // The `none` split (scripts/eval/none-split.json): record which version of the file annotated
+      // these cases, from the sha extract-cases.mjs put in its summary. Only when a case is annotated.
+      const splitProv = noneSplitProvenance(casesDoc);
+      if (splitProv) { opts.trigger.provenance = splitProv; opts.trigger.noneSplitPath = splitProv.noneSplitPath; }
+    }
     const out = flag('--output');
     if (out) opts.output = { rawResults: readJson(out[0]) };
     const prov = flag('--provenance');

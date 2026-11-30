@@ -10,7 +10,7 @@ For each skill, `eval/cases.md` carries "Should trigger" prompts (the right answ
 
 - **trigger case** (expected = the authoring skill): pass if the router's top1 pick is that skill (soft variant: it appears in top3).
 - **anti case naming an alternative**: pass if top1 is that named alternative (routed to the right other skill).
-- **anti case with no named alternative** (expected `none`): pass if top1 is *not* the authoring skill (it correctly did not over-grab a wrong-tool situation). `none` records that the bullet names no tool with a `think-` slug. It does not mean that no tool should fire. Bullets read "(decision)" or "(risk over time)", so a pick of another tool is neither right nor wrong. The scorecard lists those picks, because comparing the list between two runs shows where a router's choice moved when no figure did.
+- **anti case with no named alternative** (expected `none`): pass if top1 is *not* the authoring skill (it correctly did not over-grab a wrong-tool situation). `none` records that the bullet names no tool with a `think-` slug. It does not mean that no tool should fire. Bullets read "(decision)" or "(risk over time)", so a pick of another tool is neither right nor wrong. The scorecard lists those picks, because comparing the list between two runs shows where a router's choice moved when no figure did. Where the maintainer has classified a case, it is scored instead: see [The `none` split](#the-none-split-a-separate-answer-key-file).
 
 The number measures the **catalog's discriminability** - whether the skill descriptions + anti-triggers route correctly - which is exactly what the advisor depends on.
 
@@ -58,6 +58,36 @@ An anti case scores against the first `think-<slug>` named after its prompt. Whe
     - "What could go wrong with this launch?" (risk surfacing, not root-cause tracing; route to think-red-team-light; also accept think-premortem)
 
 `extract-cases.mjs` then emits `accept: ["red-team-light", "premortem"]`, and `score-lib.mjs` credits either pick as the right alternative. Only the phrase `also accept think-<slug>` widens a key (`resolveAccepted` in `scripts/lib/selection-lib.mjs`). A bare "think-a or think-b" already appears in authored bullets and still scores against the first slug alone, so no existing key moved when this rule arrived. Widening is the maintainer's decision, never a loop step. The phrase is part of the bullet, so it is also published to the catalog as an `anti_trigger`, like the rest of the annotation.
+
+## The `none` split (a separate answer-key file)
+
+`expected: "none"` in the key means one thing mechanically: the bullet names no `think-<slug>`. It has two meanings in practice, and the scorer cannot tell them apart. In the first, no tool fits and the router should decline. In the second, the bullet names a category such as "(decision)" or "(risk over time)", so some other tool is a right answer. The key also cannot name a command (roster kind `command:<slug>`) as the right answer. Until the maintainer classifies a case, the scorer only lists other-tool picks on these cases and scores neither outcome.
+
+The classification lives in `scripts/eval/none-split.json`, not in the bullets. `scripts/gen-recommendable.mjs` copies every "Should NOT trigger" bullet verbatim into `skills/think-framework-advisor/references/recommendable.json` as `anti_triggers`, which is the router corpus. Editing a bullet would therefore change what the routers read, and a rescore would no longer be a rescore. A file outside `skills/` leaves the corpus untouched.
+
+The file holds an `about` sentence and an `entries` list. Each entry has this shape:
+
+    { "skill": "<bare slug>", "prompt": "<the exact quoted prompt of the bullet>",
+      "meaning": "no-tool" | "category",
+      "accept": ["<slug>" | "command:<slug>"],   // required and non-empty for category, forbidden for no-tool
+      "decided": "YYYY-MM-DD", "note": "<optional>" }
+
+How each meaning is scored, on an anti case whose key is `none`:
+
+- **no-tool**: a hit when the router's top1 is `none`. Any other pick is listed as a miss.
+- **category**: a hit when top1 is one of the `accept` slugs that exist in the run's corpus. A command slug exists only in the `--roster` corpus, so `extract-cases.mjs` keeps it there and drops it from the frameworks corpus. A category entry with no accept slug left in a corpus leaves that case unclassified in that corpus.
+
+The trigger accuracy, anti no-false-fire and right-alternative figures never change. The scorecard adds one bullet with both figures, a section listing the misses, and per-skill counters. A classified case leaves the "Other-tool picks" list, because it is scored now, so that count falls by design.
+
+Three rules keep an entry honest. The `prompt` must equal the trimmed text inside the bullet's first pair of quotes, exactly. An entry's `skill` must be a real skill with an `eval/cases.md`, so a mistyped or deleted skill is an error in every extraction, while a real skill that this extraction left out is only counted as `outOfScope`. A category entry may not list its own authoring skill, bare or as a command, because that would score a false fire as a hit.
+
+When a bullet names a `think-<slug>` that is missing from the corpus, the key resolves it to `none`. The main case is a command such as `think-stress-test-decision`, which exists only as `command:stress-test-decision` in the roster. Such a bullet has a named redirect, and a `no-tool` entry for it is an error. A `category` entry for it is allowed only if `accept` includes the named redirect, as `<slug>` or `command:<slug>`. This is how the key can name a command as the right answer. Two anti bullets of one skill with the same prompt are also an error, because an entry could not say which one it classifies.
+
+Classifying the bullets is the maintainer's decision. It is not a step of the close-the-loop procedure, and an agent must not add an entry on its own. Entries key on the skill plus the exact prompt, never on a case id, because ids are positional (`c393` became `c719` when skills were added). An entry that matches no case, or whose bullet names a `think-<slug>`, is stale: `extract-cases.mjs` prints it to stderr and exits non-zero, so a reworded bullet cannot leave a classification silently unscored. An entry for a skill outside the current extraction is counted as `outOfScope` and ignored.
+
+To try a draft classification, keep it in gitignored `_local/` and pass it with `--none-split <path>`. `--no-none-split` ignores the file. The extraction's `summary` gains a `noneSplit` object (`applied`, `unmatched`, `dropped`, `outOfScope`, `sha`) only when the file has at least one entry, and `finalize.mjs`, `score-selection.mjs` and `score.mjs` record `sha` and `path` as `provenance.noneSplitSha` and `provenance.noneSplitPath` when a case is classified. The scorecard names the path. It calls the split the maintainer's classification only for the committed `scripts/eval/none-split.json`. For any other path it says "classified in <path> (not the committed file)". While a split applies, the other-tool list is headed "Unclassified", because it covers only the cases the split left alone.
+
+With an empty `entries` list, the extraction's output and every scorecard are byte-identical to what they were before the split existed. `tests/none-split-file.test.mjs` runs the real file through the extraction, so a stale entry fails the test suite as well.
 
 ## The skill-selection eval (a different question, a different corpus)
 

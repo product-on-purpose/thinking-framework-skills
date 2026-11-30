@@ -6,7 +6,10 @@
 // what-it-does: exports scoreTrigger (joins routed picks against the trigger/anti-case
 //               answer key from extract-cases.mjs) and scoreOutput (aggregates per-skill
 //               judge results from output.workflow.mjs), each rendering a markdown
-//               scorecard plus a companion JSON summary.
+//               scorecard plus a companion JSON summary. When the answer key carries the
+//               maintainer's `none` split (a `noneMeaning` on a case, from
+//               scripts/eval/none-split.json), scoreTrigger also scores those cases; with no
+//               such case its output is byte-identical to what it was before the split existed.
 // why:          both functions are a pure function of their input (no fs, no randomness) -
 //               the eval's non-determinism lives in PRODUCING the routed/results inputs,
 //               not in scoring them - so factoring scoring out here is what makes a
@@ -57,6 +60,10 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
   const per = {};
   const ensure = (s) => (per[s] ||= { trig: 0, trigHit: 0, trigSoft: 0, anti: 0, antiNoFire: 0, antiNamed: 0, antiNamedHit: 0, antiNone: 0, antiNoneDeclined: 0, miss: [], fire: [], noneOther: [] });
   let unrouted = 0;
+  // `anySplit` turns on only when a case carries the maintainer's none-split classification. While
+  // it is false, no new key or line is emitted, so an unsplit run scores byte-identically to before.
+  let anySplit = false;
+  const isSplit = (c) => c.noneMeaning === 'no-tool' || (c.noneMeaning === 'category' && Array.isArray(c.noneAccept) && c.noneAccept.length > 0);
   for (const c of scored) {
     const r = byId.get(c.id);
     const top1 = r ? r.top1 : undefined;
@@ -80,7 +87,20 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
       if (c.expected === 'none') {
         p.antiNone++;
         if (top1 === 'none') p.antiNoneDeclined++;
-        else if (r && noFire) p.noneOther.push({ id: c.id, got: top1, prompt: c.prompt.slice(0, 72) });
+        // A case the maintainer classified in none-split.json is scored below, so it leaves the
+        // other-tool list: that list holds only the picks no figure counts.
+        else if (r && noFire && !isSplit(c)) p.noneOther.push({ id: c.id, got: top1, prompt: c.prompt.slice(0, 72) });
+        if (c.noneMeaning === 'no-tool') {
+          anySplit = true;
+          p.noneNoTool = (p.noneNoTool || 0) + 1;
+          if (top1 === 'none') p.noneNoToolHit = (p.noneNoToolHit || 0) + 1;
+          else (p.noneNoToolMiss ||= []).push({ id: c.id, got: top1 ?? '(unrouted)', prompt: c.prompt.slice(0, 72) });
+        } else if (isSplit(c)) {
+          anySplit = true;
+          p.noneCategory = (p.noneCategory || 0) + 1;
+          if (c.noneAccept.includes(top1)) p.noneCategoryHit = (p.noneCategoryHit || 0) + 1;
+          else (p.noneCategoryMiss ||= []).push({ id: c.id, want: c.noneAccept.join(' or '), got: top1 ?? '(unrouted)', prompt: c.prompt.slice(0, 72) });
+        }
       }
       if (c.expected !== 'none') {
         p.antiNamed++;
@@ -99,13 +119,30 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
   const tNone = sum('antiNone'), tNoneDeclined = sum('antiNoneDeclined');
   const tNoneOther = skills.reduce((a, s) => a + per[s].noneOther.length, 0);
   const pct = formatPct;
+  if (anySplit) {
+    for (const s of skills) {
+      const p = per[s];
+      for (const k of ['noneNoTool', 'noneNoToolHit', 'noneCategory', 'noneCategoryHit']) p[k] ||= 0;
+      p.noneNoToolMiss ||= [];
+      p.noneCategoryMiss ||= [];
+    }
+  }
+  const splitPath = opts.noneSplitPath || 'scripts/eval/none-split.json';
+  const splitDraft = splitPath === 'scripts/eval/none-split.json' ? '' : ' (not the committed file)';
+  const splitWho = splitDraft ? 'classified' : 'the maintainer classified';
+  const tNoTool = anySplit ? sum('noneNoTool') : 0, tNoToolHit = anySplit ? sum('noneNoToolHit') : 0;
+  const tCat = anySplit ? sum('noneCategory') : 0, tCatHit = anySplit ? sum('noneCategoryHit') : 0;
 
   let md = `# ${opts.title || 'Trigger eval'} scorecard\n\n`;
   md += `Cases: ${scored.length} (${tTrig} trigger, ${tAnti} anti; ${tNamed} of the anti cases name a specific alternative) across ${skills.length} skills. Unrouted: ${unrouted}.\n\n`;
   md += `- **Trigger accuracy (top1): ${pct(tTrigHit, tTrig)}** (${tTrigHit}/${tTrig}); soft (in top3): ${pct(tTrigSoft, tTrig)}.\n`;
   md += `- **Anti no-false-fire: ${pct(tNoFire, tAnti)}** (${tNoFire}/${tAnti}) - the skill did NOT grab a wrong-tool / no-tool situation. This is the metric that matters.\n`;
   md += `- Anti right-alternative: ${pct(tNamedHit, tNamed)} (${tNamedHit}/${tNamed}) - of the anti cases naming a specific alternative, how many routed there (the rest mostly answered "none" on a genuinely trivial prompt, still not a false-fire).\n`;
-  md += `- Anti cases with no named alternative: ${tNone}. The router declined ${tNoneDeclined} and picked another tool on ${tNoneOther}. The key names no right answer for these, so neither outcome is scored.\n\n`;
+  md += `- Anti cases with no named alternative: ${tNone}. The router declined ${tNoneDeclined} and picked another tool on ${tNoneOther}${anySplit ? ' unclassified ones' : ''}. The key names no right answer for these, so neither outcome is scored.\n`;
+  if (anySplit) {
+    md += `- Of those, ${splitWho} ${tNoTool + tCat} in \`${splitPath}\`${splitDraft} (a classification, not derived from the bullets). **No-tool cases: the router declined ${pct(tNoToolHit, tNoTool)}** (${tNoToolHit}/${tNoTool}). **Category cases: the router picked an accepted tool ${pct(tCatHit, tCat)}** (${tCatHit}/${tCat}). These cases are scored, so the other-tool picks below cover only the unclassified ones, which is why that count is lower.\n`;
+  }
+  md += `\n`;
   md += `| Skill | trigger top1 | top3 | anti no-fire | anti right-alt |\n|---|---|---|---|---|\n`;
   for (const s of skills) {
     const p = per[s];
@@ -116,10 +153,21 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
   for (const f of fires) md += `- **${f.s}** grabbed \`${f.id}\` (got \`${f.got}\`) - "${f.prompt}"\n`;
   if (!fires.length) md += `_None. No skill triggered on a situation meant for another tool or no tool._\n`;
   const noneOther = skills.flatMap((s) => per[s].noneOther.map((w) => ({ s, ...w })));
-  md += `\n## Other-tool picks on anti cases with no named alternative: ${tNoneOther}\n\n`;
+  md += `\n## ${anySplit ? 'Unclassified other-tool' : 'Other-tool'} picks on anti cases with no named alternative: ${tNoneOther}\n\n`;
   md += `These are not misses. \`none\` in the key means the case names no tool with a \`think-\` slug, not that no tool should fire, so many of these picks are correct redirects. No figure above counts them. Compare this list between runs to see where a router's choice moved.\n\n`;
   for (const w of noneOther) md += `- \`${w.id}\` (authored by **${w.s}**) got \`${w.got}\` - "${w.prompt}"\n`;
-  if (!noneOther.length) md += `_None. Every such case was declined, left unrouted or taken by its authoring skill._\n`;
+  if (!noneOther.length) md += anySplit
+    ? `_None. Every unclassified case was declined, left unrouted or taken by its authoring skill._\n`
+    : `_None. Every such case was declined, left unrouted or taken by its authoring skill._\n`;
+  if (anySplit) {
+    md += `\n## Classified \`none\` cases the router missed (no-tool: ${tNoTool - tNoToolHit}, category: ${tCat - tCatHit})\n\n`;
+    md += `The split is ${splitDraft ? 'a classification' : "the maintainer's classification"}, kept in \`${splitPath}\`${splitDraft}. A no-tool miss means the router picked a tool where it should have declined. A category miss means it picked a tool outside the accepted list.\n\n`;
+    for (const s of skills) {
+      for (const m of per[s].noneNoToolMiss) md += `- (no-tool) **${s}** \`${m.id}\` got \`${m.got}\` - "${m.prompt}"\n`;
+      for (const m of per[s].noneCategoryMiss) md += `- (category) **${s}** \`${m.id}\` want \`${m.want}\`, got \`${m.got}\` - "${m.prompt}"\n`;
+    }
+    if (tNoTool === tNoToolHit && tCat === tCatHit) md += `_None. Every classified case went where the maintainer said._\n`;
+  }
   md += `\n## Other misses (trigger top1 wrong, or anti routed to "none"/another instead of the named alternative)\n\n`;
   for (const s of skills) {
     const ms = per[s].miss.filter((m) => m.kind !== 'anti-fire');
@@ -137,7 +185,8 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
       antiNoFirePct: tAnti ? +(100 * tNoFire / tAnti).toFixed(1) : null,
       antiRightAltPct: tNamed ? +(100 * tNamedHit / tNamed).toFixed(1) : null,
       falseFires: fires.length,
-      antiNone: tNone, antiNoneDeclined: tNoneDeclined, antiNoneOtherPick: tNoneOther },
+      antiNone: tNone, antiNoneDeclined: tNoneDeclined, antiNoneOtherPick: tNoneOther,
+      ...(anySplit ? { noneNoTool: tNoTool, noneNoToolHit: tNoToolHit, noneCategory: tCat, noneCategoryHit: tCatHit } : {}) },
     perSkill: Object.fromEntries(skills.map((s) => [s, per[s]])),
   };
   if (opts.provenance) json.provenance = opts.provenance;

@@ -12,6 +12,7 @@
 //               The scoped stamping matters: finalize's default walks the 63 registry
 //               frameworks, so finalizing a meta-skill run through it would re-date 63
 //               sidecars the run never looked at.
+//               When the cases file carries the `none` split, it records noneSplitSha too.
 // used-by:      run by hand after the skill-selection workflow; see scripts/eval/README.md
 //
 // The sibling of finalize.mjs for the roster corpus. It deliberately REUSES
@@ -39,6 +40,7 @@ import { fileURLToPath } from 'node:url';
 import { buildArtifacts, casesReader } from './finalize.mjs';
 import { resolveRunModel } from '../lib/fingerprint-lib.mjs';
 import { stampMeta, missingStampTargets } from './stamp-meta.mjs';
+import { noneSplitProvenance } from '../lib/none-split-lib.mjs';
 import { buildRoster, tallyCommandPicks } from '../lib/selection-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -77,6 +79,8 @@ const roster = buildRoster(JSON.parse(readFileSync(join(ROOT, 'manifest.generate
 const collisionSet = new Set(roster.collisions);
 const picks = tallyCommandPicks(cases, routes, collisionSet);
 const gateCases = cases.filter((c) => c.type === 'gate');
+// The `none` split: when extract-cases.mjs annotated the key, record the split file's sha.
+const splitProv = noneSplitProvenance(casesDoc);
 
 const provenance = {
   model,
@@ -88,6 +92,8 @@ const provenance = {
   gateExcluded: gateCases.length,
   commandPicks: { onTrigger: picks.onTrigger, onAnti: picks.onAnti, total: picks.total, collisionNormalized: picks.normalized },
 };
+
+if (splitProv) Object.assign(provenance, splitProv);
 
 // A scorecard that was re-scored from stored routes rather than produced by a fresh run has to
 // say so ON ITS FACE, or the date at the top silently claims more than the artifact earned.
@@ -125,7 +131,7 @@ const frameworkPhrase = frameworkCount ? `the ${frameworkCount} shipped framewor
 const arts = buildArtifacts({
   date,
   prefix: 'skill-selection',
-  trigger: { cases, routedRaw, generated: 'SKILL-SELECTION eval', title: 'Skill-selection eval', provenance },
+  trigger: { cases, routedRaw, generated: 'SKILL-SELECTION eval', title: 'Skill-selection eval', provenance, noneSplitPath: splitProv?.noneSplitPath },
   run,
 });
 
