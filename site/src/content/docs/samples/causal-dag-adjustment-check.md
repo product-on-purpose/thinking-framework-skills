@@ -21,9 +21,9 @@ Comparison as made: only services on the quarterly reliability review list (n=41
 controlled for change failure rate (measured over the same two quarters).
 What I know: a service lands on the review list if it had a Sev-1 OR if its team adopted the
 tooling (adopters present their rollout). Canary catches bad changes before full rollout, so
-it lowers change failure rate, and a lower change failure rate means fewer Sev-1s. Teams
-with more senior on-call were more likely to adopt, and senior on-call also means fewer
-Sev-1s. I don't have data on how mature each team's testing is, but I'd guess it affects
+it lowers change failure rate, and a lower change failure rate leads to fewer Sev-1s. Senior
+on-call leads pushed their teams to adopt, and senior on-call also prevents Sev-1s.
+I don't have data on how mature each team's testing is, but I'd guess it affects
 both adoption and incidents.
 Constraints: the mandate decision is next week; an A/B rollout by team is possible but slow.
 Need: what the comparison must and must not adjust for, and whether the claim holds.
@@ -43,7 +43,7 @@ Need: what the comparison must and must not adjust for, and whether the claim ho
 
 ## Summary
 
-The comparison as made is likely biased, in two ways. Change failure rate is a mediator, because Daniel says the tooling lowers it and that lowering it reduces Sev-1s, so controlling for it removes part of the effect being claimed. The review list is a collider: adoption and incidents both put a service on it, so restricting to the list opens the path T -> R <- S, and because incidents drive inclusion, it also selects on the outcome. The adjust-for set from the measured variables is on-call seniority, and it is partial. Testing maturity is assumed to be an unmeasured common cause that leaves T <- Maturity -> S open, so even the corrected comparison is not identifiable from the measured variables.
+The comparison as made is likely biased, in three ways. Change failure rate is a mediator, because Daniel says the tooling lowers it and that lowering it reduces Sev-1s, so controlling for it removes part of the effect being claimed. The review list is a collider: adoption and incidents both put a service on it, so restricting to the list opens the path T -> R <- S, and because incidents drive inclusion, it also selects on the outcome. And the comparison omits on-call seniority, a measured common cause. The adjust-for set from the measured variables is on-call seniority, and it is partial. Testing maturity is assumed to be an unmeasured common cause that leaves T <- Maturity -> S open, so even the corrected comparison has no sufficient back-door adjustment set among the measured variables.
 
 ## The assumed graph (edge list)
 
@@ -52,9 +52,9 @@ The claimed effect of T on S is the question, so it has no row here.
 | Arrow | Basis | Source or note |
 |---|---|---|
 | T -> CFR | user-stated | "Canary catches bad changes before full rollout, so it lowers change failure rate" |
-| CFR -> S | user-stated | "a lower change failure rate means fewer Sev-1s" |
-| Seniority -> T | user-stated | "Teams with more senior on-call were more likely to adopt" |
-| Seniority -> S | user-stated | "senior on-call also means fewer Sev-1s" |
+| CFR -> S | user-stated | "a lower change failure rate leads to fewer Sev-1s" |
+| Seniority -> T | user-stated | "Senior on-call leads pushed their teams to adopt" |
+| Seniority -> S | user-stated | "senior on-call also prevents Sev-1s" |
 | Maturity -> T | assumed | "I'd guess it affects both adoption and incidents." No data. |
 | Maturity -> S | assumed | "I'd guess it affects both adoption and incidents." No data. |
 | T -> R | user-stated | "if its team adopted the tooling (adopters present their rollout)" |
@@ -81,11 +81,12 @@ Variables: T, S, CFR, Seniority (seniority of the on-call rotation), Maturity (t
 
 ## Adjustment set
 
-- **Adjust for:** Seniority (blocks T <- Seniority -> S). This is a **partial** set: T <- Maturity -> S stays open, because testing maturity is unmeasured. A full set would need a measure of Maturity taken before adoption.
+- **Adjust for:** Seniority. It is a measured confounder that the comparison omitted, and adjusting for it blocks T <- Seniority -> S. This is a **partial** set: T <- Maturity -> S stays open, because testing maturity is unmeasured. A full set would need a measure of Maturity taken before adoption.
 - **Do NOT adjust for:**
   - **CFR.** It is a mediator on T -> CFR -> S, so it is a descendant of the exposure. Controlling for it removes the part of the effect that runs through bad changes being caught, so the comparison no longer targets the total effect.
   - **R, and the review-list filter.** It is a collider on T -> R <- S. Every adopter is on the list, but a non-adopter is on it only if it had a Sev-1. The filter therefore drops every incident-free non-adopter and keeps every incident-free adopter, which distorts the comparison in the tooling's favor. That does not fix the result, because adopters could still show more incidents, but it means the listed services cannot show what the tooling did.
 - **Selection check on the filter:** inclusion is driven by adoption (user-stated) and by incidents, which is the outcome S itself (user-stated). The conditioned node is R, where T -> R <- S meet, so it is a collider, and keeping only listed services opens T -> R <- S. Because S drives inclusion, the filter also selects on the outcome. No choice of controls repairs that, so the list cannot be the analysis sample.
+- **Structural overlap check:** nothing in Daniel's account rules adoption out for any level of on-call seniority, so no stratum is empty by design. That is a structural reading, not a count of the data.
 
 ## Open problems
 
@@ -95,7 +96,7 @@ Variables: T, S, CFR, Seniority (seniority of the on-call rotation), Maturity (t
 
 ## Verdict
 
-**Likely biased as made.** It controls for a mediator and filters on a collider. If both are corrected and the data covers all services, the verdict on the corrected comparison would be **not identifiable from the measured variables**, because T <- Maturity -> S stays open. What would resolve it: a measure of testing maturity from before adoption, or the team-by-team rollout experiment, which is a handoff to pm-skills (`measure-experiment-design`), not designed here.
+**Likely biased as made.** It controls for a mediator (CFR), filters on a collider (the review list), and omits a measured confounder (Seniority). If all three are corrected and the data covers all services, the verdict on the corrected comparison would be **no sufficient back-door adjustment set among the measured variables**, because T <- Maturity -> S stays open. That verdict covers only adjustment; other identification strategies are outside this audit. What would resolve the open path: a measure of testing maturity from before adoption, or the team-by-team rollout experiment, which is a handoff to pm-skills (`measure-experiment-design`), not designed here.
 
 *Note: this audit is a structured aid, not a certification. Its evidence tier is P: the graphical rules are valid given a correct graph, but the research review found no controlled study showing that the method improves causal judgment, and the evidence is transferred from human health research, not agent-validated. See the [framework page](../../frameworks/think-causal-dag-adjustment-check/) for the evidence and caveats.*
 

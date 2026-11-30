@@ -36,11 +36,11 @@ Each role is derived from the edge list alone. Name the exact path that gives ea
 
 | Variable | Role | The path that gives it this role | In the comparison as made? |
 |---|---|---|---|
-| [variable] | confounder / mediator / collider / descendant of the exposure / descendant of a collider / proxy (descendant of a confounder) / other | [e.g. Exposure <- V -> Outcome] | [controlled for, filtered on, or not used] |
+| [variable] | confounder / mediator / collider / descendant of the exposure / descendant of a collider / proxy (a surrogate of an unmeasured variable, not on the path) / other | [e.g. Exposure <- V -> Outcome] | [controlled for, filtered on, or not used] |
 
 ## Non-causal paths from exposure to outcome
 
-List every back-door path (one that starts with an arrow into the exposure), and every other non-causal path that a control or a filter opens. A filter counts as conditioning on the variable it selects on. A path is blocked by a conditioned non-collider, or by a collider that is not conditioned on and has no conditioned descendant.
+List every back-door path (one that starts with an arrow into the exposure), and every other non-causal path that a control or a filter opens. A filter counts as conditioning on the variable it selects on. Judge each path under the actual controls and filters together: a path is open only if every collider on it (or a descendant of that collider) is conditioned on and no non-collider on it is conditioned on. Otherwise it is blocked.
 
 | Path | Open or blocked in the comparison as made | What blocks it, or what would |
 |---|---|---|
@@ -48,9 +48,10 @@ List every back-door path (one that starts with an arrow into the exposure), and
 
 ## Adjustment set
 
-- **Adjust for:** [measured variables, none of them a descendant of the exposure, that together block every back-door path when the whole set is conditioned on. Name the path each one blocks. If any back-door path stays open, label the set **partial** and name each open path.]
-- **Do NOT adjust for:** [every descendant of the exposure (mediators included), and every variable or filter whose conditioning opens a path that the rest of the set leaves open, each with its reason and path. A variable that is a confounder on one path and a collider on another goes in the adjust-for set only together with a measured variable that blocks the path it opens; otherwise say that no measured set works.]
-- **Selection check on each filter:** [filter; what drives inclusion; which node is conditioned on; its role (collider, descendant of the outcome, or harmless); and the path the conditioning opens]
+- **Adjust for:** [measured variables, none of them a descendant of the exposure, such that with the whole set and every retained filter conditioned on, every non-causal path is blocked. Name the path each one blocks. If any back-door path stays open, label the set **partial** and name each open path. A retained filter that opens a path defeats any set; drop the filter.]
+- **Do NOT adjust for:** [every descendant of the exposure (mediators included), and every variable or filter whose conditioning opens a path that the rest of the set leaves open, each with its reason and path. For a variable that is a confounder on one path and a collider on another, test the other measured sets first: adjust for it together with a measured variable that blocks the path it opens, or leave it out and block its confounding path with another measured non-collider. Say that no measured set works only when every option fails.]
+- **Selection check on each filter:** [filter; what drives inclusion; which node is conditioned on; its role (collider, descendant of the outcome, or harmless); and each path the conditioning opens, or "no path opens"]
+- **Structural overlap check:** [could every stratum of the adjust-for set contain both exposed and unexposed units? If a stratum cannot (for example, the exposure is unavailable on some plans), restrict the target to the eligible strata or flag the gap. A structural question, not a computation.]
 
 ## Open problems
 
@@ -68,8 +69,8 @@ List every back-door path (one that starts with an arrow into the exposure), and
 One of three about the comparison as made, with the reasons. If the corrected comparison would earn a different verdict, add one line saying which.
 
 - **Likely biased as made:** [each error and the path it comes from]
-- **Adequate under the stated graph:** [conditional on every arrow, never a certification. A partial set never earns this verdict.]
-- **Not identifiable from the measured variables:** [the back-door path that no eligible measured set blocks, and what would resolve it: measuring the confounder, or a full blocking set, before the exposure, or an experiment (a handoff to pm-skills, not designed here). A proxy can narrow the bias but does not resolve it.]
+- **Adequate under the stated graph:** [conditional on every arrow, never a certification. A partial set never earns this verdict, and neither does a set that fails the overlap check unless the target is restricted to the eligible strata.]
+- **No sufficient back-door adjustment set among the measured variables:** [the back-door path that no eligible measured set blocks, and what would resolve it: measuring the confounder, or a full blocking set, before the exposure, or an experiment (a handoff to pm-skills, not designed here). A proxy can narrow the bias but does not resolve it. This verdict says only that the back-door search failed; other identification strategies, such as the front-door criterion, are outside this skill.]
 
 **Column notes:**
 - **Basis:** user-stated means the user said it, quoted or marked as paraphrased; cited means the user named a source; assumed means a guess the user accepts as an assumption. There is no fourth tag. The skill never supplies an arrow on its own authority.
