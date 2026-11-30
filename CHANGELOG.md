@@ -4,9 +4,41 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-11-29
+
+**The two wave-4 documentation candidates are vetted and admitted, the research engine can read source pages, and the backlog has a priority order (#239-#249).** No new skills and no governing-tier changes; the catalog stays 56 core + 7 contested. The registry stays at 150 evaluated methods, and the rows still marked preliminary fall from 12 to 10.
+
+**Why a minor.** The release process makes "new tools, new platform capability, or a user-visible site change" a minor. The installed `think-research-framework` subagent gains a tool (#244), and an installed `SKILL.md` changes a procedure line (`think-five-whys`, #244). Two dossier pages publish on the site (#244), as three did in v0.20.0, and the site moves to `mermaid` 12 (#243).
+
+**Standard re-pin review: both dials held.** `library.json` stays at Standard 0.17, and CI stays on agent-skills-toolkit `49a03e0` (v1.22.0). Toolkit `main` is now 20 commits past the pin, at `f243821`, and its `STANDARD.md` has not changed since the pin. Nothing in the gap is a fix this repo needs, so the pin holds.
+
 ### Added
 
+- **The research engine can read source pages (#244).** `agents/think-research-framework.md` adds `WebFetch` to its tool grant, for reading a source page only. A new rule tells it to name which sources it read in full, which at abstract level and which only through search text, and to treat a refused fetch as a named gap. The 2026-11-29 vetting showed the gain: both engines read most of their figures first-hand, where the 2026-10-20 engines had only search text. The rule is instruction-only, and the backlog records that both engines also ran a few read-only shell commands outside their grant.
+- **A gate check that every skill has its reference and evidence files (#248).** `scripts/check-registry.mjs` section 3 now fails any `skills/think-*/` folder that lacks `references/TEMPLATE.md`, `references/EXAMPLE.md` or `evidence/dossier.md`, through the new `scripts/lib/skill-files-lib.mjs`. The one named exemption is `think-research-framework`, a dispatcher with no artifact of its own. Removing one file was checked to fail the gate. The check runs inside an existing layer, so the gate's layer count does not change. `AGENTS.md` and the authoring contract now say the gate checks these files.
+- **A dependency watcher for the docs site (#243).** `.github/dependabot.yml` asks for weekly grouped updates for `npm` in `/site` and for GitHub Actions. It opened its first three pull requests the same day, #245 to #247, and all three merged after their checks.
+- **A priority order for the backlog (#249).** A dated section at the top of `docs/internal/backlog.md` now owns the order of the open work: six ranked bundles, then the small items still open, then the parked items with what would unpark each. It replaces the ranking in the 2026-10-20 roadmap, whose body had gone stale.
+- **The D3 record: how the live advisor reads its catalog (#239).** A pre-registered design and its result. In 31 sessions on `v0.21.0`, the live advisor recommended the expected skill 30 times, including 25 of the 26 whose skill only the catalog names. No miss happened while the expected skill's description was unseen. The maintainer decided on 2026-11-11 to make no change.
 - **A tool that shows what catalog text reached each eval agent.** `scripts/eval/coverage-probe.mjs`, run as `npm run eval:coverage`, reads a run's transcripts and counts, per agent, the catalog names, description openings and anti-trigger tails that reached it through tool results, plus its assigned prompts when given the blind file. It implements the method of the 2026-11-06 clean router run record, and it reproduces the coverage figures of the 2026-11-06 and 2026-11-07 runs. It is a maintainer tool, not a gate layer. Tests: `tests/coverage-probe.test.mjs`, whose first two cases are the probe's two first-pass errors from 2026-11-06.
+
+### Changed
+
+- **The two wave-4 documentation candidates are vetted and admitted (#242, #244).** An engine run on Opus and an adversarial verifier on Sonnet vetted each one, and both preliminary rows were reproduced. `lookahead-search-with-backtracking` (Tree of Thoughts) stays reject at C, and `hidden-competing-commitments-map` (Immunity to Change) stays reject at A. So both stay document only, and no skill is planned. The maintainer approved the admission on 2026-11-29. The vetted entries replace the preliminary rows, the dossiers move to `frameworks/<slug>/`, and the verifier reports move to `docs/internal/research/2026-11-29-wave4-verify/`. The vetting corrected the facts in both rows. Chen et al. (2024) is a test of a related search method, not a failed replication of Tree of Thoughts. The 30 to 40 percent Immunity to Change figure is the originators' own, for the exercise before 2009. The Kjellström critique now links its article PDF. [The vetting record](docs/internal/research/2026-11-29-wave4-doc-vetting.md) has the rest.
+- **The site's dependencies are current, and `npm audit` in `site/` reports 0 findings (#243, #247).** `astro` goes from 7.3.8 to 7.4.13, which clears two advisories. `astro-mermaid` goes from 2.1.0 to 2.2.1, and the `mermaid` override goes from 11.17.2 to 12.4.0. That brings `katex` 0.18.10 and clears the KaTeX advisory. `@astrojs/starlight` goes from 0.42.0 to 0.43.2. The site has 23 diagrams on 22 pages. A browser check covered 3 diagrams on 2 pages on a local preview of #243, and the map page's 2 diagrams on the live site and on a local preview of #247. The custom footer was checked on the #247 build. `npm audit` in `site/` reported 0 findings on the release branch after a fresh install. None of these packages ships in the installed plugin.
+- **CI uses `actions/checkout` and `actions/setup-node` v7 (#245, #246).** The deploy run after each merge succeeded.
+- **The `think-five-whys` checklist matches its eval check (#244).** When the chain branched, the checklist now says "no countermeasure is named", as `eval/cases.md` does. Before, it said "no countermeasure is forced". The eval answer key is unchanged. `npm run eval:freshness` fingerprints `eval/cases.md`, not `SKILL.md`, so it does not flag this change. The backlog's bundle B3 re-measures the skill.
+- **`MEASUREMENT.md` says GA4 is on, and names the current scorecards (#244).**
+- **`research/README.md` names one raw-output folder per wave under `_local/research/`, as wave 4 did (#249).**
+- **The backlog records four items that lived only in session logs, and the `c393` repeat (#241, #242).** The `c393` false fire from 2026-11-04 did not recur in 5 open-book and 5 closed-book repeats on 2026-11-29. Why it fired then is not established.
+
+### Fixed
+
+- **Three library-dossier figures, corrected from the owners' own pages (#249).** Each page was fetched first-hand on 2026-11-29.
+  - `kirton-adaption-innovation`: the KAI Foundation page now says "more than 400 PhD Theses and Learned Articles". The dossier quotes it as the same vendor count.
+  - `jobs-to-be-done`: Strategyn's pages state the 17% with no source, so the dossier withdraws its claim that the figure was stitched from a dozen secondary sources. Both figures stay excluded.
+  - `kill-criteria-tripwires`: X's own three published moonshot criteria replace the unverified "10x" and "commercially viable" wording.
+
+  The other figures that the 2026-10-15 audits could not reach were tried again, and none could be read first-hand. They stay unchanged, as hand checks for the maintainer.
 
 ## [0.21.0] - 2026-11-07
 
@@ -857,7 +889,8 @@ The advisor-credibility milestone: the authored behavioral eval cases become an 
 - An Astro Starlight docs site (per-framework pages with 4-layer progressive disclosure, learning tracks, exploration lenses, an interactive chooser, an aggregated graded bibliography), deployed to GitHub Pages.
 - Listed in the Product on Purpose marketplace. Apache-2.0.
 
-[unreleased]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.21.0...HEAD
+[unreleased]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.18.6...v0.19.0
