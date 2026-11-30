@@ -137,7 +137,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Process tracing | test rival causal explanations of a single case by each piece of evidence's diagnosticity (hoop, smoking-gun, straw-in-the-wind, doubly-decisive tests) | P | `[shipped]` |
 | System archetypes | match a recurring dynamic to a named feedback-structure template (fixes that fail, shifting the burden, tragedy of the commons) and import its canonical leverage prescription | C | `[fold]` -> Causal Loop Diagrams |
 | Qualitative Comparative Analysis (QCA) | code several comparable cases as combinations of conditions in a truth table and derive which configurations are necessary or sufficient for the outcome | P | `[shipped]` |
-| Causal DAG adjustment check | draw the causal graph behind an observational claim, then decide which variables the comparison must adjust for and which (colliders, mediators) it must not | P | `[cand]` |
+| Causal DAG adjustment check | draw the causal graph behind an observational claim, then decide which variables the comparison must adjust for and which (colliders, mediators) it must not | P | `[shipped]` |
 | Necessary Condition Analysis | test whether a condition is necessary for an outcome, and at what level, by looking for an empty ceiling zone in the data | C | `[fold]` -> Qualitative Comparative Analysis (QCA) (preliminary) |
 | Cross-Impact Analysis | rate how each possible development raises or lowers the likelihood of each other one, then read which combinations hang together | P | `[fold]` -> Morphological analysis (preliminary) |
 

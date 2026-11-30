@@ -34,7 +34,7 @@ It helps in four situations.
 It misleads or wastes effort in the following cases. These are the walls a built skill must enforce.
 
 - **The graph is an assumption, not a finding.** Every arrow is a claim about the world, drawn from domain knowledge. A correct adjustment set on a wrong graph is still wrong. Different analysts can defensibly draw different graphs, so the output must give each arrow's basis and say whether a plausible alternative graph changes the adjustment set.
-- **No drawing removes an unmeasured confounder.** If a common cause was never measured, the honest output is "not identifiable from this comparison", together with what would be needed. Drawing the graph never licenses the claim on its own.
+- **No drawing removes an unmeasured confounder.** A measured variable on every back-door path through an unmeasured common cause can still block it (exposure <- A <- U -> outcome, with A measured). When no measured set blocks those paths, the honest output is "no sufficient back-door adjustment set among the measured variables", together with what would be needed. A measured proxy narrows the bias but does not close the path, and other identification strategies, such as the front-door criterion, are outside an adjustment check. Drawing the graph never licenses the claim on its own.
 - **The "do not adjust" half is where people err.** In Ellison's (2021) teaching study, medical students rarely misclassified confounders but often misclassified mediators and competing exposures. A built skill must therefore state, for every mediator or collider it names, the exact path that makes the variable one.
 - **An agent's own recall is not a reliable source of arrows.** Language models performed "mediocrely" at naming confounders against an expert answer key (Huntington-Klein and Murray 2024, preprint), and model-drafted DAGs could not replace a domain expert (Aziz and Brookhart 2025). The arrows must come from the user's stated knowledge, or be written down as explicit, flagged assumptions. The skill must never present a graph it generated as a finding.
 - **The exposure was randomized.** Random assignment answers the back-door question by design. When an experiment is cheap, run one instead; the sibling pm-skills library covers that path (`measure-experiment-design`, `measure-experiment-results`). After randomization, the only residual check is not to condition on anything the treatment could have affected.
@@ -73,7 +73,7 @@ Taken together, the agent line says two things. Structured, graph-first reasonin
 
 ## Why it is / is not a skill here
 
-Verdict: **Build.** This confirms the prior `cand / build / P` tag. Status stays `cand`, because promotion to `next` is a priority call across candidates, not a vetting call.
+Verdict: **Build.** This confirms the prior `cand / build / P` tag. At vetting (2026-10-20) the status stayed `cand`, because promotion to `next` is a priority call across candidates, not a vetting call. The candidate was admitted on 2026-11-03 and built as the skill `think-causal-dag-adjustment-check` on 2026-11-30.
 
 **The durable move.** Assign each variable in an observational comparison its structural role on an explicit acyclic graph. Then derive both what the comparison must adjust for and what it must not: mediators, colliders, and a sample selected on a collider. Stop at the adjustment set and the assumptions it rests on.
 
@@ -100,7 +100,7 @@ Verdict: **Build.** This confirms the prior `cand / build / P` tag. Status stays
 4. The adjust-for set and the must-not-adjust list, each entry with its reason.
 5. A selection check on every filter applied to the sample.
 6. The open problems: unmeasured common causes, and any plausible alternative graph that changes the adjustment set.
-7. A verdict: the comparison as made is likely biased (and how), adequate under the stated graph, or not identifiable from the measured variables.
+7. A verdict: the comparison as made is likely biased (and how), adequate under the stated graph, or no sufficient back-door adjustment set among the measured variables.
 
 **The hard "When NOT to use" wall, in four parts.**
 

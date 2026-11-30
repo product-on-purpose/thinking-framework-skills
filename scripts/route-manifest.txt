@@ -39,6 +39,7 @@
 /frameworks/think-belief-update-routine/index.html
 /frameworks/think-boundary-critique/index.html
 /frameworks/think-brainwriting/index.html
+/frameworks/think-causal-dag-adjustment-check/index.html
 /frameworks/think-causal-layered-analysis/index.html
 /frameworks/think-causal-loop-diagrams/index.html
 /frameworks/think-complexity-domain-sort/index.html
@@ -107,6 +108,7 @@
 /library/analysis-of-competing-hypotheses/index.html
 /library/belbin-team-roles/index.html
 /library/blue-ocean-tools/index.html
+/library/causal-dag-adjustment-check/index.html
 /library/cliftonstrengths/index.html
 /library/cognitive-bias-checklist/index.html
 /library/complexity-domain-sort/index.html
@@ -198,6 +200,7 @@
 /samples/backcasting/index.html
 /samples/belief-update-routine/index.html
 /samples/brainwriting/index.html
+/samples/causal-dag-adjustment-check/index.html
 /samples/causal-layered-analysis/index.html
 /samples/complexity-domain-sort/index.html
 /samples/concept-mapping/index.html

@@ -5,7 +5,7 @@
 > component is not listed here, the advisor must describe the step in plain language
 > rather than name a skill. Regenerate when components change.
 
-## Skills (63)
+## Skills (64)
 
 | Skill (`name`) | Family | Tier | What it does |
 |---|---|---|---|
@@ -20,6 +20,7 @@
 | `think-belief-update-routine` | meta-thinking-and-reflection | P | Produces a belief-update ledger that re-scores a standing inventory of open beliefs against newly arrived evidence on a cadence - each belief carrying a prior... |
 | `think-boundary-critique` | problem-framing | C/P | Audits the boundary judgments that silently define a problem frame. |
 | `think-brainwriting` | divergent-ideation | S | Generates ideas the way silent parallel brainwriting does, producing several independent idea streams that build on each other without anchoring on the first v... |
+| `think-causal-dag-adjustment-check` | systems-and-consequences | P | Audits an observational causal claim by drawing the user's stated causal graph as an edge list, giving each variable a role (confounder, mediator, collider), a... |
 | `think-causal-layered-analysis` | systems-and-consequences | C | Produces a four-layer matrix (litany, system, worldview, myth) of the current 'used future' beside a reconstructed preferred future per layer, anchored by a de... |
 | `think-causal-loop-diagrams` | systems-and-consequences | M/P | Builds a signed causal loop diagram by closing the feedback loops in a situation, labeling each loop reinforcing (R) or balancing (B) with its link polarities,... |
 | `think-complexity-domain-sort` | decision-and-option-evaluation | C | Runs a Complexity Domain Sort, sorting a situation into Clear, Complicated, Complex, Chaotic, or Confusion and choosing the response posture that fits, caveat-... |

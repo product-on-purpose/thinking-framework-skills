@@ -1,6 +1,6 @@
 # Thinking Framework Skills
 
-> An evidence-graded library of agent-executable thinking-method skills for Claude Code, Codex, and other AI agents. 63 skills, 4 tools, and 9 recipes; every skill produces a concrete, named artifact, and 3 of these components also run as Claude Code subagents. 150 methods were evaluated and graded, 63 ship as skills.
+> An evidence-graded library of agent-executable thinking-method skills for Claude Code, Codex, and other AI agents. 64 skills, 4 tools, and 9 recipes; every skill produces a concrete, named artifact, and 3 of these components also run as Claude Code subagents. 150 methods were evaluated and graded, 64 ship as skills.
 
 Machine-readable: [catalog.json](https://thinking-framework-skills.productonpurpose.com/catalog.json) (the invokable skills, tools, and recipes) and [evaluated.json](https://thinking-framework-skills.productonpurpose.com/evaluated.json) (all 150 evaluated methods). Full text: [llms-full.txt](https://thinking-framework-skills.productonpurpose.com/llms-full.txt) inlines every component for one-fetch ingestion.
 
@@ -51,6 +51,7 @@ Machine-readable: [catalog.json](https://thinking-framework-skills.productonpurp
 - [think-woop](https://thinking-framework-skills.productonpurpose.com/frameworks/think-woop/): wish-outcome-obstacle-plan with an if-then
 
 ### Systems and consequences
+- [think-causal-dag-adjustment-check](https://thinking-framework-skills.productonpurpose.com/frameworks/think-causal-dag-adjustment-check/): draw the causal graph behind an observational claim, then decide which variables the comparison must adjust for and which (colliders, mediators) it must not
 - [think-causal-layered-analysis](https://thinking-framework-skills.productonpurpose.com/frameworks/think-causal-layered-analysis/): read an issue at four depths (litany / system / worldview / myth-metaphor), then reconstruct each layer into alternative futures anchored by a rewritten guiding metaphor
 - [think-causal-loop-diagrams](https://thinking-framework-skills.productonpurpose.com/frameworks/think-causal-loop-diagrams/): diagram reinforcing/balancing feedback loops
 - [think-futures-wheel](https://thinking-framework-skills.productonpurpose.com/frameworks/think-futures-wheel/): map first/second/third-order consequences outward
@@ -127,4 +128,4 @@ Machine-readable: [catalog.json](https://thinking-framework-skills.productonpurp
 
 ## Evaluated, not shipped
 
-We evaluated 150 methods; 63 ship as skills. The other 87 are documented with the reasoning in the Framework Library. See [evaluated.json](https://thinking-framework-skills.productonpurpose.com/evaluated.json) and the [Framework Library](https://thinking-framework-skills.productonpurpose.com/library/).
+We evaluated 150 methods; 64 ship as skills. The other 86 are documented with the reasoning in the Framework Library. See [evaluated.json](https://thinking-framework-skills.productonpurpose.com/evaluated.json) and the [Framework Library](https://thinking-framework-skills.productonpurpose.com/library/).
