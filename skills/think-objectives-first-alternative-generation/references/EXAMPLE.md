@@ -58,7 +58,7 @@ The sheet holds 8 objectives. The growth lead stated 5 unaided, 1 came back afte
 | O2 | More small-team signups | "Because paying accounts come out of signups." | decision maker (reply) | means | O1 |
 | O3 | Do not cannibalise current paid plans | "Because it cuts paid revenue." | decision maker (reply) | means | O1 |
 | O4 | Keep support load flat | "Because a swamped support team gives slower, worse answers to paying customers." The answer named an end that was not on the list, so O4 was deferred until the growth lead accepted that end as O8. | decision maker (reply) | means | O8 |
-| O5 | Get there before the competitor's self-serve launch | "Because small teams stay with the first product they pay for, so being late hands that paid revenue to them." | decision maker (reply) | means | O1 |
+| O5 | Get there before the competitor's self-serve launch | "Because small teams stay with the first product they pay for, so being late hands that paid revenue to the competitor." | decision maker (reply) | means | O1 |
 | O6 | Find out what small teams need | "Because what we learn decides what small teams will pay for." | decision maker (reply) | means | O1 |
 | O7 | Be able to withdraw the entry route without harming existing customers | "I want out cheaply if it doesn't work, whatever the revenue." | decision maker (reply) | fundamental | - |
 | O8 | Keep service dependable for paying customers | "It is our promise to paying customers. Nothing else on this list sits above it." | decision maker (reply) | fundamental | - |

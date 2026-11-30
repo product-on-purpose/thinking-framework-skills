@@ -86,6 +86,7 @@ For each objective in turn, the question was: "what alternative would serve this
 | A6 | An executive assistant for ten hours a week to take the inbox and calendar | M3 | - | provisional |
 
 - **Dropped for a hard constraint:** one alternative from M2, "hold the hire for one quarter and keep the money as runway", was dropped because it breaks the this-month constraint.
+- **Repeats skipped:** none.
 - **Duplicates merged:** none.
 - **Original options (arrived with, not generated):** Orig1, hire a head of sales. Orig2, hire a second senior engineer. Both are unscored.
 - **Agent-suggested options (from the strip pass, not generated):** none, because the strip pass has not run.

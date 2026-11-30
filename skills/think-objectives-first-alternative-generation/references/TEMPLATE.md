@@ -68,6 +68,7 @@ Each alternative has exactly one source objective. Seeds are the means objective
 | A1 | [alternative] | O[n] | [means objective or "-"] | provisional / "-" |
 
 - **Dropped for a hard constraint:** [each alternative and the constraint it broke, or "none"]
+- **Repeats skipped:** [ideas skipped because they restated an alternative already listed under the same objective, and the pass that gave nothing materially distinct, or "none"]
 - **Duplicates merged:** [each alternative kept under its first source, and the second source noted, or "none"]
 - **Original options (arrived with, not generated):** [each option from the set-aside box, tagged original. Unscored.]
 - **Agent-suggested options (from the strip pass, not generated):** [each option-like candidate, tagged agent-suggested. Unscored. Or "none".]
