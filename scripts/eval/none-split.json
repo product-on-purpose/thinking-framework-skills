@@ -1,4 +1,1767 @@
 {
-  "about": "The maintainer's classification of anti cases whose key reads expected none. Each entry has one of three readings: no tool fits and the router should decline (no-tool); the bullet names a category, so picking a tool in accept is right (category); or declining is right and picking a tool in accept is also right (either, called decline or category). The entries are the maintainer's classification: an agent drafted them, independent reviewers checked them, and the maintainer approved them on 2026-12-04. The file lives outside skills/ because gen-recommendable copies the Should NOT trigger bullets into the router corpus, so editing a bullet would move what the routers read. An agent may not add or change an entry without the maintainer's approval.",
-  "entries": []
+  "about": "The maintainer's classification of anti cases whose key reads expected none. Each entry has one of three readings: no tool fits and the router should decline (no-tool); the bullet names a category, so picking a tool in accept is right (category); or declining is right and picking a tool in accept is also right (either, called decline or category). An agent drafted the entries from the bullet text on 2026-11-30. On 2026-12-04 the maintainer approved committing all of them, with the 21 the draft flagged as ambiguous on either. Proposed changes from an independent review are not applied here; they wait for the maintainer under B5 in docs/internal/backlog.md. The file lives outside skills/ because gen-recommendable copies the Should NOT trigger bullets into the router corpus, so editing a bullet would move what the routers read. An agent may not add or change an entry without the maintainer's approval.",
+  "entries": [
+    {
+      "skill": "abstraction-laddering",
+      "prompt": "We've settled on the right problem. Now give me a bunch of creative solution ideas for it.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "scamper",
+        "far-analogy-ideation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "abstraction-laddering",
+      "prompt": "We have three framings on the table and need to pick which one to fund.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "abstraction-laddering",
+      "prompt": "Summarize what the team shipped this sprint for a status update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "affinity-mapping",
+      "prompt": "I have three customer quotes. What do they tell me?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "affinity-mapping",
+      "prompt": "Sort each of these tickets into our fixed severity taxonomy: P0, P1, P2, P3.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "affinity-mapping",
+      "prompt": "Write a project status update summarizing what the team shipped this sprint.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "after-action-review",
+      "prompt": "Write the status update for what the team shipped this sprint.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "after-action-review",
+      "prompt": "Summarize the incident timeline for the board.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "after-action-review",
+      "prompt": "Should we do A or B for the next launch?",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "after-action-review",
+      "prompt": "Brainstorm improvements to onboarding.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "scamper",
+        "far-analogy-ideation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "after-action-review",
+      "prompt": "The thing failed and I want to know whose fault it was.",
+      "meaning": "either",
+      "accept": [
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "analysis-of-competing-hypotheses",
+      "prompt": "List the evidence for and against each option.",
+      "meaning": "either",
+      "accept": [
+        "decision-option-review"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "analysis-of-competing-hypotheses",
+      "prompt": "Summarize the competing theories in this thread.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "argument-mapping",
+      "prompt": "Is this pitch persuasive enough to win the deal? Make it more convincing.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "argument-mapping",
+      "prompt": "Give me three arguments for adopting Postgres.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "argument-mapping",
+      "prompt": "The claim is just that 2+2=4 - confirm it.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "argument-mapping",
+      "prompt": "Summarize this debate into three bullets.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "assumption-reversal",
+      "prompt": "We've narrowed to three pricing models and need to pick one. Score them and tell me which to commit to.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "assumption-reversal",
+      "prompt": "Our device must meet FDA Class II via the 510(k) pathway, non-negotiable. Help us design within those fixed constraints.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "assumption-reversal",
+      "prompt": "Summarize this finalized go-to-market doc into a one-page brief.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "assumption-reversal",
+      "prompt": "Give me your top three recommendations for which growth channel to invest in.",
+      "meaning": "either",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "assumption-reversal",
+      "prompt": "The fonts and button colors on our pricing page feel off - suggest tweaks.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "authentic-dissent",
+      "prompt": "Just play devil's advocate on my idea.",
+      "meaning": "either",
+      "accept": [
+        "red-team-light"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "authentic-dissent",
+      "prompt": "Run a premortem on the reorg.",
+      "meaning": "category",
+      "accept": [
+        "premortem"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "authentic-dissent",
+      "prompt": "Summarize the objections raised in the meeting.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "authentic-dissent",
+      "prompt": "Give a balanced multi-lens review of this decision.",
+      "meaning": "category",
+      "accept": [
+        "parallel-perspectives-review",
+        "role-storming"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "backcasting",
+      "prompt": "Should we even build a self-serve free tier, or double down on sales-led? Help me decide.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "one-way-vs-two-way-door",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "backcasting",
+      "prompt": "I need to rename a staging environment - just a quick config change. What's the next step?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "backcasting",
+      "prompt": "Write a status update on what the team shipped this sprint.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "belief-update-routine",
+      "prompt": "It's the monthly belief review but genuinely nothing new has happened on any of them.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "belief-update-routine",
+      "prompt": "Track my belief about whether pineapple belongs on pizza.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "belief-update-routine",
+      "prompt": "Summarize what the team shipped this sprint.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "boundary-critique",
+      "prompt": "We've already agreed who this is for and how we'll measure success, and everyone's on board - now help us execute.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "boundary-critique",
+      "prompt": "Summarize what the team shipped this sprint for a status update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "brainwriting",
+      "prompt": "I have 12 product ideas already - help me rank them and pick the one to build.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "pairwise-comparison",
+        "linear-model-aggregation",
+        "eisenhower-moscow-pareto"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "brainwriting",
+      "prompt": "Score these 8 vendors against our criteria and recommend one.",
+      "meaning": "category",
+      "accept": [
+        "linear-model-aggregation",
+        "decision-option-review",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "brainwriting",
+      "prompt": "Write a single deeply-reasoned analysis of whether to migrate to Postgres - one expert take, not a spread.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "brainwriting",
+      "prompt": "We have 40 sticky notes from a brainstorm. Cluster into themes and decide which three to move forward.",
+      "meaning": "category",
+      "accept": [
+        "affinity-mapping",
+        "decision-option-review"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "brainwriting",
+      "prompt": "Summarize the ideas from yesterday's offsite into a one-page recap.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "brainwriting",
+      "prompt": "Just dump 50 blog titles, whatever comes to mind, unorganized.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "causal-dag-adjustment-check",
+      "prompt": "We can randomly assign half of next month's signups to see the new onboarding checklist. Design the test, the sample size and the success metric.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "causal-dag-adjustment-check",
+      "prompt": "Run a regression on our retention data and give me the effect of the new feature with a confidence interval.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "causal-loop-diagrams",
+      "prompt": "We cut churn in half - is our customer base actually growing?",
+      "meaning": "category",
+      "accept": [
+        "stocks-and-flows-reasoning"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "causal-loop-diagrams",
+      "prompt": "Walk me through the steps from signing the contract to going live.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "causal-loop-diagrams",
+      "prompt": "Where is the highest-leverage place to intervene in this system?",
+      "meaning": "either",
+      "accept": [
+        "theory-of-constraints"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "causal-loop-diagrams",
+      "prompt": "Summarize our systems-thinking training for the team.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "complexity-domain-sort",
+      "prompt": "Summarize how complex our different projects are into a table.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "concept-mapping",
+      "prompt": "Make me a quick mind map to brainstorm free-tier ideas.",
+      "meaning": "either",
+      "accept": [
+        "brainwriting"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "concept-mapping",
+      "prompt": "Summarize how our product works for the board.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "consider-the-unknowns",
+      "prompt": "My estimate is 40 to 60 thousand users in year one - help me set the right width on that range so I'm not overprecise.",
+      "meaning": "either",
+      "accept": [
+        "interval-calibration-check"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "consider-the-unknowns",
+      "prompt": "I don't know our current churn rate - can you just pull it from the dashboard?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "consider-the-unknowns",
+      "prompt": "Summarize what the team shipped this quarter for the board update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "contradiction-resolution",
+      "prompt": "The tension between centralizing and decentralizing the org is one we have to live with and keep rebalancing - help me map and manage it over time, not solve it once.",
+      "meaning": "category",
+      "accept": [
+        "contradiction-tension-mapping"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "contradiction-resolution",
+      "prompt": "Summarize what the team shipped this sprint for a status update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "contradiction-tension-mapping",
+      "prompt": "Should we commit accounting fraud or stay honest? Map both sides fairly.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "decision-journal",
+      "prompt": "Should I rename my staging environment? One-line config change I can revert anytime.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "decision-journal",
+      "prompt": "This decision is already locked by contract; just note it for the file.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "decision-journal",
+      "prompt": "Write a project status update summarizing what the team shipped this sprint.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "decision-option-review",
+      "prompt": "Brainstorm fresh ideas for improving activation - I have no options yet.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "scamper",
+        "far-analogy-ideation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "decision-option-review",
+      "prompt": "Deploy the hotfix now or wait for the morning window? Pretty obvious, just confirm.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "decision-option-review",
+      "prompt": "We're considering an irreversible migration off our DB vendor - I need a deep risk analysis, not a quick comparison.",
+      "meaning": "category",
+      "accept": [
+        "one-way-vs-two-way-door",
+        "premortem",
+        "minimax-regret",
+        "expected-value-decision-tree"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "decision-option-review",
+      "prompt": "Run a premortem on the launch plan.",
+      "meaning": "category",
+      "accept": [
+        "premortem"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "decision-option-review",
+      "prompt": "Write the postmortem for last week's outage.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "decision-option-review",
+      "prompt": "Just tell me which laptop to buy, I trust you, no reasoning needed.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "dialectical-bootstrapping",
+      "prompt": "What's 15% of our 12,000 active users?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "dialectical-bootstrapping",
+      "prompt": "We have three analysts and a partner who can each give an independent read on this number - help me combine their judgments.",
+      "meaning": "either",
+      "accept": [
+        "linear-model-aggregation",
+        "parallel-perspectives-review"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "dialectical-bootstrapping",
+      "prompt": "Should we launch the free tier at all? Help me make the call.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "dialectical-bootstrapping",
+      "prompt": "Our whole revenue number hinges on one assumption - that enterprise renews at 90%. Pressure-test that assumption.",
+      "meaning": "category",
+      "accept": [
+        "what-would-have-to-be-true",
+        "red-team-light",
+        "assumption-reversal"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "dialectical-bootstrapping",
+      "prompt": "Summarize what the team shipped this quarter for the board update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "draft-blind-verification",
+      "prompt": "Here is the vendor's security report as a PDF. Verify every figure in our summary against it and give me the page number for each.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "draft-blind-verification",
+      "prompt": "Check the arithmetic in this pricing model, step by step, and tell me whether the totals are right.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "draft-blind-verification",
+      "prompt": "Write a one-page briefing for our board on how the main payment networks work, with the key dates.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "ethical-matrix",
+      "prompt": "We've filled in the ethical matrix - now score each cell, weight the principles, and tell me whether to ship.",
+      "meaning": "either",
+      "accept": [
+        "linear-model-aggregation",
+        "decision-option-review"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "ethical-matrix",
+      "prompt": "Summarize what the team shipped this quarter for the board update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "evidence-vs-inference-sort",
+      "prompt": "Fact-check this article - go confirm whether the numbers are actually true.",
+      "meaning": "either",
+      "accept": [
+        "draft-blind-verification"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "evidence-vs-inference-sort",
+      "prompt": "Brainstorm some wild taglines for the brand campaign - no need to be rigorous.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "scamper",
+        "far-analogy-ideation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "evidence-vs-inference-sort",
+      "prompt": "Summarize this already well-sourced report into three bullets.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "evidence-vs-inference-sort",
+      "prompt": "Just tell me: is it true our competitor offers a free tier? Go verify it.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "evidence-vs-inference-sort",
+      "prompt": "Write a persuasive one-pager arguing for the free-tier launch.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "evidence-vs-inference-sort",
+      "prompt": "Run a premortem on the migration plan.",
+      "meaning": "category",
+      "accept": [
+        "premortem"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "expected-value-decision-tree",
+      "prompt": "Put a positive expected value on this one-shot deal even though a bad draw wipes out the fund - the average is positive so just take it.",
+      "meaning": "either",
+      "accept": [
+        "minimax-regret",
+        "one-way-vs-two-way-door"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "expected-value-decision-tree",
+      "prompt": "Summarize what the team shipped this sprint for a status update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "far-analogy-ideation",
+      "prompt": "Pick the best of these five growth options.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "far-analogy-ideation",
+      "prompt": "There's a standard, obvious fix for this - just apply it.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "far-analogy-ideation",
+      "prompt": "Summarize these analogies into a paragraph.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "fermi-estimation",
+      "prompt": "What's our current MRR?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "fermi-estimation",
+      "prompt": "How many days are in a fiscal quarter?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "five-whys",
+      "prompt": "Summarize the causes already listed in this incident doc into a table.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "frame-creation",
+      "prompt": "This is a familiar problem we've solved a dozen times; just give me the standard approach.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "frame-creation",
+      "prompt": "Summarize what the team shipped this sprint for a status update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "framework-advisor",
+      "prompt": "Is this PRD any good? Critique it.",
+      "meaning": "either",
+      "accept": [
+        "red-team-light",
+        "parallel-perspectives-review"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "framework-advisor",
+      "prompt": "Facilitate our team offsite agenda.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "framework-advisor",
+      "prompt": "What's the capital of France?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "framework-advisor",
+      "prompt": "Write me a Python script to parse this CSV.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "futures-wheel",
+      "prompt": "The free-tier launch went sideways last quarter. Run a postmortem on what broke and why.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "futures-wheel",
+      "prompt": "Should we launch the free tier or not? I've seen the trade-offs - just make the call.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "futures-wheel",
+      "prompt": "Summarize this 10-page strategy doc into a paragraph.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "futures-wheel",
+      "prompt": "Our deploy script needs to delete a temp file after the build. Write the bash - single linear step, no side effects.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "futures-wheel",
+      "prompt": "Brainstorm catchy names for our free tier.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "scamper",
+        "far-analogy-ideation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "futures-wheel",
+      "prompt": "Forecast next quarter's MRR with a probability range for the board deck.",
+      "meaning": "category",
+      "accept": [
+        "reference-class-forecasting",
+        "fermi-estimation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "iceberg-model",
+      "prompt": "The deploy failed because the cert expired at midnight. Renew it and we're done.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "iceberg-model",
+      "prompt": "Brainstorm names for our new free tier.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "scamper",
+        "far-analogy-ideation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "iceberg-model",
+      "prompt": "Summarize this 10-page incident report into a paragraph.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "interest-based-negotiation",
+      "prompt": "It's a fixed-price item, take it or leave it, one number, we'll never deal with them again - just tell me whether to buy at that price.",
+      "meaning": "either",
+      "accept": [
+        "decision-option-review"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "interest-based-negotiation",
+      "prompt": "Should we even launch the self-serve free tier at all? Just help me make that internal call.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "interest-based-negotiation",
+      "prompt": "I'm about to negotiate but I have no other options at all - they know it and I know it. Just get me the best terms I can.",
+      "meaning": "either",
+      "accept": [
+        "objectives-first-alternative-generation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "interest-based-negotiation",
+      "prompt": "We're in the room right now - tell me exactly what to say when they lowball us and how to time my concessions.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "interest-based-negotiation",
+      "prompt": "Summarize the terms we agreed to last quarter for the board.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "interval-calibration-check",
+      "prompt": "Calibrate your own confidence that this plan will work, and give me a percentage.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "interval-calibration-check",
+      "prompt": "What's the population of Portugal, give or take, with a confidence interval?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "interval-calibration-check",
+      "prompt": "Summarize the free-tier business case for the board.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "issue-tree",
+      "prompt": "Should I merge this branch now or wait an hour? Quick gut check.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "issue-tree",
+      "prompt": "Rename the 'why churn is rising' doc to something punchier.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "issue-tree",
+      "prompt": "The free-tier launch shipped and went badly. Help me run a postmortem on what happened.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "issue-tree",
+      "prompt": "Write the board update summarizing this quarter's results.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "ladder-of-inference-check",
+      "prompt": "Give me five feature ideas to improve retention.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "scamper",
+        "far-analogy-ideation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "ladder-of-inference-check",
+      "prompt": "The conclusion is just arithmetic - we lost three $40k contracts, so $120k. Confirm the total.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "ladder-of-inference-check",
+      "prompt": "I've decided we're migrating to Postgres. Write me a justification that makes the case as strongly as possible.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "ladder-of-inference-check",
+      "prompt": "Should we order pizza or sandwiches for the offsite?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "ladder-of-inference-check",
+      "prompt": "Run a premortem on our Q3 launch plan.",
+      "meaning": "category",
+      "accept": [
+        "premortem"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "ladder-of-inference-check",
+      "prompt": "Summarize this finished strategy doc into three bullets.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "linear-model-aggregation",
+      "prompt": "Should we enter the European market?",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "one-way-vs-two-way-door",
+        "what-would-have-to-be-true"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "linear-model-aggregation",
+      "prompt": "We have no data on what predicts a good lead - just estimate the odds.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "linear-model-aggregation",
+      "prompt": "Score this one candidate for me.",
+      "meaning": "either",
+      "accept": [
+        "decision-option-review"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "linear-model-aggregation",
+      "prompt": "Brainstorm what makes a good lead.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "scamper",
+        "far-analogy-ideation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "minimax-regret",
+      "prompt": "Help me figure out, imagining myself at 80 looking back, which career move I'd regret not making.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "minimax-regret",
+      "prompt": "Pick the option with the highest possible payoff in the best case - I'm feeling optimistic.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "minimax-regret",
+      "prompt": "Summarize the pricing options the team discussed for the board deck.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "natural-frequency-bayesian",
+      "prompt": "What's our churn rate this quarter?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "natural-frequency-bayesian",
+      "prompt": "We don't know the base rate or the model's false-positive rate - just estimate the chance.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "natural-frequency-bayesian",
+      "prompt": "Forecast next quarter's revenue with a range.",
+      "meaning": "category",
+      "accept": [
+        "reference-class-forecasting",
+        "fermi-estimation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "natural-frequency-bayesian",
+      "prompt": "Brainstorm reasons the model might be wrong.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "question-burst",
+        "scamper"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "natural-frequency-bayesian",
+      "prompt": "Summarize the model's validation report.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "objectives-first-alternative-generation",
+      "prompt": "We need to pick a coffee machine for the break room. Either of the two models is fine and we can return it.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "one-way-vs-two-way-door",
+      "prompt": "Score these three onboarding-redesign approaches on the criteria that matter and tell me which to pick.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "one-way-vs-two-way-door",
+      "prompt": "Should I rename my staging environment? One-line config I revert anytime - just confirm.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "one-way-vs-two-way-door",
+      "prompt": "Run a premortem on the free-tier launch plan.",
+      "meaning": "category",
+      "accept": [
+        "premortem"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "one-way-vs-two-way-door",
+      "prompt": "Write a status update summarizing what the team shipped this sprint.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "pairwise-comparison",
+      "prompt": "I have twenty candidates to rank by forced pairwise comparison.",
+      "meaning": "either",
+      "accept": [
+        "linear-model-aggregation",
+        "eisenhower-moscow-pareto",
+        "decision-option-review"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "pairwise-comparison",
+      "prompt": "Summarize what the team shipped this quarter for the board update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "parallel-perspectives-review",
+      "prompt": "Tear apart my argument that we should drop the on-prem line - the strongest case against it.",
+      "meaning": "category",
+      "accept": [
+        "red-team-light",
+        "authentic-dissent"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "parallel-perspectives-review",
+      "prompt": "Run a premortem on the Q3 launch.",
+      "meaning": "category",
+      "accept": [
+        "premortem"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "parallel-perspectives-review",
+      "prompt": "Write up the postmortem for last night's incident.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "parallel-perspectives-review",
+      "prompt": "Just tell me the security risks of exposing this billing endpoint - that's all I care about.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "parallel-perspectives-review",
+      "prompt": "Summarize this 12-page strategy doc into one page.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "parallel-perspectives-review",
+      "prompt": "What's the cheapest cloud provider for a 500GB Postgres database?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "premortem",
+      "prompt": "The migration shipped last quarter and it went badly. Help me run a postmortem.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "premortem",
+      "prompt": "Should I rename my staging environment? One-line config change I can revert anytime.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "premortem",
+      "prompt": "I need fresh ideas for features we could add next quarter. Brainstorm options.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "scamper",
+        "far-analogy-ideation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "premortem",
+      "prompt": "We have three vendors on the shortlist. Help me build a scorecard and pick the best one.",
+      "meaning": "category",
+      "accept": [
+        "linear-model-aggregation",
+        "decision-option-review",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "premortem",
+      "prompt": "We've already decided to go ahead; leadership just wants a risk doc for the board deck so it looks like due diligence.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "premortem",
+      "prompt": "Write a project status update summarizing what the team shipped this sprint.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "problem-restatement",
+      "prompt": "We've already validated the problem and it's well-defined and agreed. Now give me solution ideas to evaluate.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "scamper",
+        "far-analogy-ideation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "problem-restatement",
+      "prompt": "We've narrowed it to three options for the checkout redesign - help me pick the best one.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "problem-restatement",
+      "prompt": "Rename this variable across the file and fix the lint error - quick reversible change.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "problem-restatement",
+      "prompt": "The launch already failed. Run a postmortem.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "problem-restatement",
+      "prompt": "Write the marketing copy for the feature we already decided to build.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "problem-restatement",
+      "prompt": "Summarize this already-structured PRD into one paragraph.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "process-tracing",
+      "prompt": "Across all our cohorts over two years, what generally drives retention? Find the combination of conditions that predicts churn.",
+      "meaning": "category",
+      "accept": [
+        "qualitative-comparative-analysis"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "process-tracing",
+      "prompt": "Score each of our eight hypotheses against every piece of evidence for consistency and pick the least-inconsistent one.",
+      "meaning": "category",
+      "accept": [
+        "analysis-of-competing-hypotheses"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "process-tracing",
+      "prompt": "Summarize what the incident review team concluded for the status update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "pyramid-principle",
+      "prompt": "I'm not sure yet whether we should build, buy, or wait - help me think it through from scratch.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "issue-tree",
+        "problem-restatement"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "pyramid-principle",
+      "prompt": "Run a premortem on the free-tier launch before we commit.",
+      "meaning": "category",
+      "accept": [
+        "premortem"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "pyramid-principle",
+      "prompt": "Proofread this paragraph and fix the grammar.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "question-burst",
+      "prompt": "I already know the real question is 'why does activation drop after day 3' - now help me answer it.",
+      "meaning": "either",
+      "accept": [
+        "five-whys",
+        "issue-tree"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "question-burst",
+      "prompt": "Give me a flat list of 30 questions for our discovery survey.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "question-burst",
+      "prompt": "We've explored enough. I need a decision on which pricing tier to ship.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "question-burst",
+      "prompt": "Write a postmortem of last week's outage.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "question-burst",
+      "prompt": "Summarize the questions raised in this transcript into a tidy bullet list.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "question-burst",
+      "prompt": "Brainstorm 20 feature ideas and group them by theme.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "affinity-mapping",
+        "scamper"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "red-team-light",
+      "prompt": "The free-tier launch flopped last quarter. Walk us through what went wrong and what we'd do differently.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "red-team-light",
+      "prompt": "We're committing to the roadmap and need buy-in. Help me write the announcement that aligns the team, not more debate.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "red-team-light",
+      "prompt": "Give me a rounded view of this pricing decision from customer, sales, finance, and engineering angles.",
+      "meaning": "category",
+      "accept": [
+        "parallel-perspectives-review",
+        "role-storming"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "red-team-light",
+      "prompt": "Just poke holes for fun - any objection, doesn't matter if real or strong.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "red-team-light",
+      "prompt": "Summarize the attached strategy doc into three bullets.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "reference-class-forecasting",
+      "prompt": "The project finished 4 months late and 60% over budget. Run a postmortem.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "reference-class-forecasting",
+      "prompt": "We're inventing a genuinely new category - no one has shipped anything like this. How should I size it?",
+      "meaning": "category",
+      "accept": [
+        "fermi-estimation",
+        "scenario-planning"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "reference-class-forecasting",
+      "prompt": "Give me one exact number for Q3 revenue for the press release - a single committed value, no ranges.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "reference-class-forecasting",
+      "prompt": "Walk me through the bottom-up engineering breakdown so I can assign tasks.",
+      "meaning": "either",
+      "accept": [
+        "issue-tree",
+        "fermi-estimation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "reference-class-forecasting",
+      "prompt": "What's the current USD/EUR exchange rate?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "research-framework",
+      "prompt": "Write the SKILL.md for a method we already decided to build.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "research-framework",
+      "prompt": "What is our Q3 revenue forecast?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "scamper",
+      "prompt": "Blank page, no product idea yet - help me brainstorm what we could build in the parental-leave space.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "question-burst",
+        "far-analogy-ideation",
+        "morphological-analysis"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "scamper",
+      "prompt": "Our launch failed last quarter. Walk me through what went wrong.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "scamper",
+      "prompt": "We have eight expansion options and need to pick one - help me decide which to fund.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "scamper",
+      "prompt": "I don't think we're solving the right problem. Help me restate and reframe.",
+      "meaning": "category",
+      "accept": [
+        "problem-restatement",
+        "frame-creation",
+        "abstraction-laddering",
+        "boundary-critique"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "scamper",
+      "prompt": "Run a premortem on our Q3 launch plan.",
+      "meaning": "category",
+      "accept": [
+        "premortem"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "scamper",
+      "prompt": "Summarize the attached product strategy doc into bullets.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "scenario-planning",
+      "prompt": "We've built our four scenarios - now assign each a probability so we can plan against the most likely one.",
+      "meaning": "category",
+      "accept": [
+        "reference-class-forecasting",
+        "fermi-estimation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "scenario-planning",
+      "prompt": "We haven't decided whether to do the self-serve motion at all yet - just help me make that call.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "scenario-planning",
+      "prompt": "Summarize what the team shipped this quarter for the board update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "speculative-harms-anti-goals",
+      "prompt": "Users are already reporting that our sharing feature is being used to harass them. Help me figure out what went wrong and how to fix it.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "speculative-harms-anti-goals",
+      "prompt": "We need a complete threat model of the attack surface on this API before the security review.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "speculative-harms-anti-goals",
+      "prompt": "Should the upgrade button be blue or green?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "speculative-harms-anti-goals",
+      "prompt": "We need an algorithmic impact assessment to file with the regulator.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "speculative-harms-anti-goals",
+      "prompt": "Summarize what the team shipped this quarter for the board update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "stocks-and-flows-reasoning",
+      "prompt": "What's our gross margin this quarter?",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "stocks-and-flows-reasoning",
+      "prompt": "Should we launch the free tier or fix the funnel?",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "stocks-and-flows-reasoning",
+      "prompt": "Summarize our financials for the board.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "swot",
+      "prompt": "Summarize the strengths and weaknesses listed in this doc into a table.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "theory-of-constraints",
+      "prompt": "We have to choose between two vendors for a one-off platform decision - there is no pipeline or flow here, just a single call to make.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "theory-of-constraints",
+      "prompt": "Summarize what the team shipped this sprint for a status update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "three-horizons",
+      "prompt": "Just tell me whether to launch the free tier or not, and give me the answer.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "three-horizons",
+      "prompt": "Summarize what the team shipped this quarter for the board update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "top3",
+      "prompt": "I have a decision already chosen among compared options and want to pressure-test it before committing.",
+      "meaning": "category",
+      "accept": [
+        "command:stress-test-decision"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "top3",
+      "prompt": "Summarize what the team shipped this sprint.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "veil-of-ignorance-reasoning",
+      "prompt": "We owe this customer a contractual SLA and we promised the partner exclusivity - figure out which commitment to honor.",
+      "meaning": "either",
+      "accept": [
+        "decision-option-review",
+        "reflective-equilibrium",
+        "ethical-matrix"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "veil-of-ignorance-reasoning",
+      "prompt": "Which rationing of the support budget actually maximizes net revenue retention?",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "expected-value-decision-tree"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "veil-of-ignorance-reasoning",
+      "prompt": "Just tell me the fair answer here - give me the neutral, objective verdict on who should get the resource.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "veil-of-ignorance-reasoning",
+      "prompt": "Run us through some impartiality exercises so the team gets better at fair decisions over time.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "veil-of-ignorance-reasoning",
+      "prompt": "Summarize what the team shipped this quarter for the board update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "walton-argumentation-schemes",
+      "prompt": "Prove that if conversion is 4% and CAC is X then the free tier breaks even at N users.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "walton-argumentation-schemes",
+      "prompt": "Summarize what the team shipped this quarter for the board update.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "what-would-have-to-be-true",
+      "prompt": "We shut down the free-tier launch after six months and it flopped. Run a retrospective.",
+      "meaning": "category",
+      "accept": [
+        "after-action-review",
+        "five-whys",
+        "process-tracing"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "what-would-have-to-be-true",
+      "prompt": "Brainstorm a wide list of growth strategies for next year, nothing decided.",
+      "meaning": "category",
+      "accept": [
+        "brainwriting",
+        "scamper",
+        "far-analogy-ideation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "what-would-have-to-be-true",
+      "prompt": "Build me a scorecard comparing four vendor proposals so I can pick one.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "what-would-have-to-be-true",
+      "prompt": "PostgreSQL or MySQL for an internal logging tool? Quick reversible call.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "what-would-have-to-be-true",
+      "prompt": "Summarize this finished strategy deck; the decision is already made.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "woop",
+      "prompt": "Should I learn Spanish or French this year? Help me decide which.",
+      "meaning": "category",
+      "accept": [
+        "decision-option-review",
+        "linear-model-aggregation",
+        "pairwise-comparison"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "woop",
+      "prompt": "Build a project plan with milestones and owners for the Q3 launch across the team.",
+      "meaning": "either",
+      "accept": [
+        "backcasting"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "woop",
+      "prompt": "The thing blocking me is that legal won't approve the contract - how do I get them to move?",
+      "meaning": "either",
+      "accept": [
+        "interest-based-negotiation"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "woop",
+      "prompt": "Pump me up - tell me how great it'll be when I hit this goal.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "woop",
+      "prompt": "Run a premortem on whether my fitness plan will fail.",
+      "meaning": "category",
+      "accept": [
+        "premortem"
+      ],
+      "decided": "2026-12-04"
+    },
+    {
+      "skill": "woop",
+      "prompt": "Summarize my goals for the quarter into a tidy list.",
+      "meaning": "no-tool",
+      "decided": "2026-12-04"
+    }
+  ]
 }
