@@ -47,6 +47,8 @@ Classify the situation by the *thinking move it needs*, by evidence from the inp
 | **Synthesize / clarify reasoning** | "can't make sense of all this"; scattered notes; tangled argument; need an answer-first memo | `think-issue-tree` (P), `think-affinity-mapping` (P), `think-pyramid-principle` (P) | P |
 | **Reflect / learn** | after the fact; "what did we learn"; recurring mistakes; want to calibrate | `think-after-action-review` (S/M), `think-decision-journal` (P) | S/M, P |
 
+**A stalled "A or B?" choice: ask "neither?" first.** Before routing a stuck two-way choice to decide or diverge, ask whether neither option is the real issue. If a third concern explains the stall better than either option, the dominant job is reframe (`think-problem-restatement`). If both sides are values that must be kept in balance, it is a polarity (`think-contradiction-tension-mapping`). If it is a hardened trade-off between two requirements, try to dissolve it (`think-contradiction-resolution`).
+
 **Recipes (multi-step chains).** When the diagnosed job is a known sequence, recommend the recipe instead of re-deriving the chain - *only if its precondition is met*:
 
 - `think-reframe-problem` - fuzzy problem needing a better frame and fresh angles.
