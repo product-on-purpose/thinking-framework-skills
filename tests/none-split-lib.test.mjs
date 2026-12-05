@@ -149,3 +149,38 @@ test('noneSplitProvenance: only when a case is annotated, and it carries sha and
   assert.equal(noneSplitProvenance({ cases: [{ noneMeaning: 'no-tool' }] }), null);
   assert.deepEqual(noneSplitProvenance({ summary, cases: [{ noneMeaning: 'no-tool' }] }), { noneSplitSha: 'abc', noneSplitPath: 'scripts/eval/none-split.json' });
 });
+
+// --- the `either` meaning (decline or category) ----------------------------------------
+
+test('validateNoneSplit: either needs a non-empty accept and may not accept its own skill', () => {
+  assert.equal(validateNoneSplit(doc(entry({ meaning: 'either', accept: ['woop'] }))).length, 1);
+  assert.throws(() => validateNoneSplit(doc(entry({ meaning: 'either' }))), /accept is required and non-empty for meaning "either"/);
+  assert.throws(() => validateNoneSplit(doc(entry({ meaning: 'either', accept: [] }))), /accept is required/);
+  assert.throws(() => validateNoneSplit(doc(entry({ meaning: 'either', accept: ['premortem'] }))), /own skill/);
+  assert.throws(() => validateNoneSplit(doc(entry({ meaning: 'either', accept: ['command:premortem'] }))), /own skill/);
+  assert.throws(() => validateNoneSplit(doc(entry({ meaning: 'either', accept: ['think-woop'] }))), /bad slug/);
+});
+
+test('applyNoneSplit annotates an either case with its meaning and accept list', () => {
+  const r = applyNoneSplit(CASES, doc(entry({ meaning: 'either', accept: ['woop'] })), new Set(['woop']));
+  const c1 = r.cases.find((c) => c.id === 'c1');
+  assert.equal(c1.noneMeaning, 'either');
+  assert.deepEqual(c1.noneAccept, ['woop']);
+  assert.equal(r.applied.length, 1);
+});
+
+test('applyNoneSplit: an either entry follows the named-redirect rule like a category entry', () => {
+  const named = new Map([['c1', 'stress-test-decision']]);
+  const wrong = applyNoneSplit(CASES, doc(entry({ meaning: 'either', accept: ['woop'] })), new Set(['woop']), { named });
+  assert.equal(wrong.unmatched.length, 1);
+  assert.match(wrong.unmatched[0].reason, /accept list must include/);
+  const ok = applyNoneSplit(CASES, doc(entry({ meaning: 'either', accept: ['command:stress-test-decision'] })), new Set(['command:stress-test-decision']), { named });
+  assert.equal(ok.unmatched.length, 0);
+  assert.equal(ok.cases[0].noneMeaning, 'either');
+});
+
+test('applyNoneSplit: an either entry with no accept slug in the corpus is left un-annotated', () => {
+  const r = applyNoneSplit(CASES, doc(entry({ meaning: 'either', accept: ['command:x'] })), new Set(['woop']));
+  assert.equal(r.cases.find((c) => c.id === 'c1').noneMeaning, undefined);
+  assert.equal(r.dropped.length, 1);
+});

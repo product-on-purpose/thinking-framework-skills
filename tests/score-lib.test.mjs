@@ -80,11 +80,13 @@ test('scoreTrigger: another tool on a no-named-alternative case is listed, and m
     { id: 'c2', top1: 'none', top3: [] },
     { id: 'c3', top1: 'premortem', top3: [] },
   ] });
-  assert.equal(json.totals.antiNone, 4);
+  assert.equal(json.totals.antiNone, 3, 'the unrouted case is excluded from the none count');
+  assert.equal(json.totals.unrouted, 1);
+  assert.deepEqual(json.totals.unroutedIds, ['c4']);
   assert.equal(json.totals.antiNoneDeclined, 1);
   assert.equal(json.totals.antiNoneOtherPick, 1, 'a false fire and an unrouted case are not other-tool picks');
   assert.deepEqual(json.perSkill.premortem.noneOther, [{ id: 'c1', got: 'woop', prompt: 'other' }]);
-  assert.equal(json.totals.antiNoFire, 3, 'the other-tool pick still counts as no false fire');
+  assert.equal(json.totals.antiNoFire, 2, 'the other-tool pick still counts as no false fire; the unrouted case does not count');
   assert.equal(json.totals.falseFires, 1);
   assert.equal(json.perSkill.premortem.miss.length, 0, 'it is not reported as a miss');
   assert.match(md, /declined 1 and picked another tool on 1\./);
@@ -279,4 +281,77 @@ test('scoreTrigger: with a split, the other-tool section is labelled unclassifie
   const plain = scoreTrigger(strip(SPLIT_CASES), SPLIT_ROUTES);
   assert.match(plain.md, /^## Other-tool picks on anti cases/m);
   assert.doesNotMatch(plain.md, /nclassified/);
+});
+
+// --- the `either` reading (decline or category) ----------------------------------------
+
+const EITHER_CASES = [
+  { id: 'c1', prompt: 'e-declined', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'either', noneAccept: ['woop'] },
+  { id: 'c2', prompt: 'e-accepted', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'either', noneAccept: ['woop'] },
+  { id: 'c3', prompt: 'e-other', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'either', noneAccept: ['woop'] },
+  { id: 'c4', prompt: 'notool', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'no-tool' },
+  { id: 'c5', prompt: 'cat', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'category', noneAccept: ['woop'] },
+];
+const EITHER_ROUTES = { routes: [
+  { id: 'c1', top1: 'none', top3: [] },
+  { id: 'c2', top1: 'woop', top3: [] },
+  { id: 'c3', top1: 'swot', top3: [] },
+  { id: 'c4', top1: 'none', top3: [] },
+  { id: 'c5', top1: 'woop', top3: [] },
+] };
+
+test('scoreTrigger: an either case is scored in its own bucket and a decline or an accepted pick is a hit', () => {
+  const { json, md } = scoreTrigger(EITHER_CASES, EITHER_ROUTES);
+  const t = json.totals;
+  assert.deepEqual([t.noneEither, t.noneEitherHit], [3, 2]);
+  assert.deepEqual([t.noneNoTool, t.noneNoToolHit, t.noneCategory, t.noneCategoryHit], [1, 1, 1, 1], 'either is not merged into the other buckets');
+  assert.deepEqual(json.perSkill.premortem.noneEitherMiss.map((m) => m.id), ['c3']);
+  assert.equal(json.perSkill.premortem.noneEitherMiss[0].want, 'none or woop');
+  assert.deepEqual(json.perSkill.premortem.noneOther, [], 'an either case leaves the unclassified list');
+  assert.match(md, /\*\*Decline-or-category cases: the router declined or picked an accepted tool 66\.6%\*\* \(2\/3\)\./);
+  assert.match(md, /classified 5 in/);
+  assert.match(md, /- \(either\) \*\*premortem\*\* `c3` want `none or woop`, got `swot`/);
+  assert.match(md, /either: 1\)/);
+});
+
+test('scoreTrigger: a split with no either case stays free of either text and keys', () => {
+  const { md, json } = scoreTrigger(SPLIT_CASES, SPLIT_ROUTES);
+  assert.doesNotMatch(md, /\(either\)|either: |An either miss|Decline-or-category/);
+  assert.ok(!JSON.stringify(json).includes('noneEither'));
+});
+
+// --- an unrouted case counts in no figure -----------------------------------------------
+
+test('scoreTrigger: an unrouted anti case is excluded from the no-fire figure and listed', () => {
+  const cases = [
+    { id: 'c1', prompt: 'a1', expected: 'woop', type: 'anti', source: 'premortem' },
+    { id: 'c2', prompt: 'a2', expected: 'none', type: 'anti', source: 'premortem' },
+    { id: 'c3', prompt: 'a3', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'no-tool' },
+  ];
+  const { md, json } = scoreTrigger(cases, { routes: [{ id: 'c1', top1: 'woop', top3: [] }] });
+  const t = json.totals;
+  assert.deepEqual([t.anti, t.antiNoFire, t.antiNamed, t.antiRightAlt, t.antiNone, t.noneNoTool], [1, 1, 1, 1, 0, undefined]);
+  assert.equal(t.unrouted, 2);
+  assert.deepEqual(t.unroutedIds, ['c2', 'c3']);
+  assert.match(md, /Unrouted: 2\./);
+  assert.match(md, /Unrouted cases \(c2, c3\) are excluded from every figure and denominator below\./);
+  assert.equal(json.perSkill.premortem.noneOther.length, 0);
+});
+
+test('scoreTrigger: an unrouted trigger case is excluded from top1 and top3', () => {
+  const cases = [
+    { id: 'c1', prompt: 't1', expected: 'premortem', type: 'trigger', source: 'premortem' },
+    { id: 'c2', prompt: 't2', expected: 'premortem', type: 'trigger', source: 'premortem' },
+  ];
+  const { json } = scoreTrigger(cases, { routes: [{ id: 'c1', top1: 'premortem', top3: ['premortem'] }] });
+  assert.deepEqual([json.totals.trigger, json.totals.triggerTop1, json.totals.triggerTop3], [1, 1, 1]);
+  assert.deepEqual(json.perSkill.premortem.miss, [], 'no "(unrouted)" miss is recorded');
+  assert.deepEqual(json.totals.unroutedIds, ['c2']);
+});
+
+test('scoreTrigger: with nothing unrouted there is no unrouted line and no unroutedIds key', () => {
+  const { md, json } = scoreTrigger(SPLIT_CASES, SPLIT_ROUTES);
+  assert.equal(json.totals.unrouted, 0);
+  assert.ok(!('unroutedIds' in json.totals));
+  assert.doesNotMatch(md, /excluded from every figure/);
 });

@@ -60,16 +60,20 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
   const per = {};
   const ensure = (s) => (per[s] ||= { trig: 0, trigHit: 0, trigSoft: 0, anti: 0, antiNoFire: 0, antiNamed: 0, antiNamedHit: 0, antiNone: 0, antiNoneDeclined: 0, miss: [], fire: [], noneOther: [] });
   let unrouted = 0;
+  const unroutedIds = [];
   // `anySplit` turns on only when a case carries the maintainer's none-split classification. While
   // it is false, no new key or line is emitted, so an unsplit run scores byte-identically to before.
   let anySplit = false;
-  const isSplit = (c) => c.noneMeaning === 'no-tool' || (c.noneMeaning === 'category' && Array.isArray(c.noneAccept) && c.noneAccept.length > 0);
+  const isSplit = (c) => c.noneMeaning === 'no-tool' || ((c.noneMeaning === 'category' || c.noneMeaning === 'either') && Array.isArray(c.noneAccept) && c.noneAccept.length > 0);
   for (const c of scored) {
     const r = byId.get(c.id);
     const top1 = r ? r.top1 : undefined;
     const top3 = (r && r.top3) || [];
-    if (!r) unrouted++;
     const p = ensure(c.source);
+    // A case with no route counts in no figure and no denominator: with nothing routed, an anti case
+    // would otherwise score a correct no-fire (top1 undefined is not its source). It is counted and
+    // listed so the exclusion is visible. The 2026-11-30 selection figure read 421/422 on that rule.
+    if (!r) { unrouted++; unroutedIds.push(c.id); continue; }
     if (c.type === 'trigger') {
       p.trig++;
       if (top1 === c.expected) p.trigHit++;
@@ -95,6 +99,13 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
           p.noneNoTool = (p.noneNoTool || 0) + 1;
           if (top1 === 'none') p.noneNoToolHit = (p.noneNoToolHit || 0) + 1;
           else (p.noneNoToolMiss ||= []).push({ id: c.id, got: top1 ?? '(unrouted)', prompt: c.prompt.slice(0, 72) });
+        } else if (c.noneMeaning === 'either' && isSplit(c)) {
+          // Declining and an accepted pick are both right. Scored in its own bucket, never merged
+          // into the no-tool or category figures.
+          anySplit = true;
+          p.noneEither = (p.noneEither || 0) + 1;
+          if (top1 === 'none' || c.noneAccept.includes(top1)) p.noneEitherHit = (p.noneEitherHit || 0) + 1;
+          else (p.noneEitherMiss ||= []).push({ id: c.id, want: `none or ${c.noneAccept.join(' or ')}`, got: top1 ?? '(unrouted)', prompt: c.prompt.slice(0, 72) });
         } else if (isSplit(c)) {
           anySplit = true;
           p.noneCategory = (p.noneCategory || 0) + 1;
@@ -119,12 +130,19 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
   const tNone = sum('antiNone'), tNoneDeclined = sum('antiNoneDeclined');
   const tNoneOther = skills.reduce((a, s) => a + per[s].noneOther.length, 0);
   const pct = formatPct;
+  // Either text and keys appear only when at least one case carries the either meaning, so a split
+  // without one stays byte-identical to the two-reading output.
+  const anyEither = skills.some((s) => per[s].noneEither);
   if (anySplit) {
     for (const s of skills) {
       const p = per[s];
       for (const k of ['noneNoTool', 'noneNoToolHit', 'noneCategory', 'noneCategoryHit']) p[k] ||= 0;
       p.noneNoToolMiss ||= [];
       p.noneCategoryMiss ||= [];
+      if (anyEither) {
+        for (const k of ['noneEither', 'noneEitherHit']) p[k] ||= 0;
+        p.noneEitherMiss ||= [];
+      }
     }
   }
   const splitPath = opts.noneSplitPath || 'scripts/eval/none-split.json';
@@ -132,15 +150,17 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
   const splitWho = splitDraft ? 'classified' : 'the maintainer classified';
   const tNoTool = anySplit ? sum('noneNoTool') : 0, tNoToolHit = anySplit ? sum('noneNoToolHit') : 0;
   const tCat = anySplit ? sum('noneCategory') : 0, tCatHit = anySplit ? sum('noneCategoryHit') : 0;
+  const tEither = anyEither ? sum('noneEither') : 0, tEitherHit = anyEither ? sum('noneEitherHit') : 0;
 
   let md = `# ${opts.title || 'Trigger eval'} scorecard\n\n`;
   md += `Cases: ${scored.length} (${tTrig} trigger, ${tAnti} anti; ${tNamed} of the anti cases name a specific alternative) across ${skills.length} skills. Unrouted: ${unrouted}.\n\n`;
+  if (unrouted) md += `Unrouted cases (${unroutedIds.join(', ')}) are excluded from every figure and denominator below.\n\n`;
   md += `- **Trigger accuracy (top1): ${pct(tTrigHit, tTrig)}** (${tTrigHit}/${tTrig}); soft (in top3): ${pct(tTrigSoft, tTrig)}.\n`;
   md += `- **Anti no-false-fire: ${pct(tNoFire, tAnti)}** (${tNoFire}/${tAnti}) - the skill did NOT grab a wrong-tool / no-tool situation. This is the metric that matters.\n`;
   md += `- Anti right-alternative: ${pct(tNamedHit, tNamed)} (${tNamedHit}/${tNamed}) - of the anti cases naming a specific alternative, how many routed there (the rest mostly answered "none" on a genuinely trivial prompt, still not a false-fire).\n`;
   md += `- Anti cases with no named alternative: ${tNone}. The router declined ${tNoneDeclined} and picked another tool on ${tNoneOther}${anySplit ? ' unclassified ones' : ''}. The key names no right answer for these, so neither outcome is scored.\n`;
   if (anySplit) {
-    md += `- Of those, ${splitWho} ${tNoTool + tCat} in \`${splitPath}\`${splitDraft} (a classification, not derived from the bullets). **No-tool cases: the router declined ${pct(tNoToolHit, tNoTool)}** (${tNoToolHit}/${tNoTool}). **Category cases: the router picked an accepted tool ${pct(tCatHit, tCat)}** (${tCatHit}/${tCat}). These cases are scored, so the other-tool picks below cover only the unclassified ones, which is why that count is lower.\n`;
+    md += `- Of those, ${splitWho} ${tNoTool + tCat + tEither} in \`${splitPath}\`${splitDraft} (a classification, not derived from the bullets). **No-tool cases: the router declined ${pct(tNoToolHit, tNoTool)}** (${tNoToolHit}/${tNoTool}). **Category cases: the router picked an accepted tool ${pct(tCatHit, tCat)}** (${tCatHit}/${tCat}).${anyEither ? ` **Decline-or-category cases: the router declined or picked an accepted tool ${pct(tEitherHit, tEither)}** (${tEitherHit}/${tEither}).` : ''} These cases are scored, so the other-tool picks below cover only the unclassified ones, which is why that count is lower.\n`;
   }
   md += `\n`;
   md += `| Skill | trigger top1 | top3 | anti no-fire | anti right-alt |\n|---|---|---|---|---|\n`;
@@ -160,13 +180,14 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
     ? `_None. Every unclassified case was declined, left unrouted or taken by its authoring skill._\n`
     : `_None. Every such case was declined, left unrouted or taken by its authoring skill._\n`;
   if (anySplit) {
-    md += `\n## Classified \`none\` cases the router missed (no-tool: ${tNoTool - tNoToolHit}, category: ${tCat - tCatHit})\n\n`;
-    md += `The split is ${splitDraft ? 'a classification' : "the maintainer's classification"}, kept in \`${splitPath}\`${splitDraft}. A no-tool miss means the router picked a tool where it should have declined. A category miss means it picked a tool outside the accepted list.\n\n`;
+    md += `\n## Classified \`none\` cases the router missed (no-tool: ${tNoTool - tNoToolHit}, category: ${tCat - tCatHit}${anyEither ? `, either: ${tEither - tEitherHit}` : ''})\n\n`;
+    md += `The split is ${splitDraft ? 'a classification' : "the maintainer's classification"}, kept in \`${splitPath}\`${splitDraft}. A no-tool miss means the router picked a tool where it should have declined. A category miss means it picked a tool outside the accepted list.${anyEither ? ' An either miss means it picked a tool outside the accepted list when declining was also right.' : ''}\n\n`;
     for (const s of skills) {
       for (const m of per[s].noneNoToolMiss) md += `- (no-tool) **${s}** \`${m.id}\` got \`${m.got}\` - "${m.prompt}"\n`;
       for (const m of per[s].noneCategoryMiss) md += `- (category) **${s}** \`${m.id}\` want \`${m.want}\`, got \`${m.got}\` - "${m.prompt}"\n`;
+      if (anyEither) for (const m of per[s].noneEitherMiss) md += `- (either) **${s}** \`${m.id}\` want \`${m.want}\`, got \`${m.got}\` - "${m.prompt}"\n`;
     }
-    if (tNoTool === tNoToolHit && tCat === tCatHit) md += `_None. Every classified case went where the maintainer said._\n`;
+    if (tNoTool === tNoToolHit && tCat === tCatHit && tEither === tEitherHit) md += `_None. Every classified case went where the maintainer said._\n`;
   }
   md += `\n## Other misses (trigger top1 wrong, or anti routed to "none"/another instead of the named alternative)\n\n`;
   for (const s of skills) {
@@ -186,9 +207,10 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
       antiRightAltPct: tNamed ? +(100 * tNamedHit / tNamed).toFixed(1) : null,
       falseFires: fires.length,
       antiNone: tNone, antiNoneDeclined: tNoneDeclined, antiNoneOtherPick: tNoneOther,
-      ...(anySplit ? { noneNoTool: tNoTool, noneNoToolHit: tNoToolHit, noneCategory: tCat, noneCategoryHit: tCatHit } : {}) },
+      ...(anySplit ? { noneNoTool: tNoTool, noneNoToolHit: tNoToolHit, noneCategory: tCat, noneCategoryHit: tCatHit, ...(anyEither ? { noneEither: tEither, noneEitherHit: tEitherHit } : {}) } : {}) },
     perSkill: Object.fromEntries(skills.map((s) => [s, per[s]])),
   };
+  if (unrouted) json.totals.unroutedIds = unroutedIds;
   if (opts.provenance) json.provenance = opts.provenance;
   return { md, json };
 }
