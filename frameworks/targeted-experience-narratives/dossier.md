@@ -33,7 +33,7 @@ It misleads or wastes effort in the following cases.
 - **The forecaster does the targeting.** A person or an agent who picks accounts to counter their own expected bias has to guess the bias direction. If the guess is wrong, selecting by it moves the forecast further from the truth, and the selection hides the evidence that would have shown the error. A representative look at the reports is the safer default, which is what `think-reference-class-forecasting` already prescribes.
 - **The accounts are invented.** An agent can write a fluent narrative of what a procedure felt like for nobody. That is a fabricated base rate in story form. The target skill already forbids inventing base rates, and the same wall applies here without exception.
 - **Narratives move forecasts whether or not the movement is toward accuracy.** Yan and colleagues (2021, *Medical Decision Making*) showed adults who were parents or planning a pregnancy (a vignette about a hypothetical baby) quality-of-life narratives about a tracheostomy decision. The narratives made forecasts more pessimistic and shifted choices away from the procedure, and the study collected no experienced ratings to say whether the shift was more accurate. Targeting a narrative is choosing which way to push. It is a persuasion device as much as a correction, and the ethics of steering a patient's forecast belong to the decision-aid designer.
-- **The error direction differs by outcome.** The 2016 paper reports forecasting errors in both studies, but the abstract does not say whether every event erred the same way. Search-result text of a 2015 conference abstract by the same authors says bias was seen for 8 of 10 events and targeted narratives reduced it for 5 of those 8. That figure is unverified and carries no weight, but it shows that a single targeting rule may not fit every outcome.
+- **The error direction differs by outcome.** The 2016 paper reports forecasting errors in both studies, but the abstract does not say whether every event erred the same way. A single targeting rule may therefore not fit every outcome.
 - **The outcome is a long-run state, not a short experience.** The tested outcomes were discomfort from medical events. Ubel, Loewenstein and Jepson (2005) found that prompting people to think about adaptation raised their quality-of-life estimates for living with a disability, while reducing the focusing illusion did not. Which correction works may depend on the outcome, and no targeted-narrative study covers long-run states.
 
 ## What the evidence says
@@ -48,7 +48,7 @@ It misleads or wastes effort in the following cases.
 - **What improved.** The abstract says the targeted narratives improved the accuracy of predicted discomfort, and the representative narratives did not reduce the error. It gives no means, effect sizes or p-values.
 - **What the abstract does not say.** It does not name the sample source, say whether participants were patients, say who wrote the narratives, or report results event by event. The preliminary row's description of patients predicting one procedure's discomfort from researcher-written narratives is not supported by the abstract, and this vetting replaces it with what the abstract states.
 
-Two conference abstracts by the same authors appear in search-result text only. The conference host did not resolve for this run. A 2014 abstract reports that experience narratives did not reduce forecasting errors and made predictions worse for 2 events. A 2015 abstract reports the 8-of-10 and 5-of-8 figures above and a cold pressor study in which narratives that targeted the bias direction eliminated the error. Neither is used for the grade. Together they suggest the published result followed a failed first attempt, which is how the targeting idea arose, and that the effect was partial across events.
+Two same-lab conference abstracts (2014 and 2015) were cited from search-result text only and could not be located. The figures they were said to report were dropped from this dossier and from the registry entry on 2026-12-04.
 
 **No independent replication of the targeting result was found.** OpenAlex lists 31 citing works for the paper on 2026-11-30, and this run scanned every title. None repeats the targeted-against-representative comparison. Two are close cousins.
 
@@ -70,7 +70,7 @@ Two conference abstracts by the same authors appear in search-result text only. 
 
 **Transfer flag (required).** All of the evidence is from human forecasters reading material that researchers prepared. None tests an AI agent, and none tests a forecaster who selects accounts. The evidence is transferred and is not validated for AI use. An agent's specific risk is fabrication: an agent can write the targeted account itself.
 
-**Excluded under the evidence rule.** No effect size for targeted narratives appears in this dossier, because this run saw none in a primary source. The 8-of-10, 5-of-8 and 2-event figures are from search-result text of conference abstracts and are named as unverified. They do not influence the grade.
+**Excluded under the evidence rule.** No effect size for targeted narratives appears in this dossier, because this run saw none in a primary source. The conference-abstract figures were dropped as unlocatable. They did not influence the grade.
 
 ## Why it is or is not a skill here
 
@@ -130,7 +130,7 @@ Every web source below was read through the fetch tool's model summary of the pa
 | 7 | Ubel, Loewenstein and Jepson (2005), *Journal of Experimental Psychology: Applied* 11(2): 111-123, doi 10.1037/1076-898X.11.2.111 | N = 852, 698 and 312; adaptation prompts raised disability quality-of-life estimates; defocusing did not | PubMed abstract | Cousin; correction depends on the outcome |
 | 8 | Wilson and Gilbert (2005), *Current Directions in Psychological Science* 14(3): 131-134, doi 10.1111/j.0963-7214.2005.00355.x | Impact bias, focalism, neglect of quick recovery | CrossRef record and abstract | Lineage |
 | 9 | Hundal, Scherr and Zikmund-Fisher (online 2025; *Medical Decision Making* 46(1): 3-14, 2026), doi 10.1177/0272989X251377745 | Narrative review; mechanisms need research; no replication reported | RePEc and OpenAlex abstracts | Review; no data |
-| 10 | Shaffer, Focella, Scherer and Zikmund-Fisher, SMDM 2014 and 2015 conference abstracts | 2014: narratives did not help and worsened 2 events; 2015: bias in 8 of 10 events, reduced in 5 of 8, plus a cold pressor study | Search-result text only; the host did not resolve | Not used for the grade |
+| 10 | Shaffer, Focella, Scherer and Zikmund-Fisher, SMDM 2014 and 2015 conference abstracts | Figures dropped as unlocatable | Could not be located | Not used for the grade |
 
 ## Numeric claims self-check
 
@@ -141,7 +141,6 @@ Every web source below was read through the fetch tool's model summary of the pa
 - 133 effect sizes, 37 publications, N = 72,020, d = 0.29, 0.19 and 0.24: Ellis et al. (2018), abstract and PMC page.
 - N = 1,966: Yan et al. (2021), abstract.
 - N = 852, 698 and 312: Ubel, Loewenstein and Jepson (2005), abstract.
-- 8 of 10, 5 of 8, 2 events: SMDM conference abstracts, search-result text only, flagged and not used.
 - 20 percent overlap ceiling: the library's selection bar in `docs/contributing.md`, not a research figure.
 - Volumes, issues, pages and dates: CrossRef, PubMed, OpenAlex and RePEc records as listed in the table.
 

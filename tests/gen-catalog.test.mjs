@@ -114,8 +114,8 @@ test("llms.txt has the convention shape and links the data files", () => {
 });
 
 test("evaluated.json carries the preliminary flag, so an unvetted admission is not published as settled", () => {
-  const fold = evaluated.methods.find((m) => m.slug === "tetralemma");
-  assert.ok(fold, "tetralemma present");
+  const fold = evaluated.methods.find((m) => m.slug === "structured-self-critique");
+  assert.ok(fold, "structured-self-critique present");
   assert.equal(fold.preliminary, true);
   const vetted = evaluated.methods.find((m) => m.slug === "causal-dag-adjustment-check");
   assert.equal(vetted.preliminary, false, "a vetted candidate is no longer preliminary");
