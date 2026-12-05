@@ -53,6 +53,7 @@ Route to the shipped, better-grounded move the job actually needs:
 
 - For a set of comparable past cases, get an outcome distribution as a base rate instead of coded configurations: `think-reference-class-forecasting`.
 - For a causal account of one case, that is within-case territory and this library ships the skill for it: `think-process-tracing` (tier P). It does exactly the move QCA cannot at this scale - for each candidate condition, assign the evidence test *before* grading the record (hoop, smoking gun, straw-in-the-wind, doubly decisive), then weigh by diagnosticity rather than by count.
+- For a claim that one condition is *necessary* for an outcome, the library documents the Necessary Condition Analysis lens (tier C, a documented fold into this skill, not a skill of its own). Its one session-sized check: name a case that has the outcome without the condition. If one exists, the condition is not necessary. The reverse does not hold: an empty corner in a handful of loosely scored cases is not evidence of necessity. To trace why such a case turned out as it did, use `think-process-tracing`.
 
 ## Output Format
 

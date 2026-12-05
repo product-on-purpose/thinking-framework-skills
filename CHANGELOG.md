@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Changed
+
+- **Four skills carry the wording the 2026-12-04 fold decisions approved, and an unlocatable figure is dropped.** These are procedure and redirect edits only, so the routing catalog is unchanged.
+  - `think-morphological-analysis`: step 4's optional cross-impact variant now rates whether each value promotes or restricts each other value on a small signed scale. The variant says its balance reading is a reading aid, not the Cross-Impact Balance algorithm. It replaces the probabilistic wording (decision 14).
+  - `think-contradiction-resolution` gains an optional "neither?" check in step 1 for a stalled two-option choice. `think-framework-advisor` asks the same question before routing such a choice (decision 12, the tetralemma fold).
+  - `think-qualitative-comparative-analysis` names the Necessary Condition Analysis lens and its one session-sized check under "What to do instead" (decision 13).
+  - The "~10-15% of problems" figure credited to Spreafico and Russo (2018) is dropped from `think-contradiction-resolution`, its dossier and its registry row, because the paper could not be located. The tier stays P.
+
 ## [0.23.0] - 2026-11-30
 
 **Three new skills ship and are measured, the eval instrument can now split what `none` means, and the ten preliminary wave-4 fold rows are vetted (#251-#257).** The catalog grows from 56 core + 7 contested to 59 core + 7 contested, 66 skills in all. No shipped skill's governing tier changes. The registry stays at 150 evaluated methods, and the 10 rows still marked preliminary are vetted and staged, not admitted.
