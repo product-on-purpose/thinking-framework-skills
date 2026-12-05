@@ -1,6 +1,6 @@
 # Wave-4 vetting: the ten fold rows (2026-11-30)
 
-> **Status: vetted on 2026-11-29 and 2026-11-30, awaiting the maintainer's decision. Nothing is admitted yet.** The ten preliminary fold rows that wave 4 recorded on 2026-10-19 and 2026-10-20 were each vetted with the `think-research-framework` engine and then adversarially verified, by the same method as [the documentation-candidate vetting](2026-11-29-wave4-doc-vetting.md) and [the build-candidate vetting](2026-10-20-wave4-vetting.md). Every engine kept the verdict fold. Six rows were reproduced in full, four tiers moved, and one verifier disputes a fold target. The staged files sit in `frameworks/_proposed/<slug>/`, and `frameworks/registry.mjs` is unchanged.
+> **Status: vetted on 2026-11-29 and 2026-11-30, and decided by the maintainer on 2026-12-04. Nine rows are to be admitted and `structured-self-critique` is held; nothing is admitted until the admission PR merges. See [Maintainer decisions (2026-12-04)](#maintainer-decisions-2026-12-04).** The ten preliminary fold rows that wave 4 recorded on 2026-10-19 and 2026-10-20 were each vetted with the `think-research-framework` engine and then adversarially verified, by the same method as [the documentation-candidate vetting](2026-11-29-wave4-doc-vetting.md) and [the build-candidate vetting](2026-10-20-wave4-vetting.md). Every engine kept the verdict fold. Six rows were reproduced in full, four tiers moved, and one verifier disputes a fold target. The staged files sit in `frameworks/_proposed/<slug>/`, and `frameworks/registry.mjs` is unchanged.
 
 ## Outcome at a glance
 
@@ -180,6 +180,31 @@ Further decisions that verifier judgment findings raise:
 14. **Should step 4 and step 5 of `think-morphological-analysis` be reworded to the non-probabilistic wording of Cross-Impact Balance analysis?** Recommendation: yes for step 4 ("promotes or restricts, on a small signed scale"). For the balance rule, either state that the variant is a reading aid and not the algorithm, or change the step 5 survival rule. Confidence: medium.
 15. **Schedule the stale statements outside the staged folders as dated backlog items.** Recommendation: yes. The list: the four places that still say A for E-Prime; the shipped `stakeholder-lens-review` row and a line in the `think-ethical-matrix` dossier, which say a stakeholder mode exists in `parallel-perspectives-review` when it does not; section 7 of the `think-parallel-perspectives-review` dossier, which repeats the uncorrected N = 693; the earlier "no checkable source" line in the `think-morphological-analysis` dossier; the "only German-language" line in the `think-contradiction-tension-mapping` dossier and the changelog; the self-contradiction in `think-scenario-planning` between its "not failure-anchored" line and step 8; and the quotation in the `think-ethical-matrix` dossier that differs from the manuscript the verifier read. Confidence: high that these exist, medium on the priority.
 16. **Should the fold note for `targeted-experience-narratives` carry its own grade and leave the S-tier target untouched?** Recommendation: yes, and drop the unlocatable conference-abstract figures from the entry. Confidence: high.
+
+## Maintainer decisions (2026-12-04)
+
+The maintainer answered all sixteen decisions on 2026-12-04, taking the recommendation on each. The items above keep their original text, as the record of what was on the table.
+
+| Decision | Choice | Follow-up |
+|---|---|---|
+| 1. `tetralemma`, A to C | Admit | The admission PR |
+| 2. `e-prime-translation`, A to C | Admit | The admission PR |
+| 3. `targeted-experience-narratives`, M to C | Admit | The admission PR, with decision 16 |
+| 4. `distanced-self-reflection`, M to P | Admit | The admission PR |
+| 5. `structured-self-critique` target | **Hold** as preliminary | Read Heuer and Pherson, 2nd edition, pp. 245-249, then decide the target. Tracked under B4 in [the backlog](../backlog.md) |
+| 6. `linear-sequential-unmasking` | Admit | The admission PR |
+| 7. `moral-foundations-deliberation` | Admit | The admission PR |
+| 8. `robust-decision-making` | Admit, after rewording the tier reason around Popper (2019) | The admission PR |
+| 9. `necessary-condition-analysis` | Admit, with the decisive reason restated | The admission PR |
+| 10. `cross-impact-analysis` | Admit, together with decision 14 | The admission PR |
+| 11. Popper (2019) and the RDM grade | Keep C | None needed until the full text is read |
+| 12. The "neither?" question | Add it to step 1 of `think-contradiction-resolution` and to the advisor's routing | The admission PR, or a follow-up skill PR |
+| 13. QCA skill scope | Documentation only; name the NCA lens in the QCA skill's redirect | The admission PR |
+| 14. Steps 4 and 5 of `think-morphological-analysis` | Reword step 4 to "promotes or restricts, on a small signed scale", and call the balance reading a reading aid, not the algorithm | The admission PR |
+| 15. Stale statements outside the staged folders | Schedule each as a dated backlog item | Done 2026-12-04, in [the backlog](../backlog.md) small items |
+| 16. The `targeted-experience-narratives` fold note | Its own grade; the S-tier target is untouched; drop the unlocatable conference-abstract figures | The admission PR |
+
+Decisions 12 and 14 change procedure steps in shipped skills. The routing catalog reads only a skill's description, its "When NOT to Use" section and its eval cases (`scripts/gen-recommendable.mjs`), so procedure edits leave the routing corpora unchanged, while the affected skills' output evals may move. Decision 13's redirect line moves the routing corpus only if it lands in "When NOT to Use".
 
 ## What this vetting does not establish
 
