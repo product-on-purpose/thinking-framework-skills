@@ -1,7 +1,7 @@
 # The `none` split, committed and rescored on the 2026-11-30 routes
 
 **Date:** 2026-12-04.
-**Instrument:** no routing run. The saved router answers of the two 2026-11-30 routing runs, scored again by `scoreTrigger` under the committed `scripts/eval/none-split.json` (sha `41890bc3c56a`).
+**Instrument:** no routing run. The saved router answers of the two 2026-11-30 routing runs, scored again by `scoreTrigger` under the committed `scripts/eval/none-split.json` (sha `0775c0e45023`).
 **Status:** recorded. This is a rescore, not a measurement. The committed scorecards [`2026-11-30-trigger-eval`](../eval-results/2026-11-30-trigger-eval.md) and [`2026-11-30-skill-selection-trigger-eval`](../eval-results/2026-11-30-skill-selection-trigger-eval.md) are left as they were.
 
 The maintainer decided on 2026-12-04 (decision 17 of the 2026-12-04 walk, recorded under B5 in [the backlog](../backlog.md)) to add a third reading to the split and to commit all 224 entries. This record says what was committed, how it scores on the routes that prompted it, and why those figures are not a baseline.
@@ -16,7 +16,7 @@ The file classifies each anti case whose key reads `expected: "none"`, keyed on 
 | `category` | The bullet names a category, so a pick from `accept` is right. | 75 |
 | `either` (decline or category) | Declining is right, and a pick from `accept` is also right. | 21 |
 
-The draft came from the 2026-11-30 session and was written from the bullet text. It held 139 no-tool and 85 category entries, and it flagged 21 as ambiguous. As decided, the 21 flagged entries take `either`. Each keeps the accept list the draft gave it. Where the draft gave none, the list comes from the slugs its ambiguity note names. One flagged entry (a `concept-mapping` case) had neither, and its accept list, `brainwriting`, comes from the independent review described below, because an `either` entry needs at least one slug.
+The draft came from the 2026-11-30 session and was written from the bullet text. It held 139 no-tool and 85 category entries, and it flagged 21 as ambiguous. As decided, the 21 flagged entries take `either`. Ten of them keep the accept list the draft gave them. The other 11 were no-tool in the draft, so the draft gave them no accept list, and those lists are not the maintainer's. For ten of the 11, the list is the slugs the entry's ambiguity note names. Each of the ten was checked by hand against its note: every slug is a candidate the note offers as a right answer, and none is a negated or passing mention. The eleventh, a `concept-mapping` case whose note names no slug, takes `brainwriting` from the independent review described below, because an `either` entry needs at least one slug.
 
 The extraction applies all 224 entries in the roster corpus. In the frameworks corpus it applies 216, and 8 are out of scope because their skills are not in that corpus. No entry is unmatched and no accept slug is dropped.
 
@@ -64,6 +64,7 @@ The no-tool reading was never missed: the routers declined all 250 such cases ac
 
 - **Most category misses are declines.** In the framework run, 12 of the 13 category misses are declines, and 6 of those are short brainstorming requests such as "Brainstorm catchy names for our free tier." In the skill-selection run, 15 of the 21 are declines. A router that answers such a request directly, without a tool, is defensible, so some of these entries may belong on `either`. That is a classification question for the maintainer, not a router defect.
 - **The other category misses picked a nearby tool.** Examples are `issue-tree` or `framework-advisor` for "Should we enter the European market?", and in the roster corpus a command (`command:idea-quality-audit`, `command:stress-test-decision`) where the key accepts single skills.
+- **No command alias hides a false fire.** A route to `command:<the case's own skill>` would score as an ordinary miss rather than a false fire (see the backlog's scorer edge cases). The saved selection run has 4 command picks among 834 routes, and none is an own-skill pick on an anti case, so its 419/420 and its single false fire stand.
 - **One either miss is the selection run's single false fire.** On `c544` the router picked the case's own skill, `pairwise-comparison`. That case was already counted as a false fire, and it now also appears in the either miss list.
 
 ## Why these figures are not a baseline

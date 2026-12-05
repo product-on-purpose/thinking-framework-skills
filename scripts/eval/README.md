@@ -227,7 +227,7 @@ The skill-selection run is a new baseline, and its misses are these.
 
 - **Three trigger misses.** The front-door advisor case ("Should we launch a free tier? I'm nervous we're committing...") went to `command:stress-test-decision`, as in every earlier selection run. A problem-restatement case ("My CEO wants us to build a mobile app for customer support...") went to `abstraction-laddering`. A draft-blind-verification case ("You wrote this explainer on how three well-known standards bodies work...") went to none, although the same prompt hit in the framework run. The second is a possible description question for the maintainer, not a loop step, because a description edit moves both routing corpora.
 - **The recurring false fire.** `think-pairwise-comparison` took "I have twenty candidates to rank by forced pairwise comparison." It is the seventh selection run with this false fire.
-- **Two unrouted ids.** `c820` and `c821`, both anti cases of what-would-have-to-be-true, came back from two different routers with no route. The scorer counts an unrouted anti case as no fire, so the figure of 421 of 422 includes them, and 419 of 420 is the figure on routed cases.
+- **Two unrouted ids.** `c820` and `c821`, both anti cases of what-would-have-to-be-true, came back from two different routers with no route. The scorer then counted an unrouted anti case as no fire, so the figure of 421 of 422 includes them, and 419 of 420 is the figure on routed cases. Since 2026-12-04 the scorer leaves unrouted cases out of every figure.
 
 ### Output misses (from the 2026-11-30 output run)
 
