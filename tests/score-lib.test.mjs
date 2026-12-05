@@ -355,3 +355,35 @@ test('scoreTrigger: with nothing unrouted there is no unrouted line and no unrou
   assert.ok(!('unroutedIds' in json.totals));
   assert.doesNotMatch(md, /excluded from every figure/);
 });
+
+test('scoreTrigger: a skill whose every case is unrouted is not reported as measured', () => {
+  const cases = [
+    { id: 'c1', prompt: 't1', expected: 'woop', type: 'trigger', source: 'woop' },
+    { id: 'c2', prompt: 'a1', expected: 'none', type: 'anti', source: 'premortem' },
+  ];
+  const { md, json } = scoreTrigger(cases, { routes: [{ id: 'c1', top1: 'woop', top3: ['woop'] }] });
+  assert.deepEqual(Object.keys(json.perSkill), ['woop'], 'premortem has no routed case, so it has no row');
+  assert.match(md, /across 1 skills\./);
+  assert.deepEqual(json.totals.unroutedIds, ['c2']);
+});
+
+test('scoreTrigger: a route with an empty or missing top1 is unrouted, not a no-fire', () => {
+  const cases = [
+    { id: 'c1', prompt: 'a1', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'either', noneAccept: ['woop'] },
+    { id: 'c2', prompt: 'a2', expected: 'none', type: 'anti', source: 'premortem' },
+    { id: 'c3', prompt: 'a3', expected: 'none', type: 'anti', source: 'premortem' },
+  ];
+  const routes = [{ id: 'c1', top1: '', top3: [] }, { id: 'c2', top3: [] }, { id: 'c3', top1: 'none', top3: [] }];
+  const t = scoreTrigger(cases, { routes }).json.totals;
+  assert.deepEqual(t.unroutedIds, ['c1', 'c2']);
+  assert.deepEqual([t.anti, t.antiNoFire], [1, 1]);
+  assert.ok(!('noneEither' in t), 'the empty answer is not scored as an either miss');
+});
+
+test('scoreTrigger: an own-skill pick on an either case is both a false fire and an either miss', () => {
+  const cases = [{ id: 'c1', prompt: 'a1', expected: 'none', type: 'anti', source: 'premortem', noneMeaning: 'either', noneAccept: ['woop'] }];
+  const { json } = scoreTrigger(cases, { routes: [{ id: 'c1', top1: 'premortem', top3: [] }] });
+  assert.equal(json.totals.falseFires, 1);
+  assert.equal(json.totals.antiNoFire, 0);
+  assert.deepEqual(json.perSkill.premortem.noneEitherMiss.map((m) => [m.id, m.got]), [['c1', 'premortem']]);
+});

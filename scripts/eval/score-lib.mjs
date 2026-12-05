@@ -67,13 +67,16 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
   const isSplit = (c) => c.noneMeaning === 'no-tool' || ((c.noneMeaning === 'category' || c.noneMeaning === 'either') && Array.isArray(c.noneAccept) && c.noneAccept.length > 0);
   for (const c of scored) {
     const r = byId.get(c.id);
-    const top1 = r ? r.top1 : undefined;
-    const top3 = (r && r.top3) || [];
-    const p = ensure(c.source);
     // A case with no route counts in no figure and no denominator: with nothing routed, an anti case
-    // would otherwise score a correct no-fire (top1 undefined is not its source). It is counted and
-    // listed so the exclusion is visible. The 2026-11-30 selection figure read 421/422 on that rule.
-    if (!r) { unrouted++; unroutedIds.push(c.id); continue; }
+    // would otherwise score a correct no-fire (top1 undefined is not its source). A row whose top1 is
+    // missing or empty is no answer either, so it is unrouted too. The case is counted and listed so
+    // the exclusion is visible. The 2026-11-30 selection figure read 421/422 on the old rule.
+    // The skill's row is created only after this check, so a skill whose every case is unrouted is
+    // not reported as measured.
+    if (!r || typeof r.top1 !== 'string' || r.top1 === '') { unrouted++; unroutedIds.push(c.id); continue; }
+    const top1 = r.top1;
+    const top3 = r.top3 || [];
+    const p = ensure(c.source);
     if (c.type === 'trigger') {
       p.trig++;
       if (top1 === c.expected) p.trigHit++;

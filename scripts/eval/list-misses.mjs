@@ -29,6 +29,11 @@ export function listMisses(card) {
   for (const [skill, p] of Object.entries(card?.perSkill || {}).sort(([a], [b]) => a.localeCompare(b))) {
     for (const f of p.fire || []) rows.push({ skill, kind: 'false-fire', want: 'not ' + skill, got: f.got, text: f.prompt });
     for (const m of p.miss || []) rows.push({ skill, kind: m.kind, want: m.want, got: m.got, text: m.prompt });
+    // Misses on cases the none split classifies (scripts/eval/none-split.json). The lists exist only
+    // on a classified scorecard, so an unclassified one prints the same rows as before.
+    for (const m of p.noneNoToolMiss || []) rows.push({ skill, kind: 'none-no-tool', want: 'none', got: m.got, text: m.prompt });
+    for (const m of p.noneCategoryMiss || []) rows.push({ skill, kind: 'none-category', want: m.want, got: m.got, text: m.prompt });
+    for (const m of p.noneEitherMiss || []) rows.push({ skill, kind: 'none-either', want: m.want, got: m.got, text: m.prompt });
     for (const check of p.fails || []) rows.push({ skill, kind: 'output-check', want: null, got: null, text: check });
   }
   return rows;

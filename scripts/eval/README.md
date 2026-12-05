@@ -88,7 +88,7 @@ Classifying the bullets is the maintainer's decision. It is not a step of the cl
 
 To try a draft classification, keep it in gitignored `_local/` and pass it with `--none-split <path>`. `--no-none-split` ignores the file. The extraction's `summary` gains a `noneSplit` object (`applied`, `unmatched`, `dropped`, `outOfScope`, `sha`) only when the file has at least one entry, and `finalize.mjs`, `score-selection.mjs` and `score.mjs` record `sha` and `path` as `provenance.noneSplitSha` and `provenance.noneSplitPath` when a case is classified. The scorecard names the path. It calls the split the maintainer's classification only for the committed `scripts/eval/none-split.json`. For any other path it says "classified in <path> (not the committed file)". While a split applies, the other-tool list is headed "Unclassified", because it covers only the cases the split left alone.
 
-A case with no route in the routed file counts in no figure and no denominator: not trigger top1 or top3, not anti no-fire, not right-alternative, not the none counts and not any split bucket. Before 2026-12-04 an unrouted anti case scored a correct no-fire, which put the 2026-11-30 selection figure at 421/422 when it was 419/420 on routed cases. The case is still counted in `Unrouted: N`, and when N is above zero the scorecard names the excluded ids on the line after the Cases line and the json records them as `totals.unroutedIds`. With nothing unrouted the output is unchanged.
+A case with no route in the routed file, or whose route has a missing or empty `top1`, counts in no figure and no denominator: not trigger top1 or top3, not anti no-fire, not right-alternative, not the none counts and not any split bucket. Before 2026-12-04 an unrouted anti case scored a correct no-fire, which put the 2026-11-30 selection figure at 421/422 when it was 419/420 on routed cases. The case is still counted in `Unrouted: N`, and when N is above zero the scorecard names the excluded ids on the line after the Cases line and the json records them as `totals.unroutedIds`. With nothing unrouted the output is unchanged. A skill whose every case is unrouted gets no row, so it is not reported as measured.
 
 With an empty `entries` list, the extraction's output and every scorecard are byte-identical to what they were before the split existed. `tests/none-split-file.test.mjs` runs the real file through the extraction, so a stale entry fails the test suite as well.
 
@@ -172,6 +172,8 @@ The output eval measures **artifact quality**: run each skill and check whether 
 The eval found routing seams for months, and nothing turned them into a decision. So the last step of every run is a miss review:
 
     node scripts/eval/list-misses.mjs docs/internal/eval-results/<date>-trigger-eval.json docs/internal/eval-results/<date>-output-eval.json
+
+On a scorecard scored with the `none` split, it also prints the classified misses, as `none-no-tool`, `none-category` and `none-either` rows. A classified miss is first a question about the classification, which is the maintainer's, before it is a question about a skill boundary.
 
 Every row it prints ends in exactly one of two places.
 

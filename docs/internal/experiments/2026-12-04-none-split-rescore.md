@@ -1,7 +1,7 @@
 # The `none` split, committed and rescored on the 2026-11-30 routes
 
 **Date:** 2026-12-04.
-**Instrument:** no routing run. The saved router answers of the two 2026-11-30 routing runs, scored again by `scoreTrigger` under the committed `scripts/eval/none-split.json` (sha `e98c6d701bb9`).
+**Instrument:** no routing run. The saved router answers of the two 2026-11-30 routing runs, scored again by `scoreTrigger` under the committed `scripts/eval/none-split.json` (sha `41890bc3c56a`).
 **Status:** recorded. This is a rescore, not a measurement. The committed scorecards [`2026-11-30-trigger-eval`](../eval-results/2026-11-30-trigger-eval.md) and [`2026-11-30-skill-selection-trigger-eval`](../eval-results/2026-11-30-skill-selection-trigger-eval.md) are left as they were.
 
 The maintainer decided on 2026-12-04 (decision 17 of the 2026-12-04 walk, recorded under B5 in [the backlog](../backlog.md)) to add a third reading to the split and to commit all 224 entries. This record says what was committed, how it scores on the routes that prompted it, and why those figures are not a baseline.
