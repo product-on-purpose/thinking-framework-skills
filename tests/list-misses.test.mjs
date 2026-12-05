@@ -28,3 +28,22 @@ test('an output scorecard yields one row per failed check', () => {
 test('a clean scorecard yields nothing', () => {
   assert.deepEqual(listMisses({ perSkill: { woop: { fire: [], miss: [], fails: [] } } }), []);
 });
+
+test('a classified scorecard also yields the none-split misses (no-tool, category, either)', () => {
+  const rows = listMisses({
+    generated: 'TRIGGER eval',
+    perSkill: {
+      'causal-loop-diagrams': {
+        fire: [], miss: [],
+        noneNoToolMiss: [{ id: 'c1', got: 'woop', prompt: 'Say hi.' }],
+        noneCategoryMiss: [{ id: 'c2', want: 'brainwriting or scamper', got: 'none', prompt: 'Brainstorm names.' }],
+        noneEitherMiss: [{ id: 'c3', want: 'none or theory-of-constraints', got: 'iceberg-model', prompt: 'Where is the highest-leverage place to intervene?' }],
+      },
+    },
+  });
+  assert.deepEqual(rows.map((r) => `${r.kind}:${r.want}:${r.got}`), [
+    'none-no-tool:none:woop',
+    'none-category:brainwriting or scamper:none',
+    'none-either:none or theory-of-constraints:iceberg-model',
+  ]);
+});

@@ -61,33 +61,38 @@ An anti case scores against the first `think-<slug>` named after its prompt. Whe
 
 ## The `none` split (a separate answer-key file)
 
-`expected: "none"` in the key means one thing mechanically: the bullet names no `think-<slug>`. It has two meanings in practice, and the scorer cannot tell them apart. In the first, no tool fits and the router should decline. In the second, the bullet names a category such as "(decision)" or "(risk over time)", so some other tool is a right answer. The key also cannot name a command (roster kind `command:<slug>`) as the right answer. Until the maintainer classifies a case, the scorer only lists other-tool picks on these cases and scores neither outcome.
+`expected: "none"` in the key means one thing mechanically: the bullet names no `think-<slug>`. It has three meanings in practice, and the scorer cannot tell them apart. In the first, no tool fits and the router should decline. In the second, the bullet names a category such as "(decision)" or "(risk over time)", so some other tool is a right answer. In the third, declining is right and picking a tool in the category is also right (called "decline or category", `either` in the file). The key also cannot name a command (roster kind `command:<slug>`) as the right answer. Until the maintainer classifies a case, the scorer only lists other-tool picks on these cases and scores neither outcome.
 
 The classification lives in `scripts/eval/none-split.json`, not in the bullets. `scripts/gen-recommendable.mjs` copies every "Should NOT trigger" bullet verbatim into `skills/think-framework-advisor/references/recommendable.json` as `anti_triggers`, which is the router corpus. Editing a bullet would therefore change what the routers read, and a rescore would no longer be a rescore. A file outside `skills/` leaves the corpus untouched.
 
 The file holds an `about` sentence and an `entries` list. Each entry has this shape:
 
     { "skill": "<bare slug>", "prompt": "<the exact quoted prompt of the bullet>",
-      "meaning": "no-tool" | "category",
-      "accept": ["<slug>" | "command:<slug>"],   // required and non-empty for category, forbidden for no-tool
+      "meaning": "no-tool" | "category" | "either",
+      "accept": ["<slug>" | "command:<slug>"],   // required and non-empty for category and either, forbidden for no-tool
       "decided": "YYYY-MM-DD", "note": "<optional>" }
 
 How each meaning is scored, on an anti case whose key is `none`:
 
 - **no-tool**: a hit when the router's top1 is `none`. Any other pick is listed as a miss.
 - **category**: a hit when top1 is one of the `accept` slugs that exist in the run's corpus. A command slug exists only in the `--roster` corpus, so `extract-cases.mjs` keeps it there and drops it from the frameworks corpus. A category entry with no accept slug left in a corpus leaves that case unclassified in that corpus.
+- **either** (decline or category): a hit when top1 is `none` or one of the `accept` slugs that exist in the run's corpus. It is scored in its own bucket and never merged into the no-tool or category figures. The validation, the own-skill rule, the corpus rule and the named-redirect rule are the same as for category. The scorecard adds its sentence and its `(either)` misses only when at least one either case exists.
 
-The trigger accuracy, anti no-false-fire and right-alternative figures never change. The scorecard adds one bullet with both figures, a section listing the misses, and per-skill counters. A classified case leaves the "Other-tool picks" list, because it is scored now, so that count falls by design.
+The trigger accuracy, anti no-false-fire and right-alternative figures never change. The scorecard adds one bullet with the figures for each reading, a section listing the misses, and per-skill counters. A classified case leaves the "Other-tool picks" list, because it is scored now, so that count falls by design.
 
 Three rules keep an entry honest. The `prompt` must equal the trimmed text inside the bullet's first pair of quotes, exactly. An entry's `skill` must be a real skill with an `eval/cases.md`, so a mistyped or deleted skill is an error in every extraction, while a real skill that this extraction left out is only counted as `outOfScope`. A category entry may not list its own authoring skill, bare or as a command, because that would score a false fire as a hit.
 
 When a bullet names a `think-<slug>` that is missing from the corpus, the key resolves it to `none`. The main case is a command such as `think-stress-test-decision`, which exists only as `command:stress-test-decision` in the roster. Such a bullet has a named redirect, and a `no-tool` entry for it is an error. A `category` entry for it is allowed only if `accept` includes the named redirect, as `<slug>` or `command:<slug>`. This is how the key can name a command as the right answer. Two anti bullets of one skill with the same prompt are also an error, because an entry could not say which one it classifies.
 
-Classifying the bullets is the maintainer's decision. It is not a step of the close-the-loop procedure, and an agent must not add an entry on its own. Entries key on the skill plus the exact prompt, never on a case id, because ids are positional (`c393` became `c719` when skills were added). An entry that matches no case, or whose bullet names a `think-<slug>`, is stale: `extract-cases.mjs` prints it to stderr and exits non-zero, so a reworded bullet cannot leave a classification silently unscored. An entry for a skill outside the current extraction is counted as `outOfScope` and ignored.
+Classifying the bullets is the maintainer's decision. It is not a step of the close-the-loop procedure, and an agent may not add or change an entry without the maintainer's approval. Entries key on the skill plus the exact prompt, never on a case id, because ids are positional (`c393` became `c719` when skills were added). An entry that matches no case, or whose bullet names a `think-<slug>`, is stale: `extract-cases.mjs` prints it to stderr and exits non-zero, so a reworded bullet cannot leave a classification silently unscored. An entry for a skill outside the current extraction is counted as `outOfScope` and ignored.
 
 To try a draft classification, keep it in gitignored `_local/` and pass it with `--none-split <path>`. `--no-none-split` ignores the file. The extraction's `summary` gains a `noneSplit` object (`applied`, `unmatched`, `dropped`, `outOfScope`, `sha`) only when the file has at least one entry, and `finalize.mjs`, `score-selection.mjs` and `score.mjs` record `sha` and `path` as `provenance.noneSplitSha` and `provenance.noneSplitPath` when a case is classified. The scorecard names the path. It calls the split the maintainer's classification only for the committed `scripts/eval/none-split.json`. For any other path it says "classified in <path> (not the committed file)". While a split applies, the other-tool list is headed "Unclassified", because it covers only the cases the split left alone.
 
+A case with no route in the routed file, or whose route has a missing or empty `top1`, counts in no figure and no denominator: not trigger top1 or top3, not anti no-fire, not right-alternative, not the none counts and not any split bucket. Before 2026-12-04 an unrouted anti case scored a correct no-fire, which put the 2026-11-30 selection figure at 421/422 when it was 419/420 on routed cases. The case is still counted in `Unrouted: N`, and when N is above zero the scorecard names the excluded ids on the line after the Cases line and the json records them as `totals.unroutedIds`. With nothing unrouted the output is unchanged. A skill whose every case is unrouted gets no row, so it is not reported as measured.
+
 With an empty `entries` list, the extraction's output and every scorecard are byte-identical to what they were before the split existed. `tests/none-split-file.test.mjs` runs the real file through the extraction, so a stale entry fails the test suite as well.
+
+Since 2026-12-04 the committed file holds all 224 entries: 128 no-tool, 75 category and 21 either. Any routing run scored from now on is therefore a classified run, and its scorecard carries the split's sha. [The rescore record](../../docs/internal/experiments/2026-12-04-none-split-rescore.md) gives the first reading of this key, on the 2026-11-30 routes. That reading is open-book, because the third reading was proposed after those routes had been read. The first clean figures under this key come from the next routing run. Compare classified figures only between runs scored on the same key, which means the same `noneSplitSha`.
 
 ## The skill-selection eval (a different question, a different corpus)
 
@@ -168,6 +173,8 @@ The eval found routing seams for months, and nothing turned them into a decision
 
     node scripts/eval/list-misses.mjs docs/internal/eval-results/<date>-trigger-eval.json docs/internal/eval-results/<date>-output-eval.json
 
+On a scorecard scored with the `none` split, it also prints the classified misses, as `none-no-tool`, `none-category` and `none-either` rows. A classified miss is first a question about the classification, which is the maintainer's, before it is a question about a skill boundary.
+
 Every row it prints ends in exactly one of two places.
 
 1. **A write-back to the skill's documented boundary.** Add a line to the "When NOT to Use" section of the skill that grabbed or missed, naming the right sibling by its slug. That section feeds `not_use` and `overlaps` in `recommendable.json`. Describe the general near-miss shape, never the eval prompt.
@@ -220,7 +227,7 @@ The skill-selection run is a new baseline, and its misses are these.
 
 - **Three trigger misses.** The front-door advisor case ("Should we launch a free tier? I'm nervous we're committing...") went to `command:stress-test-decision`, as in every earlier selection run. A problem-restatement case ("My CEO wants us to build a mobile app for customer support...") went to `abstraction-laddering`. A draft-blind-verification case ("You wrote this explainer on how three well-known standards bodies work...") went to none, although the same prompt hit in the framework run. The second is a possible description question for the maintainer, not a loop step, because a description edit moves both routing corpora.
 - **The recurring false fire.** `think-pairwise-comparison` took "I have twenty candidates to rank by forced pairwise comparison." It is the seventh selection run with this false fire.
-- **Two unrouted ids.** `c820` and `c821`, both anti cases of what-would-have-to-be-true, came back from two different routers with no route. The scorer counts an unrouted anti case as no fire, so the figure of 421 of 422 includes them, and 419 of 420 is the figure on routed cases.
+- **Two unrouted ids.** `c820` and `c821`, both anti cases of what-would-have-to-be-true, came back from two different routers with no route. The scorer then counted an unrouted anti case as no fire, so the figure of 421 of 422 includes them, and 419 of 420 is the figure on routed cases. Since 2026-12-04 the scorer leaves unrouted cases out of every figure.
 
 ### Output misses (from the 2026-11-30 output run)
 

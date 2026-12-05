@@ -5,7 +5,8 @@
 //               owned file that says what `expected: "none"` means for a given anti case.
 // what-it-does: validateNoneSplit checks the file's shape and throws on a malformed entry.
 //               applyNoneSplit finds each entry's anti case by skill plus exact prompt and
-//               returns annotated copies (`noneMeaning`, and `noneAccept` for a category).
+//               returns annotated copies (`noneMeaning`, and `noneAccept` for a category or an
+//               either entry; either means declining and picking an accepted tool are both right).
 // why:          `none` in the key has two meanings the scorer cannot tell apart: "no tool fits,
 //               the router should decline" and "the bullet names a category, so some other tool
 //               is right". The split cannot live in the cases.md bullets, because
@@ -18,7 +19,8 @@
 // case id, because ids are positional and shift whenever a skill is added.
 // =============================================================================
 
-export const MEANINGS = ['no-tool', 'category'];
+// `either` (decline or category): declining is right AND picking a tool in `accept` is right.
+export const MEANINGS = ['no-tool', 'category', 'either'];
 
 const SLUG_RE = /^(command:)?[a-z0-9]+(-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -51,8 +53,8 @@ export function validateNoneSplit(doc, inventory) {
     if (inventory && !inventory.has(e.skill)) throw new Error(`${where}.skill "${e.skill}" is not a skill with an eval/cases.md (mistyped or deleted?)`);
     if (typeof e.prompt !== 'string' || !e.prompt.trim()) throw new Error(`${where}.prompt must be a non-empty string`);
     if (!MEANINGS.includes(e.meaning)) throw new Error(`${where}.meaning must be one of ${MEANINGS.join(', ')} (got ${JSON.stringify(e.meaning)})`);
-    if (e.meaning === 'category') {
-      if (!Array.isArray(e.accept) || e.accept.length === 0) throw new Error(`${where}.accept is required and non-empty for meaning "category"`);
+    if (e.meaning === 'category' || e.meaning === 'either') {
+      if (!Array.isArray(e.accept) || e.accept.length === 0) throw new Error(`${where}.accept is required and non-empty for meaning "${e.meaning}"`);
       for (const a of e.accept) {
         if (!goodSlug(a)) throw new Error(`${where}.accept has a bad slug ${JSON.stringify(a)} (use a bare slug or "command:<slug>", no think- prefix)`);
         if (bare(a) === e.skill) throw new Error(`${where}.accept lists the case's own skill "${a}", which would score a false fire as a hit`);
@@ -113,7 +115,7 @@ export function applyNoneSplit(cases, doc, corpus, { named, inventory } = {}) {
     const lost = e.accept.filter((s) => !inCorpus(s));
     if (lost.length) dropped.push({ entry: e, slugs: lost, reason: kept.length ? 'accept slug not in this corpus' : 'no accept slug exists in this corpus; case left un-annotated' });
     if (!kept.length) continue;
-    c.noneMeaning = 'category';
+    c.noneMeaning = e.meaning;
     c.noneAccept = kept;
     applied.push(e);
   }
