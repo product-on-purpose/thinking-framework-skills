@@ -40,6 +40,19 @@ Of the other 16 proposals, 5 match the committed entries exactly (n48, n75, n106
 
 Two of these would change the rescore below: n45 and n189 would each turn a current miss into a hit (`c345` and `c166` for n45, `c508` and `c713` for n189).
 
+## Maintainer decisions on the review (2026-12-05)
+
+The maintainer accepted seven of the nine proposals: n26, n45, n173, n177, n179, n189 and n207. The proposal for n12 is rejected, and n183 is still open. For n207, the deciding fact was that `reflective-equilibrium` carries `recommendation-policy: explicit_request_only`, so it is not a right answer for a prompt that does not name it. The changed entries carry `decided: 2026-12-05`.
+
+The file now holds 128 no-tool, 74 category and 22 either entries, with sha `6ef733bfb7a2`. Rescored on the same saved routes:
+
+| 2026-11-30 run | No-tool: declined | Category: accepted pick | Either: declined or accepted pick |
+|---|---|---|---|
+| Framework trigger eval | 122/122 | 61/73 | 21/21 |
+| Skill-selection eval | 128/128 | 52/72 | 21/22 |
+
+Only n45 and n189 move a figure on these routes. Each turns one miss into a hit in each run, and n189 also moves its case from the category bucket to the either bucket. The other five changes narrow or widen an accept list without changing any outcome here; they matter for later runs. The same open-book caveat applies, and the figures in the next section are the 2026-12-04 key's.
+
 ## The scorer changes
 
 Two scorer changes land with the entries.

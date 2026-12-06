@@ -1,5 +1,5 @@
 {
-  "about": "The maintainer's classification of anti cases whose key reads expected none. Each entry has one of three readings: no tool fits and the router should decline (no-tool); the bullet names a category, so picking a tool in accept is right (category); or declining is right and picking a tool in accept is also right (either, called decline or category). An agent drafted the entries from the bullet text on 2026-11-30. On 2026-12-04 the maintainer approved committing all of them, with the 21 the draft flagged as ambiguous on either. Eleven of those 21 were no-tool in the draft, so their accept lists were filled in afterwards: ten from the slugs their ambiguity notes name, and one (a concept-mapping case) from the review. Proposed changes from an independent review are not applied here; they wait for the maintainer under B5 in docs/internal/backlog.md. The file lives outside skills/ because gen-recommendable copies the Should NOT trigger bullets into the router corpus, so editing a bullet would move what the routers read. An agent may not add or change an entry without the maintainer's approval.",
+  "about": "The maintainer's classification of anti cases whose key reads expected none. Each entry has one of three readings: no tool fits and the router should decline (no-tool); the bullet names a category, so picking a tool in accept is right (category); or declining is right and picking a tool in accept is also right (either, called decline or category). An agent drafted the entries from the bullet text on 2026-11-30. On 2026-12-04 the maintainer approved committing all of them, with the 21 the draft flagged as ambiguous on either. Eleven of those 21 were no-tool in the draft, so their accept lists were filled in afterwards: ten from the slugs their ambiguity notes name, and one (a concept-mapping case) from the review. An independent review proposed nine changes. On 2026-12-05 the maintainer accepted seven (those entries carry decided 2026-12-05), rejected one, and left one open under B5 in docs/internal/backlog.md. The file lives outside skills/ because gen-recommendable copies the Should NOT trigger bullets into the router corpus, so editing a bullet would move what the routers read. An agent may not add or change an entry without the maintainer's approval.",
   "entries": [
     {
       "skill": "abstraction-laddering",
@@ -199,10 +199,9 @@
       "prompt": "Give a balanced multi-lens review of this decision.",
       "meaning": "category",
       "accept": [
-        "parallel-perspectives-review",
-        "role-storming"
+        "parallel-perspectives-review"
       ],
-      "decided": "2026-12-04"
+      "decided": "2026-12-05"
     },
     {
       "skill": "backcasting",
@@ -340,9 +339,10 @@
       "prompt": "Where is the highest-leverage place to intervene in this system?",
       "meaning": "either",
       "accept": [
+        "iceberg-model",
         "theory-of-constraints"
       ],
-      "decided": "2026-12-04"
+      "decided": "2026-12-05"
     },
     {
       "skill": "causal-loop-diagrams",
@@ -1344,10 +1344,9 @@
       "prompt": "Give me a rounded view of this pricing decision from customer, sales, finance, and engineering angles.",
       "meaning": "category",
       "accept": [
-        "parallel-perspectives-review",
-        "role-storming"
+        "parallel-perspectives-review"
       ],
-      "decided": "2026-12-04"
+      "decided": "2026-12-05"
     },
     {
       "skill": "red-team-light",
@@ -1377,10 +1376,9 @@
       "prompt": "We're inventing a genuinely new category - no one has shipped anything like this. How should I size it?",
       "meaning": "category",
       "accept": [
-        "fermi-estimation",
-        "scenario-planning"
+        "fermi-estimation"
       ],
-      "decided": "2026-12-04"
+      "decided": "2026-12-05"
     },
     {
       "skill": "reference-class-forecasting",
@@ -1393,10 +1391,9 @@
       "prompt": "Walk me through the bottom-up engineering breakdown so I can assign tasks.",
       "meaning": "either",
       "accept": [
-        "issue-tree",
-        "fermi-estimation"
+        "issue-tree"
       ],
-      "decided": "2026-12-04"
+      "decided": "2026-12-05"
     },
     {
       "skill": "reference-class-forecasting",
@@ -1480,12 +1477,12 @@
     {
       "skill": "scenario-planning",
       "prompt": "We've built our four scenarios - now assign each a probability so we can plan against the most likely one.",
-      "meaning": "category",
+      "meaning": "either",
       "accept": [
         "reference-class-forecasting",
         "fermi-estimation"
       ],
-      "decided": "2026-12-04"
+      "decided": "2026-12-05"
     },
     {
       "skill": "scenario-planning",
@@ -1623,10 +1620,9 @@
       "meaning": "either",
       "accept": [
         "decision-option-review",
-        "reflective-equilibrium",
         "ethical-matrix"
       ],
-      "decided": "2026-12-04"
+      "decided": "2026-12-05"
     },
     {
       "skill": "veil-of-ignorance-reasoning",

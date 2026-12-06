@@ -92,7 +92,7 @@ A case with no route in the routed file, or whose route has a missing or empty `
 
 With an empty `entries` list, the extraction's output and every scorecard are byte-identical to what they were before the split existed. `tests/none-split-file.test.mjs` runs the real file through the extraction, so a stale entry fails the test suite as well.
 
-Since 2026-12-04 the committed file holds all 224 entries: 128 no-tool, 75 category and 21 either. Any routing run scored from now on is therefore a classified run, and its scorecard carries the split's sha. [The rescore record](../../docs/internal/experiments/2026-12-04-none-split-rescore.md) gives the first reading of this key, on the 2026-11-30 routes. That reading is open-book, because the third reading was proposed after those routes had been read. The first clean figures under this key come from the next routing run. Compare classified figures only between runs scored on the same key, which means the same `noneSplitSha`.
+Since 2026-12-04 the committed file holds all 224 entries. After the maintainer's 2026-12-05 decisions on the independent review, they are 128 no-tool, 74 category and 22 either. Any routing run scored from now on is therefore a classified run, and its scorecard carries the split's sha. [The rescore record](../../docs/internal/experiments/2026-12-04-none-split-rescore.md) gives the first reading of this key, on the 2026-11-30 routes. That reading is open-book, because the third reading was proposed after those routes had been read. The first clean figures under this key come from the next routing run. Compare classified figures only between runs scored on the same key, which means the same `noneSplitSha`.
 
 ## The skill-selection eval (a different question, a different corpus)
 
