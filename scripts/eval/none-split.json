@@ -1,5 +1,5 @@
 {
-  "about": "The maintainer's classification of anti cases whose key reads expected none. Each entry has one of three readings: no tool fits and the router should decline (no-tool); the bullet names a category, so picking a tool in accept is right (category); or declining is right and picking a tool in accept is also right (either, called decline or category). An agent drafted the entries from the bullet text on 2026-11-30. On 2026-12-04 the maintainer approved committing all of them, with the 21 the draft flagged as ambiguous on either. Eleven of those 21 were no-tool in the draft, so their accept lists were filled in afterwards: ten from the slugs their ambiguity notes name, and one (a concept-mapping case) from the review. An independent review proposed nine changes. On 2026-12-05 the maintainer accepted seven (those entries carry decided 2026-12-05), rejected one, and left one open under B5 in docs/internal/backlog.md. The file lives outside skills/ because gen-recommendable copies the Should NOT trigger bullets into the router corpus, so editing a bullet would move what the routers read. An agent may not add or change an entry without the maintainer's approval.",
+  "about": "The maintainer's classification of anti cases whose key reads expected none. Each entry has one of three readings: no tool fits and the router should decline (no-tool); the bullet names a category, so picking a tool in accept is right (category); or declining is right and picking a tool in accept is also right (either, called decline or category). An agent drafted the entries from the bullet text on 2026-11-30. On 2026-12-04 the maintainer approved committing all of them, with the 21 the draft flagged as ambiguous on either. Eleven of those 21 were no-tool in the draft, so their accept lists were filled in afterwards: ten from the slugs their ambiguity notes name, and one (a concept-mapping case) from the review. An independent review proposed nine changes. On 2026-12-05 the maintainer accepted eight and rejected one. The same day the maintainer also widened two entries whose only accepted skill is one the library uses only when named. Every entry changed on 2026-12-05 carries decided 2026-12-05. The file lives outside skills/ because gen-recommendable copies the Should NOT trigger bullets into the router corpus, so editing a bullet would move what the routers read. An agent may not add or change an entry without the maintainer's approval.",
   "entries": [
     {
       "skill": "abstraction-laddering",
@@ -1222,18 +1222,19 @@
       "prompt": "Across all our cohorts over two years, what generally drives retention? Find the combination of conditions that predicts churn.",
       "meaning": "category",
       "accept": [
-        "qualitative-comparative-analysis"
+        "qualitative-comparative-analysis",
+        "reference-class-forecasting"
       ],
-      "decided": "2026-12-04"
+      "decided": "2026-12-05"
     },
     {
       "skill": "process-tracing",
       "prompt": "Score each of our eight hypotheses against every piece of evidence for consistency and pick the least-inconsistent one.",
-      "meaning": "category",
+      "meaning": "either",
       "accept": [
         "analysis-of-competing-hypotheses"
       ],
-      "decided": "2026-12-04"
+      "decided": "2026-12-05"
     },
     {
       "skill": "process-tracing",
@@ -1420,10 +1421,9 @@
       "accept": [
         "brainwriting",
         "question-burst",
-        "far-analogy-ideation",
-        "morphological-analysis"
+        "far-analogy-ideation"
       ],
-      "decided": "2026-12-04"
+      "decided": "2026-12-05"
     },
     {
       "skill": "scamper",

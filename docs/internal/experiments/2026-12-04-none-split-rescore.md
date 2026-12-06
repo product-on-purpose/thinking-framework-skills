@@ -53,6 +53,23 @@ The file now holds 128 no-tool, 74 category and 22 either entries, with sha `6ef
 
 Only n45 and n189 move a figure on these routes. Each turns one miss into a hit in each run, and n189 also moves its case from the category bucket to the either bucket. The other five changes narrow or widen an accept list without changing any outcome here; they matter for later runs. The same open-book caveat applies, and the figures in the next section are the 2026-12-04 key's.
 
+## The second decision (2026-12-05)
+
+The same day, the maintainer accepted the last open proposal and widened two more entries. All three carry `decided: 2026-12-05`.
+
+- **n183** (a scamper case, "Blank page, no product idea yet - help me brainstorm what we could build"): drop `morphological-analysis`. Its description requires a problem that "genuinely is a configuration," with "parameters [that] are real and discoverable." Every one of its trigger cases names its dimensions. No other brainstorm case among the 16 in the file accepts it.
+- **n159** (a process-tracing case, "what generally drives retention"): also accept `reference-class-forecasting`. The only accepted skill, `qualitative-comparative-analysis`, is `explicit_request_only`. Its own text routes an unnamed "which combination of factors drives this outcome" request to `reference-class-forecasting`.
+- **n160** (a process-tracing case, "score each of our eight hypotheses against every piece of evidence"): move to `either`, keeping `analysis-of-competing-hypotheses`. That skill is also `explicit_request_only`, and declining is the library's own position on the method.
+
+The file now holds 128 no-tool, 73 category and 23 either entries, with sha `427d3021ecd4`. Rescored on the same saved routes:
+
+| 2026-11-30 run | No-tool: declined | Category: accepted pick | Either: declined or accepted pick |
+|---|---|---|---|
+| Framework trigger eval | 122/122 | 60/72 | 22/22 |
+| Skill-selection eval | 128/128 | 51/71 | 22/23 |
+
+No case changes outcome. The n160 case was a category hit and is now an either hit, which moves one hit between buckets in each run. The n159 case stays a miss in both runs, because the routers declined it.
+
 ## The scorer changes
 
 Two scorer changes land with the entries.
