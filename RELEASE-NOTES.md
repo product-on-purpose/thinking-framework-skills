@@ -2,6 +2,22 @@
 
 Curated, user-facing highlights per release. For the full technical history, see [`CHANGELOG.md`](CHANGELOG.md). For everything in the library, browse the [live docs site](https://thinking-framework-skills.productonpurpose.com/).
 
+## v0.24.0
+
+**Nine more researched methods are vetted and documented, four skills gain small procedure steps, and the eval's answer key for "no framework should fire" is final.** No new skills and no change to any skill's overall evidence grade; the catalog stays 59 evidence-graded core skills plus 7 contested lenses. No eval ran for this release, so nothing below is newly measured. Nothing breaks: if you already have the plugin, run `/plugin marketplace update product-on-purpose` and restart Claude Code to load it.
+
+### For everyone
+
+- **Nine methods have full documentation pages.** The library documents every method it evaluates, and ships a skill only when the evidence and distinctness are clear. These nine are fold rows: methods judged not to need a skill of their own, whose useful move, where one exists, belongs inside an existing skill. Each was researched and then checked by a second model told to find errors. The 150 evaluated methods already counted these nine as preliminary entries, so the count does not change. Examples are the tetralemma (the "both, neither" options in a two-way choice), cross-impact analysis and robust decision making. Four of the nine carry a different evidence grade from the one first proposed, after verification. These are grades on the documentation pages, not on any shipped skill. The grades run S (strong research), M (moderate), P (practitioner), V (vendor), A (anecdotal), C (plausible but untested) and X (evidence against). One more method, structured self-critique, stays preliminary until its source is read.
+- **Four skills take the folded methods on board.** When a two-option choice is stuck, `think-contradiction-resolution` and the framework advisor now ask whether neither option is right. The optional cross-impact step in `think-morphological-analysis` now rates whether one value helps or hinders another, instead of estimating probabilities. `think-qualitative-comparative-analysis` names the necessary-condition check as an alternative. These procedures have not been through an output eval since the change.
+- **One figure is gone.** `think-contradiction-resolution` no longer cites a "10-15% of problems" figure, because the paper it was credited to could not be found. The skill's tier stays P.
+
+### For builders and contributors
+
+- **The answer key says what `none` means for every case.** The routing eval gives blind agents situations and checks which skill, if any, they pick. In its answer key, `none` marks a situation where the skill under test should not fire and no better skill is named. All 224 such cases are now classified. 128 cases need no tool. For 73, another tool is the right answer. For 23, declining and picking an accepted tool are both right. The maintainer decided every entry, after a second, independent reviewer proposed nine changes. The changelog shows the counts at each intermediate step; 128, 73 and 23 are the final ones.
+- **The scorer reads the third answer, "either", in its own bucket, and an unrouted case now counts in no figure.** Before, a should-not-fire case that no router answered counted as a correct no-fire.
+- **The figures under the final key are open-book.** The saved routes of the two 2026-11-30 runs, the framework eval and the skill-selection eval, were rescored under the final key. Each run tests a slightly different set of cases, so its totals differ from the key's. Routers declined every no-tool case: 122 of 122 and 128 of 128. They picked an accepted tool on 60 of 72 and 51 of 71 category cases, and scored 22 of 22 and 22 of 23 on the either cases. This key was written after those routes were read, so these are not a baseline. The next routing run gives the first clean figures.
+
 ## v0.23.0
 
 **Three new thinking skills ship, and each was measured before release.** One measured miss led to a procedure fix in `think-objectives-first-alternative-generation` after its measurement, so that fix ships unmeasured. No existing skill's overall evidence grade changes; the catalog grows to 59 evidence-graded core skills plus 7 contested lenses.
