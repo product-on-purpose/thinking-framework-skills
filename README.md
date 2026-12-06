@@ -11,7 +11,7 @@ Every method is reduced to its working mechanism, graded honestly on how strong 
 <p>
   <img src="https://img.shields.io/badge/status-active-success?style=flat-square" alt="Status: Active">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License: Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/version-0.23.0-blue?style=flat-square" alt="Version 0.23.0">
+  <img src="https://img.shields.io/badge/version-0.24.0-blue?style=flat-square" alt="Version 0.24.0">
   <a href="#-conformance-what-advanced-gold-tier-means"><img src="https://img.shields.io/badge/tier-advanced%20(Gold)-B8860B?style=flat-square" alt="Conformance tier: advanced (Gold)"></a>
   <a href="#-the-catalog"><img src="https://img.shields.io/badge/frameworks-66-brightgreen?style=flat-square" alt="Frameworks: 66"></a>
   <a href="#-tools-meta-skills"><img src="https://img.shields.io/badge/tools-4-brightgreen?style=flat-square" alt="Tools: 4"></a>
@@ -465,13 +465,13 @@ Two Gold checks are **not applicable** here, and the library says so rather than
 
 ## 📊 Project status
 
-`v0.23.0` - **public and growing.** The library grows additively, and evidence grades are refreshed as the research does. User-facing highlights live in [`RELEASE-NOTES.md`](RELEASE-NOTES.md); the full technical history is in [`CHANGELOG.md`](CHANGELOG.md).
+`v0.24.0` - **public and growing.** The library grows additively, and evidence grades are refreshed as the research does. User-facing highlights live in [`RELEASE-NOTES.md`](RELEASE-NOTES.md); the full technical history is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ### At a glance
 
 |  |  |
 |---|---|
-| **Current version** | [v0.23.0](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.23.0) |
+| **Current version** | [v0.24.0](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.24.0) |
 | **Frameworks** | 66, across 12 cognitive-operation families (59 core + 7 contested lenses) |
 | **Tools** | 4 meta-skills (a router, two applicators, the research engine) |
 | **Recipes** | 9 (skill chains shipped as workflow components), each runnable as a slash command |
@@ -525,6 +525,7 @@ Full detail in [`CHANGELOG.md`](CHANGELOG.md); curated highlights in [`RELEASE-N
 
 | Version | Highlights |
 |---|---|
+| [**0.24.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.24.0) | Minor. Nine vetted wave-4 fold rows are admitted with full documentation pages, and four skills carry the wording those decisions approved. The `none` answer key is final at 128 no-tool, 73 category and 23 either, and the scorer reads the third answer in its own bucket. No eval ran, so its rescore figures are open-book. No governing-tier changes; catalog stays 59 core + 7 contested. |
 | [**0.23.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.23.0) | Minor. Three new skills ship and are measured: a causal DAG adjustment check, objectives-first alternative generation and draft-blind verification. Framework routing scored 396/396 with 0 false fires on 401, and the eval can now split what `none` means in its answer key. No governing-tier changes; catalog grows to 59 core + 7 contested. |
 | [**0.22.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.22.0) | Minor. The two wave-4 documentation candidates are vetted and admitted as document only. The research engine can read source pages, and the gate checks that every skill has its reference and evidence files. The site dependencies are current, with 0 audit findings. No governing-tier changes; catalog stays 56 core + 7 contested. |
 | [**0.21.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.21.0) | Minor. Eval routers are told to read the whole catalog, and framework routing has a new baseline on that prompt: 376/376, 0 false fires, 165/169. A same-day Sonnet arm also had 0 false fires. The answer key gains 26 slugs, and the trust page is more precise. No governing-tier changes; catalog stays 56 core + 7 contested. |
