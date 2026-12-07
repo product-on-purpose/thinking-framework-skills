@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Fixed
+
+- **The skill-selection scorer now sees collision-normalized picks.** `score-selection.mjs` passes routes and key slugs through `normalizeForScoring`, the same mapping the command tally uses, so a pick of `command:research-framework` on a research-framework anti case counts as a false fire instead of no fire. The stored 2026-11-30 routes contain no such pick, and every total rescores identically.
+- **An answer-key `accept` slug must exist in some routing corpus.** `validateNoneSplit` takes the union of the shipped framework slugs and the roster ids, and extraction fails on a slug neither spells, naming the spelling that exists (for example `command:stress-test-decision`). The committed key already passes.
+- **The skill-selection scorecard describes each command pick as the key reads it.** A command pick on a classified `none` case no longer reads "wanted `none`": each line says what the key accepts and whether the pick scored as a hit or a miss. The anti-case count points to the other-tool list only for unclassified picks, which are the only ones that list holds.
+
 ## [0.24.0] - 2026-12-06
 
 **The 2026-12-04 decision walk ships: nine vetted wave-4 fold rows are admitted to the registry, four skills carry the wording those decisions approved, and the `none` answer key is final (#260-#265).** The catalog stays 59 core + 7 contested, 66 skills in all, and no shipped skill's governing tier changes. The registry stays at 150 evaluated methods, and only `structured-self-critique` is still preliminary. The `none` answer key in `scripts/eval/none-split.json` now holds 224 entries: 128 no-tool, 73 category and 23 either. No eval ran for this release. The rescore of the saved 2026-11-30 routes under the final key is open-book, not a baseline, and the four changed skills ship without a new output eval.

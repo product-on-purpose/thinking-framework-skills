@@ -163,7 +163,10 @@ if (!skipSplit) {
     let r;
     try {
       doc = JSON.parse(text);
-      validateNoneSplit(doc, inventory);
+      // Every id either corpus can route to, whichever corpus this extraction uses: an accept slug
+      // spelled as neither corpus spells it would be dropped in both and score a right pick as a miss.
+      const known = new Set([...shippedSlugs, ...buildRoster(JSON.parse(readFileSync(join(ROOT, 'manifest.generated.json'), 'utf8'))).slugs]);
+      validateNoneSplit(doc, inventory, known);
       if (doc.entries.length) r = applyNoneSplit(cases, doc, corpus, { named: namedById, inventory });
     } catch (err) { console.error(`extract-cases: ${file}: ${err.message}`); process.exit(1); }
     if (r) {

@@ -91,4 +91,10 @@ test('a stale entry, a mistyped skill and a bad shape each fail the extraction',
   assert.equal(extract('--none-split', draft([{ ...good, meaning: 'maybe' }])).status, 1);
 });
 
+test('an accept slug spelled as no corpus spells it fails the extraction with a hint', () => {
+  const r = extract('--none-split', draft([{ ...good, meaning: 'category', accept: ['stress-test-decision'] }]));
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /write "command:stress-test-decision"/);
+});
+
 test('cleanup', () => { rmSync(dir, { recursive: true, force: true }); });

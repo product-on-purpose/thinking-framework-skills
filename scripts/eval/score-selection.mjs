@@ -41,7 +41,7 @@ import { buildArtifacts, casesReader } from './finalize.mjs';
 import { resolveRunModel } from '../lib/fingerprint-lib.mjs';
 import { stampMeta, missingStampTargets } from './stamp-meta.mjs';
 import { noneSplitProvenance } from '../lib/none-split-lib.mjs';
-import { buildRoster, tallyCommandPicks } from '../lib/selection-lib.mjs';
+import { buildRoster, tallyCommandPicks, normalizeForScoring } from '../lib/selection-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const META_SKILLS = ['framework-advisor', 'top3', 'random-frameworks', 'research-framework'];
@@ -128,10 +128,26 @@ try {
 } catch { frameworkCount = null; }
 const frameworkPhrase = frameworkCount ? `the ${frameworkCount} shipped frameworks` : 'the shipped frameworks';
 
+const { cases: scoredCases, routedRaw: scoredRouted } = normalizeForScoring(cases, routedRaw, collisionSet);
+const scoringInput = { cases: scoredCases, routedRaw: scoredRouted };
+// Where an unclassified pick is listed: the scorer names the section "Unclassified other-tool
+// picks" once the key carries the none split, and "Other-tool picks" before that.
+const otherToolSection = cases.some((c) => c.noneMeaning) ? 'Unclassified other-tool picks' : 'Other-tool picks';
+const unclassifiedPicks = picks.examples.filter((e) => e.key === 'unclassified').length;
+const describePick = (e) => {
+  const head = `- \`${e.id}\` (${e.type}) got \`${e.got}\``;
+  if (e.key === 'unclassified') return `${head}: the key names no alternative and the case is unclassified, so no figure counts it (listed under "${otherToolSection}" below)`;
+  const kind = e.key === 'trigger' || e.key === 'named' ? '' : ` (${e.key} case)`;
+  return `${head}: the key accepts \`${e.want}\`${kind}, so it is scored as ${e.ok ? 'a hit' : 'a miss'}`;
+};
+
 const arts = buildArtifacts({
   date,
   prefix: 'skill-selection',
-  trigger: { cases, routedRaw, generated: 'SKILL-SELECTION eval', title: 'Skill-selection eval', provenance, noneSplitPath: splitProv?.noneSplitPath },
+  // The scorer sees the collision-normalized key and routes, the same mapping the command tally
+  // uses, so a pick of a command that IS its own skill scores as that skill (a false fire on its
+  // own anti case) instead of slipping past as a different tool. See normalizeForScoring.
+  trigger: { ...scoringInput, generated: 'SKILL-SELECTION eval', title: 'Skill-selection eval', provenance, noneSplitPath: splitProv?.noneSplitPath },
   run,
 });
 
@@ -150,9 +166,9 @@ const blocks = [
     ? '_No command took the top pick on any scored case. The added command surface did not steal a selection._'
     : [
         `- On trigger cases (a skill was the right answer): **${picks.onTrigger}**`,
-        `- On anti cases: **${picks.onAnti}** (one on a case with no named alternative also appears under "Other-tool picks" below)`,
+        `- On anti cases: **${picks.onAnti}**${unclassifiedPicks ? ` (${unclassifiedPicks} on an unclassified case with no named alternative, which also appear${unclassifiedPicks === 1 ? 's' : ''} under "${otherToolSection}" below)` : ''}`,
         '',
-        ...picks.examples.map((e) => `- \`${e.id}\` (${e.type}) wanted \`${e.want}\`, got \`${e.got}\``),
+        ...picks.examples.map(describePick),
       ].join('\n'),
   picks.normalized
     ? `${picks.normalized} pick(s) of \`command:research-framework\` were normalized to the skill \`research-framework\`: it ships as both a skill and a command, so the two are the same capability and counting them apart would manufacture a miss that did not happen.`
