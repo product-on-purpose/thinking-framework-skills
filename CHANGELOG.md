@@ -6,9 +6,9 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Fixed
 
-- **The skill-selection scorer now sees collision-normalized picks.** `score-selection.mjs` passes routes and key slugs through `normalizeForScoring`, the same mapping the command tally uses, so a pick of `command:research-framework` on a research-framework anti case counts as a false fire instead of no fire. The stored 2026-11-30 routes contain no such pick, and every total rescores identically.
-- **An answer-key `accept` slug must exist in some routing corpus.** `validateNoneSplit` takes the union of the shipped framework slugs and the roster ids, and extraction fails on a slug neither spells, naming the spelling that exists (for example `command:stress-test-decision`). The committed key already passes.
-- **The skill-selection scorecard describes each command pick as the key reads it.** A command pick on a classified `none` case no longer reads "wanted `none`": each line says what the key accepts and whether the pick scored as a hit or a miss. The anti-case count points to the other-tool list only for unclassified picks, which are the only ones that list holds.
+- **The skill-selection scorer now sees collision-normalized picks.** `score-selection.mjs` passes routes and key slugs through `normalizeForScoring`, the same mapping the command tally uses, so a pick of `command:research-framework` on a research-framework anti case counts as a false fire instead of no fire. The stored 2026-11-30 routes contain no such pick, and every total rescores identically (#269).
+- **An answer-key `accept` slug must exist in some routing corpus.** `validateNoneSplit` takes the union of the shipped framework slugs and the roster ids, and extraction fails on a slug neither spells, naming the spelling that exists (for example `command:stress-test-decision`). The committed key already passes (#269).
+- **The skill-selection scorecard describes each command pick as the key reads it.** A command pick on a classified `none` case no longer reads "wanted `none`": each line says what the key accepts and whether the pick scored as a hit or a miss. The anti-case count points to the other-tool list only for unclassified picks, which are the only ones that list holds (#269).
 
 ## [0.24.0] - 2026-12-06
 
