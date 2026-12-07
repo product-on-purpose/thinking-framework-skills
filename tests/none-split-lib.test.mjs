@@ -184,3 +184,16 @@ test('applyNoneSplit: an either entry with no accept slug in the corpus is left 
   assert.equal(r.cases.find((c) => c.id === 'c1').noneMeaning, undefined);
   assert.equal(r.dropped.length, 1);
 });
+
+test('validateNoneSplit: with a known-corpus set, an accept slug spelled as no corpus spells it is an error', () => {
+  // The defect (2026-12-04 Codex review): `stress-test-decision` exists only as
+  // `command:stress-test-decision`, so the bare spelling validated, was dropped in both corpora, and
+  // a router picking the named command scored a miss.
+  const known = new Set(['woop', 'premortem', 'command:stress-test-decision']);
+  const cat = (accept) => doc(entry({ meaning: 'category', accept }));
+  assert.throws(() => validateNoneSplit(cat(['stress-test-decision']), undefined, known), /exists only as a command: write "command:stress-test-decision"/);
+  assert.throws(() => validateNoneSplit(cat(['command:woop']), undefined, known), /exists only as a skill: write "woop"/);
+  assert.throws(() => validateNoneSplit(cat(['nonesuch']), undefined, known), /exists in no routing corpus/);
+  assert.doesNotThrow(() => validateNoneSplit(cat(['command:stress-test-decision', 'woop']), undefined, known));
+  assert.doesNotThrow(() => validateNoneSplit(cat(['stress-test-decision'])), 'without the set the check is off, as before');
+});

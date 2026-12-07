@@ -132,6 +132,65 @@ export function normalizeRouted(routedId, collisionSet) {
   return collides ? { id: slug, normalized: true } : { id: routedId, normalized: false };
 }
 
+// Apply the collision normalization to what the SCORER sees, not only to the command tally.
+// Until 2026-12-06 the tally normalized `command:<colliding slug>` to the skill while scoreTrigger
+// received the raw route, so a pick of `command:research-framework` on a research-framework anti
+// case counted as no fire: the two are one capability, so that pick is a false fire. Routes
+// (top1 and top3) and the key's own slugs (expected, accept, noneAccept) are mapped the same way,
+// so a key that spells the colliding command still matches the normalized pick.
+// Returns { cases, routedRaw, normalized }; the inputs are not mutated, and every other field on
+// routedRaw (agentType, modelTier) is kept, because the finalizer reads them for provenance.
+export function normalizeForScoring(cases, routedRaw, collisionSet) {
+  const norm = (s) => normalizeRouted(s, collisionSet).id;
+  const normList = (xs) => (Array.isArray(xs) ? [...new Set(xs.map(norm))] : xs);
+  let normalized = 0;
+  const mapRoute = (r) => {
+    if (!r || typeof r !== 'object') return r;
+    const out = { ...r };
+    if ('top1' in r) {
+      const n = normalizeRouted(r.top1, collisionSet);
+      if (n.normalized) normalized++;
+      out.top1 = n.id;
+    }
+    if (Array.isArray(r.top3)) out.top3 = r.top3.map(norm);
+    return out;
+  };
+  const routes = Array.isArray(routedRaw) ? routedRaw : (routedRaw && routedRaw.routes) || [];
+  const mapped = routes.map(mapRoute);
+  const outRouted = Array.isArray(routedRaw) ? mapped : { ...routedRaw, routes: mapped };
+  const outCases = (cases || []).map((c) => {
+    const o = { ...c };
+    if (typeof c.expected === 'string') o.expected = norm(c.expected);
+    if ('accept' in c) o.accept = normList(c.accept);
+    if ('noneAccept' in c) o.noneAccept = normList(c.noneAccept);
+    return o;
+  });
+  return { cases: outCases, routedRaw: outRouted, normalized };
+}
+
+// What the key says about one command pick, so the scorecard can describe it truthfully.
+// Before 2026-12-06 every example printed "wanted `<expected>`", which on a classified `none` case
+// read "wanted `none`" even when the key's accepted list contained the very command picked, and the
+// preamble pointed such a pick at the other-tool list, which leaves classified cases out.
+//   key:  'trigger' | 'named' | 'no-tool' | 'category' | 'either' | 'unclassified'
+//   ok:   true when the scorer counts the pick as right, false when wrong, null when no figure
+//         counts it (an unclassified `none` case, which is listed under the other-tool picks)
+//   want: the accepted answer as the scorer reads it
+function pickVerdict(c, got) {
+  if (c.type === 'trigger') return { key: 'trigger', ok: got === c.expected, want: c.expected };
+  if (c.expected !== 'none') {
+    const accept = Array.isArray(c.accept) && c.accept.length ? c.accept : [c.expected];
+    return { key: 'named', ok: accept.includes(got), want: accept.join(' or ') };
+  }
+  const accepted = Array.isArray(c.noneAccept) ? c.noneAccept : [];
+  if (c.noneMeaning === 'no-tool') return { key: 'no-tool', ok: false, want: 'none' };
+  if ((c.noneMeaning === 'category' || c.noneMeaning === 'either') && accepted.length) {
+    const want = c.noneMeaning === 'either' ? `none or ${accepted.join(' or ')}` : accepted.join(' or ');
+    return { key: c.noneMeaning, ok: accepted.includes(got), want };
+  }
+  return { key: 'unclassified', ok: null, want: 'none' };
+}
+
 // The guardrail-6 number: how often an always-loaded COMMAND took the top pick on a case
 // that a skill authored. Gate cases are excluded because they are excluded from scoring
 // entirely - counting their picks would report a number over a denominator the scorecard
@@ -148,7 +207,7 @@ export function tallyCommandPicks(cases, routes, collisionSet) {
     if (typeof id !== 'string' || !id.startsWith(COMMAND_PREFIX)) continue;
     if (c.type === 'trigger') out.onTrigger++; else out.onAnti++;
     out.total++;
-    out.examples.push({ id: c.id, type: c.type, want: c.expected, got: id });
+    out.examples.push({ id: c.id, type: c.type, want: c.expected, got: id, ...pickVerdict(c, id) });
   }
   return out;
 }

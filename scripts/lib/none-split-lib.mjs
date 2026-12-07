@@ -38,8 +38,13 @@ export const DEFAULT_SPLIT_PATH = 'scripts/eval/none-split.json';
  * Throws an Error naming the first problem found; returns the entries array when valid.
  * `inventory` (optional Set of every real skill slug, from skills/think-*\/eval/cases.md) makes an
  * unknown skill an error, so a mistyped or deleted skill cannot pass as out of scope.
+ * `known` (optional Set of every id that exists in at least one routing corpus: the shipped
+ * framework slugs plus the roster ids, where commands are spelled `command:<slug>`) makes an accept
+ * slug spelled as no corpus spells it an error. Without it, `stress-test-decision` (a command that
+ * only exists as `command:stress-test-decision`) validated and was then dropped in both corpora, so
+ * a router picking the named command scored a miss (2026-12-04 Codex review; fixed 2026-12-06).
  */
-export function validateNoneSplit(doc, inventory) {
+export function validateNoneSplit(doc, inventory, known) {
   if (!doc || typeof doc !== 'object' || Array.isArray(doc)) throw new Error('none-split: the file must be a JSON object');
   if (typeof doc.about !== 'string' || !doc.about.trim()) throw new Error('none-split: "about" must be a non-empty string');
   if (!Array.isArray(doc.entries)) throw new Error('none-split: "entries" must be an array');
@@ -58,6 +63,11 @@ export function validateNoneSplit(doc, inventory) {
       for (const a of e.accept) {
         if (!goodSlug(a)) throw new Error(`${where}.accept has a bad slug ${JSON.stringify(a)} (use a bare slug or "command:<slug>", no think- prefix)`);
         if (bare(a) === e.skill) throw new Error(`${where}.accept lists the case's own skill "${a}", which would score a false fire as a hit`);
+        if (known && !known.has(a)) {
+          const hint = known.has(`command:${a}`) ? ` (it exists only as a command: write "command:${a}")`
+            : (a.startsWith('command:') && known.has(bare(a)) ? ` (it exists only as a skill: write "${bare(a)}")` : '');
+          throw new Error(`${where}.accept slug "${a}" exists in no routing corpus${hint}`);
+        }
       }
     } else if ('accept' in e) {
       throw new Error(`${where}.accept is forbidden for meaning "no-tool"`);

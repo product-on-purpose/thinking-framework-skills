@@ -6,7 +6,9 @@ import {
   resolveAccepted,
   normalizeRouted,
   tallyCommandPicks,
+  normalizeForScoring,
 } from '../scripts/lib/selection-lib.mjs';
+import { scoreTrigger } from '../scripts/eval/score-lib.mjs';
 
 // Pure-function tests with in-memory fixtures (no fs), matching the cases-lib / score-lib
 // precedent. Negative-first: each block leads with the defect it exists to catch.
@@ -170,7 +172,7 @@ test('tallyCommandPicks: gate cases are excluded from the tally', () => {
 test('tallyCommandPicks: records examples for the scorecard, not just a count', () => {
   const routes = [{ id: 'c1', top1: 'command:stress-test-decision', top3: [] }];
   const t = tallyCommandPicks(CASES, routes, new Set());
-  assert.deepEqual(t.examples, [{ id: 'c1', type: 'trigger', want: 'premortem', got: 'command:stress-test-decision' }]);
+  assert.deepEqual(t.examples, [{ id: 'c1', type: 'trigger', want: 'premortem', got: 'command:stress-test-decision', key: 'trigger', ok: false }]);
 });
 
 test('tallyCommandPicks: no command picks yields an explicit zero, not an empty object', () => {
@@ -204,4 +206,62 @@ test('resolveAccepted: an also-accepted slug outside the corpus, or the source i
 
 test('resolveAccepted: a decline ("none") is never widened', () => {
   assert.equal(resolveAccepted(' (trivial; also accept think-premortem)', 'none', 'swot', new Set(['premortem'])), null);
+});
+
+// --- normalizeForScoring (2026-12-06: the scorer sees what the tally sees) -----------------
+
+const OWN = [
+  { id: 'a1', type: 'anti', source: 'research-framework', expected: 'none', prompt: 'p' },
+  { id: 't1', type: 'trigger', source: 'research-framework', expected: 'research-framework', prompt: 'q' },
+];
+const COL = new Set(['research-framework']);
+
+test('normalizeForScoring: a command that IS the case\'s own skill scores as a false fire', () => {
+  // The defect: the tally normalized `command:research-framework` to the skill, but the scorer got
+  // the raw route, compared it with the source `research-framework`, and counted no fire.
+  const routes = { routes: [{ id: 'a1', top1: 'command:research-framework', top3: [] }] };
+  assert.equal(scoreTrigger(OWN, routes).json.totals.falseFires, 0, 'the raw route hides the false fire');
+  const n = normalizeForScoring(OWN, routes, COL);
+  assert.equal(n.normalized, 1);
+  assert.equal(scoreTrigger(n.cases, n.routedRaw).json.totals.falseFires, 1);
+});
+
+test('normalizeForScoring: maps top3 and the key\'s own slugs, and leaves other commands alone', () => {
+  const cases = [{ id: 'x', type: 'anti', source: 'premortem', expected: 'none', noneMeaning: 'category', noneAccept: ['command:research-framework', 'command:stress-test-decision'], accept: ['command:research-framework'] }];
+  const routes = [{ id: 'x', top1: 'command:stress-test-decision', top3: ['command:research-framework', 'woop'] }];
+  const n = normalizeForScoring(cases, routes, COL);
+  assert.equal(n.routedRaw[0].top1, 'command:stress-test-decision', 'a non-colliding command is a distinct pick');
+  assert.deepEqual(n.routedRaw[0].top3, ['research-framework', 'woop']);
+  assert.deepEqual(n.cases[0].noneAccept, ['research-framework', 'command:stress-test-decision']);
+  assert.deepEqual(n.cases[0].accept, ['research-framework']);
+});
+
+test('normalizeForScoring: keeps routedRaw fields and does not mutate its inputs', () => {
+  const routes = { agentType: 'Explore', modelTier: 'opus', routes: [{ id: 't1', top1: 'command:research-framework', top3: [] }] };
+  const before = JSON.stringify({ OWN, routes });
+  const n = normalizeForScoring(OWN, routes, COL);
+  assert.equal(n.routedRaw.agentType, 'Explore');
+  assert.equal(n.routedRaw.modelTier, 'opus');
+  assert.equal(n.routedRaw.routes[0].top1, 'research-framework');
+  assert.equal(JSON.stringify({ OWN, routes }), before);
+  assert.equal(scoreTrigger(n.cases, n.routedRaw).json.totals.triggerTop1, 1);
+});
+
+// --- command-pick verdicts (2026-12-06: the preamble says what the key says) ----------------
+
+test('tallyCommandPicks: a command the key accepts on a category case is marked a hit, not "wanted none"', () => {
+  const cases = [
+    { id: 'k1', type: 'anti', source: 'premortem', expected: 'none', noneMeaning: 'category', noneAccept: ['command:stress-test-decision'] },
+    { id: 'k2', type: 'anti', source: 'premortem', expected: 'none', noneMeaning: 'either', noneAccept: ['woop'] },
+    { id: 'k3', type: 'anti', source: 'premortem', expected: 'none', noneMeaning: 'no-tool' },
+    { id: 'k4', type: 'anti', source: 'premortem', expected: 'none' },
+    { id: 'k5', type: 'anti', source: 'premortem', expected: 'woop', accept: ['woop', 'command:stress-test-decision'] },
+  ];
+  const routes = cases.map((c) => ({ id: c.id, top1: 'command:stress-test-decision', top3: [] }));
+  const byId = Object.fromEntries(tallyCommandPicks(cases, routes, new Set()).examples.map((e) => [e.id, e]));
+  assert.deepEqual([byId.k1.key, byId.k1.ok, byId.k1.want], ['category', true, 'command:stress-test-decision']);
+  assert.deepEqual([byId.k2.key, byId.k2.ok, byId.k2.want], ['either', false, 'none or woop']);
+  assert.deepEqual([byId.k3.key, byId.k3.ok], ['no-tool', false]);
+  assert.deepEqual([byId.k4.key, byId.k4.ok], ['unclassified', null], 'no figure counts an unclassified pick');
+  assert.deepEqual([byId.k5.key, byId.k5.ok], ['named', true]);
 });
