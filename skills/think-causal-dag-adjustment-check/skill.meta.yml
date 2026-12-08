@@ -65,7 +65,7 @@ relationships:
   variants: []
 
 quality:
-  trigger_eval_status: measured-2026-11-30
+  trigger_eval_status: measured-2026-12-07
   output_eval_status: measured-2026-11-30
   known_failure_modes:
     - inventing an arrow, or presenting a model-generated graph as a finding
