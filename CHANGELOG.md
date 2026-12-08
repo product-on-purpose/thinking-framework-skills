@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Added
+
+- **The first fresh routing run under the final `none` key (2026-12-07) (#270).** Both halves repeated the 2026-11-30 instrument on byte-identical inputs, on `claude-opus-5-5`. The framework eval scored 395/396 top-1, 0 false fires on 401 anti cases and 181/185 right-alternatives; its classified cases scored 122/122 no-tool, 58/72 category and 22/22 either. The skill-selection eval scored 409/412, 421/422 and 183/198, with 128/128, 54/73 and 22/23 classified; one trigger case came back unrouted. The key was fixed before the run, but it was written from routes on the same prompts, and the top picks repeat 2026-11-30 on 791/797 and 821/833 cases, so these figures show the key's reading holds on a repeat, not on new prompts. The false-fire figure stays open-book, because the catalog still lists the anti-trigger lines. [The run record](docs/internal/experiments/2026-12-07-routing-run.md) has the detail, and the miss review is in the known-ambiguities note of `scripts/eval/README.md`. The trust page is not yet updated.
+
 ### Fixed
 
 - **The skill-selection scorer now sees collision-normalized picks.** `score-selection.mjs` passes routes and key slugs through `normalizeForScoring`, the same mapping the command tally uses, so a pick of `command:research-framework` on a research-framework anti case counts as a false fire instead of no fire. The stored 2026-11-30 routes contain no such pick, and every total rescores identically (#269).
