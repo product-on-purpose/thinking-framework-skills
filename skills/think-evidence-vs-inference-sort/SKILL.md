@@ -57,7 +57,7 @@ Before finalizing, verify:
 
 ## Evidence
 
-Tier **P**. The evidence/inference distinction is a foundational critical-thinking competence (Facione, Delphi Report 1990), and explicit critical-thinking instruction shows moderate gains broadly (strongest for argument mapping, an adjacent technique). This specific "sort into a ledger" method is practitioner-grade, evidence is transferred from human contexts, and the skill verifies claim type, not truth. An optional "who observed what" rewrite, folded in from E-Prime translation (wave-4 decision D7), is graded A. A 2026 replication on six models found E-Prime the weakest of four prompt treatments, and it disconfirmed the idea that E-Prime works by restructuring reasoning. Full grading: `evidence/dossier.md`.
+Tier **P**. The evidence/inference distinction is a foundational critical-thinking competence (Facione, Delphi Report 1990), and explicit critical-thinking instruction shows moderate gains broadly (strongest for argument mapping, an adjacent technique). This specific "sort into a ledger" method is practitioner-grade, evidence is transferred from human contexts, and the skill verifies claim type, not truth. An optional "who observed what" rewrite, folded in from E-Prime translation (wave-4 decision D7), is graded C: no controlled test of the conclusion rewrite was found, in people or in agents. A 2026 replication on six models found E-Prime the weakest of four prompt treatments, and it disconfirmed the idea that E-Prime works by restructuring reasoning. Full grading: `evidence/dossier.md`.
 
 ## Examples
 

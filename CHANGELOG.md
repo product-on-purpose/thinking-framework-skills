@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Fixed
+
+- **Stale evidence statements that the 2026-11-30 fold vetting found are corrected (fold vetting decision 15, #275).** The optional "who observed what" rewrite in `think-evidence-vs-inference-sort` and the "neither?" pre-step in `think-contradiction-tension-mapping` are now graded C, as the vetting set them, not A. The observer pre-pass in `think-parallel-perspectives-review` is graded P, not M, and its dossier gives the Grossmann and Kross (2014) sample correctly: distancing was tested on 589 of 693 people. The `think-contradiction-tension-mapping` dossier no longer says only German-language sources exist, and the `think-morphological-analysis` dossier cites the cross-impact source it said was missing, Gordon and Hayward (1968). Step 8 of `think-scenario-planning` now says how its failure search differs from a premortem, so it no longer contradicts the skill's "not failure-anchored" line. The `stakeholder-lens-review` library entry and the `think-ethical-matrix` dossier no longer claim that `think-parallel-perspectives-review` has a stakeholder mode, because its six lenses are fixed. The ethical-matrix quotation of Atari et al. (2023) was re-checked against the source PDF and matched, so it stands. No routing description or "When NOT to Use" text changed, so the routing catalog is unchanged. Released changelog entries keep their original wording.
+
 ## [0.25.0] - 2026-12-12
 
 **The first fresh routing run under the final `none` key is measured and on the trust page, and the last preliminary registry row is admitted (#267-#272).** The 2026-12-07 run repeated the 2026-11-30 instrument and scored 395 of 396 top-1 with zero false fires on 401 anti-cases. `structured-self-critique` is admitted as a fold into `think-red-team-light`, whose step 2 gains an optional seed list of seven questions. No new skills and no governing-tier changes; the catalog stays 59 core + 7 contested.
