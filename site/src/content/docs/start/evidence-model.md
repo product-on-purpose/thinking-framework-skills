@@ -21,7 +21,7 @@ A "P, useful anyway, here is when not to use it" is more trustworthy than a dres
 
 ## Compound grades
 
-Some methods span two adjacent tiers and carry a compound grade such as `M/P` or `S/M`. The format is **governing tier / secondary tier**: the first letter is the ceiling the strongest evidence reaches; the second letter is the tier most of the evidence sits at. When you see a compound grade, read the dossier to understand which part of the mechanism the stronger evidence covers and where the weaker support kicks in.
+Some methods carry a compound grade such as `M/P` or `S/M`. A compound grade is the honest read when the evidence does not sit in one tier: part of it reaches the stronger letter, and the rest reaches only the weaker one. The **governing tier is the more conservative of the two letters**, so an `S/M` method counts as M and a `C/P` method counts as C. This site prints the full grade, and it colors and sorts the method by its governing tier. When you see a compound grade, read the dossier to understand which part of the mechanism the stronger evidence covers and where the weaker support kicks in.
 
 ## What the grade does and does not promise
 
