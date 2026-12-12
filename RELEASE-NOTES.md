@@ -4,7 +4,7 @@ Curated, user-facing highlights per release. For the full technical history, see
 
 ## v0.25.0
 
-**The routing eval, which checks whether the right thinking framework is picked for a situation, was repeated on an unchanged setup. The trust page now shows those figures, and one more researched method is documented and folded into an existing skill.** No new skills and no change to any skill's overall evidence grade.
+**The routing eval, which checks whether the right thinking framework is picked for a situation, was repeated on an unchanged setup. The trust page now shows those figures, and one more researched method is documented and folded into an existing skill.** No new skills and no change to any skill's overall evidence grade. Nothing breaks: if you already have the plugin, run `/plugin marketplace update product-on-purpose` and restart Claude Code to load it.
 
 ### For everyone
 
