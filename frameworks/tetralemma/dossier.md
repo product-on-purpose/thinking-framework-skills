@@ -55,7 +55,7 @@ These sources support at most A, and mainly for the embodied coaching form. That
 
 **Why C governs.** The honest read is A for the embodied form and C for the verbal check. Under the library's split rule, the weaker half governs, and that is C. Two precedents are consistent with this, and neither decides it. The preliminary `robust-decision-making` row, which its sibling vetting reproduces, grades the single-reasoner move C because the practised form is computational. The `hidden-competing-commitments-map` row stayed at A, although its dossier notes that only the facilitated package was compared with anything and the solo map was not tested. That case shows that a gap between practised and carried form does not by itself force C. The split rule does.
 
-**The verbal form has conceptual support only.** At least six peer-reviewed papers argue for the tetralemma as a tool for organizational dilemmas and paradoxes. The three this run read are conceptual, and all share an author, Steffen Roth. The verifier found three more through OpenAlex, at abstract level: Arnold, Kleve and Roth (2023, *Systems Research and Behavioral Science* 40(4): 713-722), which uses an illustrative example and reports no data; Analayo (2021, *Mindfulness* 13(6): 1410-1417), a conceptual paper by an author outside the Roth group; and Roth and Shedleski (2025, *Journal of Organizational Change Management* 39(1): 195-204), a general review.
+**The verbal form has conceptual support only.** At least six peer-reviewed papers discuss the tetralemma. Five appeared in management, business-ethics or systems journals and treat it as a tool for organizational dilemmas and paradoxes; the sixth, Analayo (2021, below), appeared in *Mindfulness* (corrected 2026-12-12: this sentence earlier counted all six as organizational). The three this run read are conceptual, and all share an author, Steffen Roth. The verifier found three more through OpenAlex, at abstract level: Arnold, Kleve and Roth (2023, *Systems Research and Behavioral Science* 40(4): 713-722), which uses an illustrative example and reports no data; Analayo (2021, *Mindfulness* 13(6): 1410-1417), a conceptual paper by an author outside the Roth group; and Roth and Shedleski (2025, *Journal of Organizational Change Management* 39(1): 195-204), a general review.
 
 - Roth, Schneckenberg, Valentinov and Kleve (2023, *European Management Journal* 41(2): 191-198) was read in full from page images. It reconstructs the tetralemma with Spencer Brown's form calculus and Luhmann's systems theory. It maps the four positions onto the paradox-response strategies that Putnam, Fairhurst and Banghart (2016) identified (either-or, both-and, more-than), and it adds neither-nor. It reports no data.
 - Kleve, Roth, Köllner and Wetzel (2020, *Journal of Organizational Change Management* 33(2): 433-446) calls itself a conceptual article in its abstract, which this run read through CrossRef's record. It applies the tetralemma to tensions between a business and its owning family, and it aims to handle them without dissolving them.
@@ -73,7 +73,7 @@ Conceptual papers make the move plausible. They do not show that it improves dec
 
 **Verdict: Fold into `think-contradiction-tension-mapping`. The preliminary verdict and target are reproduced; the tier moves from A to C.**
 
-**The fold has already landed.** Wave-4 decision D7 (the smaller fold-row enrichments) added an optional "neither?" pre-step in #209, before this vetting. Step 1 of `skills/think-contradiction-tension-mapping/SKILL.md` now asks whether neither pole is the real issue, calls this "the tetralemma's fourth corner", and says to restate the problem if a third concern explains the conflict better. Line 91 of the skill's dossier records the fold at A. This vetting tests whether that home is right and what the fold should say.
+**The fold has already landed.** Wave-4 decision D7 (the smaller fold-row enrichments) added an optional "neither?" pre-step in #209, before this vetting. Step 1 of `skills/think-contradiction-tension-mapping/SKILL.md` now asks whether neither pole is the real issue, calls this "the tetralemma's fourth corner", and says to restate the problem if a third concern explains the conflict better. Line 91 of the skill's dossier records the fold at A (corrected to C on 2026-12-12 in #275, the stale-statement fixes). This vetting tests whether that home is right and what the fold should say.
 
 **Each position already has a shipped home.**
 
@@ -100,7 +100,7 @@ The tetralemma's verbal check has three working parts: generate the "both" and "
 
 **What a fold would add to `think-contradiction-tension-mapping`.** The landed step carries only the fourth position, so a fold would add the fifth as the pre-step's last question: if neither pole nor a third concern fits, the framing itself may be wrong. That case routes to `think-problem-restatement` or `think-frame-creation` before any map is drawn.
 
-The target skill's evidence line and line 91 of its dossier record the pre-step at A, the preliminary grade.
+The target skill's evidence line and line 91 of its dossier recorded the pre-step at A, the preliminary grade, until #275 (the stale-statement fixes) corrected both to C on 2026-12-12.
 
 ## Lineage and who to read
 
