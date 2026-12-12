@@ -1,0 +1,553 @@
+---
+// Evidence atlas: every method in frameworks/registry.mjs, drawn by registry family (sector) and
+// registry tier (ring). Data is generated at build time by scripts/gen-site.mjs into
+// src/generated/atlas.json (gitignored).
+//
+// Progressive enhancement: the map, the strata bars, the family key and the full table are
+// rendered at build time, so the page reads with no JS and every mark that has a page is a link.
+// The client script below adds the name lookup, the filters, the detail panel and the fold lines.
+//
+// Encoding rule (decision D2, 2026-12-12): a mark's ring and color are its REGISTRY tier, which
+// is the conservative half of a split grade. A shipped skill's full grade is printed as text.
+// Ring widths are sized to fit the marks. They are layout, not a score.
+import atlas from '../generated/atlas.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const M = atlas.methods;
+const TIERS = atlas.tiers.map((t) => t.t);
+const FAMS = atlas.families;
+const bySlug = new Map(M.map((m) => [m.s, m]));
+const href = (m) => (m.u ? `${base}${m.u}` : null);
+
+// Status wording. The labels are short names; the definitions shown in the page come from
+// frameworks/registry.schema.json through atlas.json, so they quote the registry.
+const STATUS_LABEL = {
+  shipped: 'Shipped', fold: 'Folded', recipe: 'Ships as a recipe', cand: 'Candidate',
+  next: 'Next to build', flag: 'Flagged', pm: 'Deferred to pm-skills', excl: 'Excluded',
+};
+const STATUS_ORDER = Object.keys(STATUS_LABEL).filter((k) => M.some((m) => m.st === k));
+for (const m of M) {
+  if (!STATUS_LABEL[m.st]) throw new Error(`Atlas.astro: no label for registry status "${m.st}" (${m.s}).`);
+}
+const SHIPPED = M.filter((m) => m.st === 'shipped');
+const nLens = SHIPPED.filter((m) => m.cf).length;
+const count = (list, t) => list.filter((m) => m.t === t).length;
+
+// One line that says what the library decided about a method. Used as the hover text.
+const verdictLine = (m) => {
+  const t = `registry tier ${m.t}`;
+  if (m.st === 'shipped') return `${m.cf ? 'shipped as a contested lens' : 'shipped as a skill'}, ${t}${m.g !== m.t ? `, full grade ${m.g}` : ''}`;
+  if (m.st === 'fold') return `folded into ${bySlug.get(m.fi)?.n ?? m.fi}, ${t}`;
+  if (m.st === 'recipe') return `ships as a recipe chain, ${t}`;
+  return `not shipped, status ${m.st} (${atlas.statusDefs[m.st]}), ${t}`;
+};
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// ---- layout (computed at build time) -----------------------------------------------------
+const CX = 430, CY = 430, VB = 860;
+const RING = { S: [16, 74], M: [74, 112], P: [112, 236], V: [236, 268], A: [268, 298], C: [298, 362], X: [362, 396] };
+const GAP = (18 * Math.PI) / 180;
+const famTotal = FAMS.map((_, i) => M.filter((m) => m.f === i).length);
+const famShipped = FAMS.map((_, i) => M.filter((m) => m.f === i && m.st === 'shipped').length);
+const wsum = famTotal.reduce((p, n) => p + n + 6, 0);
+let ang = -Math.PI / 2 + GAP / 2;
+const SECT = famTotal.map((n) => { const a0 = ang; ang += ((2 * Math.PI - GAP) * (n + 6)) / wsum; return [a0, ang]; });
+const polar = (r, a) => [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+const pt = (r, a) => polar(r, a).map((v) => v.toFixed(1)).join(' ');
+const arcPath = (r0, r1, a0, a1) => {
+  const large = a1 - a0 > Math.PI ? 1 : 0;
+  return `M${pt(r1, a0)}A${r1} ${r1} 0 ${large} 1 ${pt(r1, a1)}L${pt(r0, a1)}A${r0} ${r0} 0 ${large} 0 ${pt(r0, a0)}Z`;
+};
+// Place n marks inside one ring-by-family cell, on concentric rows, centered in the cell.
+// Returns null when the cell cannot hold n marks at this spacing.
+function layoutCell(n, r0, r1, a0, a1, sp) {
+  const padR = Math.min(9, (r1 - r0) / 2), padA = 0.045;
+  const span = Math.max(0.01, a1 - a0 - 2 * padA);
+  let rows = [];
+  for (let r = r0 + padR; r <= r1 - padR + 0.01; r += sp) rows.push(r);
+  if (!rows.length) rows = [(r0 + r1) / 2];
+  const capn = rows.map((rr) => Math.floor((rr * span) / sp) + 1);
+  let best = null;
+  for (let k = 1; k <= rows.length && !best; k++) {
+    const starts = [];
+    for (let i = 0; i + k <= rows.length; i++) starts.push(i);
+    const mid = (rows.length - k) / 2;
+    starts.sort((x, y) => Math.abs(x - mid) - Math.abs(y - mid));
+    for (const st of starts) {
+      if (capn.slice(st, st + k).reduce((p, q) => p + q, 0) >= n) { best = [st, k]; break; }
+    }
+  }
+  if (!best) return null;
+  const useRows = rows.slice(best[0], best[0] + best[1]);
+  const useCap = capn.slice(best[0], best[0] + best[1]);
+  const total = useCap.reduce((p, q) => p + q, 0);
+  const counts = useCap.map((c) => Math.min(c, Math.floor((n * c) / total)));
+  let left = n - counts.reduce((p, q) => p + q, 0);
+  for (let idx = counts.length - 1, guard = 0; left > 0 && guard < 10000; guard++) {
+    if (counts[idx] < useCap[idx]) { counts[idx]++; left--; }
+    idx = (idx - 1 + counts.length) % counts.length;
+  }
+  const midA = (a0 + a1) / 2, pts = [];
+  useRows.forEach((rr, ri) => {
+    const c = counts[ri];
+    const step = c > 1 ? Math.min(sp / rr, span / (c - 1)) : 0;
+    for (let q = 0; q < c; q++) pts.push(polar(rr, midA + (q - (c - 1) / 2) * step));
+  });
+  return pts;
+}
+const marks = [];
+FAMS.forEach((_, fi) => {
+  for (const t of TIERS) {
+    const cell = M.filter((m) => m.f === fi && m.t === t)
+      .sort((x, y) => STATUS_ORDER.indexOf(x.st) - STATUS_ORDER.indexOf(y.st) || x.n.localeCompare(y.n));
+    if (!cell.length) continue;
+    // Tighten the spacing until the cell fits, so a registry that grows cannot spill marks out
+    // of their ring. Below 11 the marks touch, so that case is reported at build time.
+    let pts = null, sp = 15;
+    for (; sp >= 6 && !pts; sp -= 1) pts = layoutCell(cell.length, RING[t][0], RING[t][1], SECT[fi][0], SECT[fi][1], sp);
+    if (!pts) throw new Error(`Atlas.astro: ${cell.length} methods do not fit in tier ${t} of family ${fi + 1}. Widen that ring in RING.`);
+    if (sp + 1 < 11) console.warn(`Atlas.astro: tier ${t} of family ${fi + 1} is crowded (${cell.length} marks); consider widening that ring in RING.`);
+    cell.forEach((m, i) => marks.push({ m, x: pts[i][0].toFixed(1), y: pts[i][1].toFixed(1) }));
+  }
+});
+const A0 = -Math.PI / 2 + GAP / 2, A1 = -Math.PI / 2 - GAP / 2 + 2 * Math.PI;
+const famLabels = SECT.map((sec) => polar(413, (sec[0] + sec[1]) / 2).map((v) => v.toFixed(1)));
+const spokes = SECT.flatMap((sec, i) => [sec[0], ...(i === SECT.length - 1 ? [sec[1]] : [])])
+  .map((a) => [...polar(16, a), ...polar(396, a)].map((v) => v.toFixed(1)));
+
+// Example names for the lookup: keep only the ones that resolve to a method in the data.
+const matches = (m, q) => [m.n, ...(m.al || [])].some((x) => x.toLowerCase().includes(q));
+const presets = ['Six Thinking Hats', 'SWOT', 'Cynefin', '5 Whys', 'Inversion', 'Steelmanning', 'TRIZ', 'First principles']
+  .filter((name) => M.some((m) => matches(m, name.toLowerCase())));
+const table = M.slice().sort((x, y) => x.f - y.f || TIERS.indexOf(x.t) - TIERS.indexOf(y.t) || x.n.localeCompare(y.n));
+const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length} shipped skills`, SHIPPED]];
+---
+
+<div class="tfs-atlas not-content" data-base={base}>
+  <div class="atlas-panel atlas-strata">
+    {strata.map(([label, list]) => (
+      <div class="atlas-strata-row">
+        <div class="atlas-small"><strong>{label}</strong><span class="atlas-muted"> by registry tier, at true proportion</span></div>
+        <div class="atlas-strata-bar" role="img" aria-label={`${label} by registry tier: ${TIERS.map((t) => `${t} ${count(list, t)}`).join(', ')}`}>
+          {TIERS.filter((t) => count(list, t)).map((t) => (
+            <span style={`flex:${count(list, t)} 0 0;background:var(--atlas-${t})`} title={`${t}: ${count(list, t)}`}></span>
+          ))}
+        </div>
+        <div class="atlas-strata-key">
+          {TIERS.map((t) => (<span class="atlas-chip"><i style={`background:var(--atlas-${t})`}></i>{t} {count(list, t)}</span>))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="atlas-panel atlas-controls" data-atlas-js hidden>
+    <label class="atlas-label" for="atlas-q">Where did your framework land? Type a name.</label>
+    <input type="search" id="atlas-q" placeholder="Six Thinking Hats, SWOT, inversion" autocomplete="off" />
+    <div class="atlas-row" id="atlas-presets" aria-label="Example names">
+      {presets.map((name) => (<button type="button" class="atlas-pill" data-preset={name}>{name}</button>))}
+    </div>
+    <ul class="atlas-results" id="atlas-results" aria-live="polite"></ul>
+    <div class="atlas-row" id="atlas-status" aria-label="Filter by registry status">
+      {STATUS_ORDER.map((k) => (
+        <button type="button" class="atlas-pill" aria-pressed="true" data-status={k} title={`${k}: ${atlas.statusDefs[k]}`}>
+          {STATUS_LABEL[k]} {M.filter((m) => m.st === k).length}
+        </button>
+      ))}
+    </div>
+    <div class="atlas-row">
+      <button type="button" id="atlas-folds" aria-pressed="false">Show all fold lines</button>
+      <button type="button" id="atlas-reset">Reset the map</button>
+    </div>
+  </div>
+
+  <div class="atlas-panel atlas-plot" id="atlas-plot">
+    <div class="atlas-tip" id="atlas-tip" role="status"></div>
+    <svg viewBox={`0 0 ${VB} ${VB}`} role="img" aria-label={`Radial map of ${M.length} methods by registry tier and family. The table below the map holds the same data.`}>
+      <g>
+        {TIERS.map((t) => (
+          <>
+            <path d={arcPath(RING[t][0], RING[t][1], A0, A1)} class="atlas-band" style={`fill:var(--atlas-${t})`} />
+            <path d={arcPath(RING[t][0], RING[t][1], A0, A1)} class="atlas-band-line" />
+          </>
+        ))}
+      </g>
+      <g>
+        {spokes.map(([x1, y1, x2, y2]) => (<line x1={x1} y1={y1} x2={x2} y2={y2} class="atlas-band-line" />))}
+      </g>
+      <g>
+        {TIERS.map((t) => (
+          <>
+          <rect x={CX - 15} y={CY - (RING[t][0] + RING[t][1]) / 2 - 5} width="9" height="9" rx="2" style={`fill:var(--atlas-${t})`} />
+          <text class="atlas-ring-label" x={CX - 2} y={CY - (RING[t][0] + RING[t][1]) / 2 + 4}>{t}</text>
+          </>
+        ))}
+        {famLabels.map(([x, y], i) => (
+          <text class="atlas-fam-num" data-fam={i} x={x} y={y} text-anchor="middle" dominant-baseline="central">{i + 1}</text>
+        ))}
+      </g>
+      <g id="atlas-fold-layer"></g>
+      <g>
+        {marks.map(({ m, x, y }) => {
+          const Tag = m.u ? 'a' : 'g';
+          return (
+            <Tag class="atlas-mk" href={href(m)} data-s={m.s} data-x={x} data-y={y} transform={`translate(${x},${y})`}>
+              <title>{`${m.n}. ${cap(verdictLine(m))}.`}</title>
+              <circle class="atlas-sel-ring" r="10" />
+              {m.st === 'shipped' && m.cf && <rect class="atlas-lens" x="-5" y="-5" width="10" height="10" transform="rotate(45)" style={`fill:var(--atlas-${m.t})`} />}
+              {m.st === 'shipped' && !m.cf && <circle class="atlas-solid" r="5.6" style={`fill:var(--atlas-${m.t})`} />}
+              {m.st !== 'shipped' && <circle class="atlas-hollow" r="4.3" style={`stroke:var(--atlas-${m.t})`} />}
+              <circle class="atlas-hit" r="9" />
+            </Tag>
+          );
+        })}
+      </g>
+    </svg>
+  </div>
+
+  <div class="atlas-panel atlas-detail" id="atlas-detail" aria-live="polite" data-atlas-js hidden>
+    <p class="atlas-muted">Pick a mark on the map, or type a name above, to see what the library decided about that method.</p>
+  </div>
+
+  <div class="atlas-panel">
+    <div class="atlas-shapes">
+      <span><svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden="true"><circle class="atlas-key-solid" r="5.6" /></svg>Shipped as a skill ({SHIPPED.length - nLens})</span>
+      <span><svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden="true"><rect class="atlas-key-lens" x="-5" y="-5" width="10" height="10" transform="rotate(45)" /></svg>Shipped as a contested lens ({nLens})</span>
+      <span><svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden="true"><circle class="atlas-key-hollow" r="4.3" /></svg>Evaluated and not shipped as a skill ({M.length - SHIPPED.length})</span>
+    </div>
+    <p class="atlas-small">
+      Rings, from the center out:
+      {atlas.tiers.map((t, i) => (<><span class="atlas-chip"><i style={`background:var(--atlas-${t.t})`}></i>{t.t}</span> {t.word}{i < atlas.tiers.length - 1 ? ', ' : '. '}</>))}
+      A mark sits in the ring of its registry tier. For a split grade such as S/M, that is the more conservative letter, and the full grade is printed in the table and the detail panel.
+      The <a href={`${base}/start/evidence-model/`}>evidence model</a> says what each tier means.
+    </p>
+    <p class="atlas-small atlas-muted">Sectors are the {FAMS.length} research families, numbered clockwise from the top. Each row shows shipped skills out of methods evaluated.</p>
+    <div class="atlas-fams" id="atlas-fams">
+      {FAMS.map((name, i) => (
+        <button type="button" aria-pressed="false" data-fam={i}>
+          <span class="atlas-fam-n">{i + 1}</span>
+          <span>
+            {name}
+            <span class="atlas-fam-mini">
+              {TIERS.filter((t) => M.some((m) => m.f === i && m.t === t)).map((t) => (
+                <span style={`width:${M.filter((m) => m.f === i && m.t === t).length * 6}px;background:var(--atlas-${t})`} title={`${t}: ${M.filter((m) => m.f === i && m.t === t).length}`}></span>
+              ))}
+            </span>
+          </span>
+          <span class="atlas-fam-count">{famShipped[i]}/{famTotal[i]}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <details class="atlas-panel atlas-table">
+    <summary>All {M.length} methods as a table</summary>
+    <div class="atlas-table-scroll">
+      <table>
+        <thead><tr><th>Method</th><th>Family</th><th>Registry tier</th><th>Full grade</th><th>Status</th><th>Folded into</th></tr></thead>
+        <tbody>
+          {table.map((m) => (
+            <tr>
+              <td>{m.u ? <a href={href(m)}>{m.n}</a> : m.n}</td>
+              <td>{m.f + 1}. {FAMS[m.f]}</td>
+              <td><span class={`atlas-chip${m.st === 'shipped' ? '' : ' atlas-chip-hollow'}`} style={`--c:var(--atlas-${m.t})`}><i style={`background:var(--atlas-${m.t})`}></i>{m.t}</span></td>
+              <td>{m.st === 'shipped' ? m.g : ''}</td>
+              <td>{STATUS_LABEL[m.st]}{m.cf ? ', contested lens' : ''}</td>
+              <td>{m.fi ? (bySlug.get(m.fi)?.n ?? m.fi) : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</div>
+
+<script>
+  import atlas from '../generated/atlas.json';
+
+  const root = document.querySelector('.tfs-atlas');
+  if (root) {
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const base = root.dataset.base || '';
+    const M = atlas.methods;
+    const FAMS = atlas.families;
+    const bySlug = new Map(M.map((m) => [m.s, m]));
+    const $ = (sel) => root.querySelector(sel);
+    const $$ = (sel) => Array.from(root.querySelectorAll(sel));
+    const STATUS_LABEL = {
+      shipped: 'Shipped', fold: 'Folded', recipe: 'Ships as a recipe', cand: 'Candidate',
+      next: 'Next to build', flag: 'Flagged', pm: 'Deferred to pm-skills', excl: 'Excluded',
+    };
+    const POSTURE = {
+      run_caveat_first: 'run-caveat-first: the deficiency leads, then it still produces the artifact',
+      warn_redirect: 'warn-and-redirect: it leads with the caveat and routes you to a better-grounded move',
+    };
+    const h = (tag, attrs, kids) => {
+      const e = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs || {})) {
+        if (v == null) continue;
+        if (k === 'text') e.textContent = v; else if (k === 'onclick') e.addEventListener('click', v); else e.setAttribute(k, v);
+      }
+      for (const kid of [].concat(kids || [])) e.append(kid);
+      return e;
+    };
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    const chip = (tier, label, hollow) => {
+      const c = h('span', { class: 'atlas-chip' + (hollow ? ' atlas-chip-hollow' : ''), style: `--c:var(--atlas-${tier})` });
+      c.append(h('i', { style: `background:var(--atlas-${tier})` }), label || tier);
+      return c;
+    };
+
+    // The marks were drawn at build time. Read each one's hover text, then drop the native
+    // <title> so that the page's own tooltip is the only one.
+    const node = new Map(), pos = new Map(), tipText = new Map();
+    for (const g of $$('.atlas-mk')) {
+      const s = g.dataset.s;
+      node.set(s, g);
+      pos.set(s, [Number(g.dataset.x), Number(g.dataset.y)]);
+      const t = g.querySelector('title');
+      if (t) { tipText.set(s, t.textContent); t.remove(); }
+    }
+    const state = { sel: null, status: new Set(M.map((m) => m.st)), fam: null, q: '', folds: false };
+    const matchScore = (m, q) => {
+      let best = 0;
+      for (const x of [m.n, ...(m.al || [])].map((v) => v.toLowerCase())) {
+        if (x === q) best = Math.max(best, 3); else if (x.startsWith(q)) best = Math.max(best, 2); else if (x.includes(q)) best = Math.max(best, 1);
+      }
+      return best;
+    };
+    const hits = (q) => M.map((m) => [matchScore(m, q), m]).filter((x) => x[0] > 0)
+      .sort((x, y) => y[0] - x[0] || x[1].n.localeCompare(y[1].n));
+
+    const plot = $('#atlas-plot'), tip = $('#atlas-tip'), foldLayer = $('#atlas-fold-layer'), detail = $('#atlas-detail');
+    const showTip = (ev, s) => {
+      const r = plot.getBoundingClientRect();
+      tip.textContent = tipText.get(s) || '';
+      tip.style.display = 'block';
+      const x = ev.clientX - r.left + plot.scrollLeft + 14, y = ev.clientY - r.top + plot.scrollTop + 14;
+      tip.style.left = Math.max(4, Math.min(x, plot.scrollLeft + r.width - 270)) + 'px';
+      tip.style.top = y + 'px';
+    };
+    const hideTip = () => { tip.style.display = 'none'; };
+
+    const drawFolds = () => {
+      foldLayer.textContent = '';
+      const pairs = [];
+      if (state.folds) for (const m of M) if (m.fi) pairs.push([m.s, m.fi, true]);
+      if (state.sel) {
+        const m = bySlug.get(state.sel);
+        if (m.fi) pairs.push([m.s, m.fi, false]);
+        for (const x of M) if (x.fi === m.s) pairs.push([x.s, m.s, false]);
+      }
+      for (const [a, b, all] of pairs) {
+        const p = pos.get(a), q = pos.get(b);
+        if (!p || !q) continue;
+        const cx = 430 + ((p[0] + q[0]) / 2 - 430) * 0.55, cy = 430 + ((p[1] + q[1]) / 2 - 430) * 0.55;
+        const path = document.createElementNS(SVGNS, 'path');
+        path.setAttribute('class', 'atlas-fold-line' + (all ? ' atlas-fold-all' : ''));
+        path.setAttribute('d', `M${p[0]} ${p[1]}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${q[0]} ${q[1]}`);
+        foldLayer.append(path);
+      }
+    };
+    const applyDim = () => {
+      for (const m of M) {
+        const on = state.status.has(m.st) && (state.fam == null || m.f === state.fam) && (!state.q || matchScore(m, state.q) > 0);
+        node.get(m.s)?.classList.toggle('atlas-dim', !on);
+      }
+      for (const tx of $$('.atlas-fam-num')) tx.classList.toggle('atlas-on', state.fam === Number(tx.dataset.fam));
+    };
+    const methodButton = (m) => h('button', { type: 'button', class: 'atlas-linklike', text: m.n, onclick: () => select(m.s) });
+    const statusSentence = (m) => {
+      if (m.st === 'shipped') return m.cf ? 'Shipped as a contested lens.' : 'Shipped as a skill.';
+      if (m.st === 'fold') return `Folded into ${bySlug.get(m.fi)?.n ?? m.fi}, a shipped skill.`;
+      if (m.st === 'recipe') return 'Ships as a recipe chain, not as a standalone skill.';
+      return `Not shipped. Registry status ${m.st}: ${atlas.statusDefs[m.st]}.`;
+    };
+    const renderDetail = (m) => {
+      detail.textContent = '';
+      const absorbed = M.filter((x) => x.fi === m.s);
+      detail.append(h('div', { class: 'atlas-row' }, [chip(m.t, m.st === 'shipped' ? m.g : m.t, m.st !== 'shipped'), h('span', { class: 'atlas-tag', text: STATUS_LABEL[m.st] })]));
+      detail.append(h('h3', { text: m.n }));
+      detail.append(h('p', { class: 'atlas-small', text: cap(m.o).replace(/\.$/, '') + '.' }));
+      const dl = h('dl');
+      const row = (k, v) => { dl.append(h('dt', { text: k }), h('dd', null, v)); };
+      row('Status', statusSentence(m));
+      const word = atlas.tiers.find((t) => t.t === m.t)?.word;
+      if (m.st === 'shipped' && m.g !== m.t) row('Grade', `Full grade ${m.g}. Registry tier ${m.t} (${word}), the more conservative letter. The mark sits in ring ${m.t}.`);
+      else row('Tier', `Registry tier ${m.t}: ${word}.`);
+      if (m.cf) row('Posture', (POSTURE[m.cf] || m.cf) + '. It is recommended only when you name it.');
+      if (m.st !== 'shipped') row('Verdict', m.v);
+      row('Family', `${m.f + 1}. ${FAMS[m.f]}`);
+      if (m.fi && bySlug.get(m.fi)) row('Folded into', methodButton(bySlug.get(m.fi)));
+      if (absorbed.length) row('Absorbed', absorbed.flatMap((x, i) => (i ? [', ', methodButton(x)] : [methodButton(x)])));
+      if (m.al) row('Also called', m.al.join(', '));
+      if (m.tm) row('Trademark', m.tm);
+      detail.append(dl);
+      if (m.u) {
+        const label = m.st === 'shipped' ? 'Open the skill page' : m.st === 'recipe' ? 'Open the recipe page' : 'Open its library page';
+        detail.append(h('p', { class: 'atlas-small' }, h('a', { href: base + m.u, text: label })));
+      }
+    };
+    const select = (s) => {
+      if (state.sel) node.get(state.sel)?.classList.remove('atlas-sel');
+      state.sel = s;
+      node.get(s)?.classList.add('atlas-sel');
+      drawFolds();
+      renderDetail(bySlug.get(s));
+    };
+    const results = $('#atlas-results'), input = $('#atlas-q');
+    const renderLookup = () => {
+      results.textContent = '';
+      if (!state.q) return;
+      const found = hits(state.q);
+      if (!found.length) { results.append(h('li', { class: 'atlas-small atlas-muted', text: 'No method in the registry has that name or alias.' })); return; }
+      for (const [, m] of found.slice(0, 7)) {
+        const b = h('button', { type: 'button', onclick: () => select(m.s) }, [h('strong', { text: m.n }), ': ' + (tipText.get(m.s) || '').replace(m.n + '. ', '').replace(/^./, (c) => c.toLowerCase())]);
+        results.append(h('li', null, b));
+      }
+      if (found.length > 7) results.append(h('li', { class: 'atlas-small atlas-muted', text: `${found.length - 7} more match. Keep typing to narrow the list.` }));
+    };
+    const setQuery = (q, pick) => {
+      input.value = q;
+      state.q = q.trim().toLowerCase();
+      renderLookup(); applyDim();
+      if (pick && state.q) { const found = hits(state.q); if (found.length) select(found[0][1].s); }
+    };
+
+    for (const g of node.values()) {
+      const s = g.dataset.s;
+      // With JS on, a click opens the detail panel, which carries the link to the page.
+      g.addEventListener('click', (ev) => { if (!ev.ctrlKey && !ev.metaKey && !ev.shiftKey) { ev.preventDefault(); select(s); } });
+      g.addEventListener('pointerenter', (ev) => showTip(ev, s));
+      g.addEventListener('pointermove', (ev) => showTip(ev, s));
+      g.addEventListener('pointerleave', hideTip);
+    }
+    input.addEventListener('input', () => { state.q = input.value.trim().toLowerCase(); renderLookup(); applyDim(); });
+    for (const b of $$('#atlas-presets button')) b.addEventListener('click', () => setQuery(b.dataset.preset, true));
+    for (const b of $$('#atlas-status button')) {
+      b.addEventListener('click', () => {
+        const k = b.dataset.status;
+        if (state.status.has(k)) state.status.delete(k); else state.status.add(k);
+        b.setAttribute('aria-pressed', state.status.has(k) ? 'true' : 'false');
+        applyDim();
+      });
+    }
+    const famButtons = $$('#atlas-fams button');
+    for (const b of famButtons) {
+      b.addEventListener('click', () => {
+        const i = Number(b.dataset.fam);
+        state.fam = state.fam === i ? null : i;
+        for (const x of famButtons) x.setAttribute('aria-pressed', state.fam === Number(x.dataset.fam) ? 'true' : 'false');
+        applyDim();
+      });
+    }
+    const foldsBtn = $('#atlas-folds');
+    foldsBtn.addEventListener('click', () => {
+      state.folds = !state.folds;
+      foldsBtn.setAttribute('aria-pressed', state.folds ? 'true' : 'false');
+      drawFolds();
+    });
+    const emptyDetail = detail.innerHTML;
+    $('#atlas-reset').addEventListener('click', () => {
+      state.status = new Set(M.map((m) => m.st)); state.fam = null; state.folds = false;
+      if (state.sel) node.get(state.sel)?.classList.remove('atlas-sel');
+      state.sel = null;
+      detail.innerHTML = emptyDetail;
+      for (const b of $$('#atlas-status button')) b.setAttribute('aria-pressed', 'true');
+      for (const b of famButtons) b.setAttribute('aria-pressed', 'false');
+      foldsBtn.setAttribute('aria-pressed', 'false');
+      setQuery('', false); drawFolds();
+    });
+    for (const e of $$('[data-atlas-js]')) e.hidden = false;
+    root.classList.add('atlas-js');
+  }
+</script>
+
+<style is:global>
+  /* Tier colors are the site's tier-badge colors (src/styles/custom.css), so a tier has one
+     color everywhere. On the map, ring position and the ring label carry the tier; color repeats it. */
+  .tfs-atlas {
+    --atlas-S: #16a34a; --atlas-M: #3b82f6; --atlas-P: #d97706; --atlas-V: #a855f7;
+    --atlas-A: #78716c; --atlas-C: #9ca3af; --atlas-X: #ef4444;
+    --atlas-line: var(--sl-color-gray-5);
+    --atlas-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    display: flex; flex-direction: column; gap: 0.9rem; margin-block: 1rem;
+  }
+  .tfs-atlas [hidden] { display: none !important; }
+  .tfs-atlas .atlas-panel { border: 1px solid var(--atlas-line); border-radius: 0.6rem; padding: 0.75rem 0.9rem; }
+  .tfs-atlas .atlas-small { font-size: 0.85rem; line-height: 1.5; margin: 0; }
+  .tfs-atlas .atlas-muted { color: var(--sl-color-gray-3); }
+  .tfs-atlas .atlas-row { display: flex; flex-wrap: wrap; gap: 0.35rem 0.4rem; align-items: center; }
+  .tfs-atlas button { font: inherit; font-size: 0.85rem; color: var(--sl-color-text); background: var(--sl-color-gray-6); border: 1px solid var(--atlas-line); border-radius: 0.4rem; padding: 0.2rem 0.65rem; cursor: pointer; }
+  .tfs-atlas button:hover { border-color: var(--sl-color-accent); }
+  .tfs-atlas button.atlas-pill { border-radius: 999px; font-size: 0.8rem; }
+  /* A pressed toggle is marked with the text color, which reads in both themes. */
+  .tfs-atlas button[aria-pressed='true'] { border-color: var(--sl-color-text); box-shadow: inset 0 0 0 1px var(--sl-color-text); font-weight: 600; }
+  .tfs-atlas #atlas-status button[aria-pressed='false'] { opacity: 0.55; text-decoration: line-through; }
+  .tfs-atlas button.atlas-linklike { border: 0; background: none; padding: 0; color: var(--sl-color-text-accent); text-decoration: underline; font-size: inherit; }
+
+  .tfs-atlas .atlas-chip { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--atlas-mono); font-size: 0.78rem; font-weight: 600; border: 1px solid var(--atlas-line); border-radius: 0.3rem; padding: 0 0.35rem 0 0.25rem; white-space: nowrap; }
+  .tfs-atlas .atlas-chip i { width: 0.6rem; height: 0.6rem; border-radius: 2px; display: inline-block; }
+  .tfs-atlas .atlas-chip-hollow i { background: var(--sl-color-bg) !important; border: 2px solid var(--c); }
+  .tfs-atlas .atlas-tag { font-family: var(--atlas-mono); font-size: 0.72rem; border: 1px solid var(--atlas-line); border-radius: 0.3rem; padding: 0 0.35rem; color: var(--sl-color-gray-2); }
+
+  .tfs-atlas .atlas-strata { display: flex; flex-direction: column; gap: 0.7rem; }
+  .tfs-atlas .atlas-strata-row { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: 0.35rem 0.9rem; align-items: center; }
+  .tfs-atlas .atlas-strata-bar { display: flex; gap: 2px; height: 1.5rem; }
+  .tfs-atlas .atlas-strata-bar span { min-width: 3px; border-radius: 3px; }
+  .tfs-atlas .atlas-strata-key { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.25rem 0.35rem; }
+  @media (max-width: 40rem) {
+    .tfs-atlas .atlas-strata-row { grid-template-columns: 1fr; }
+    .tfs-atlas .atlas-strata-key { grid-column: 1; }
+  }
+
+  .tfs-atlas .atlas-controls { display: flex; flex-direction: column; gap: 0.5rem; }
+  .tfs-atlas .atlas-label { font-weight: 600; font-size: 0.9rem; }
+  .tfs-atlas #atlas-q { font: inherit; padding: 0.35rem 0.6rem; border: 1px solid var(--atlas-line); border-radius: 0.4rem; background: var(--sl-color-bg); color: var(--sl-color-text); width: 100%; max-width: 28rem; }
+  .tfs-atlas .atlas-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+  .tfs-atlas .atlas-results button { width: 100%; text-align: left; white-space: normal; line-height: 1.4; }
+
+  .tfs-atlas .atlas-plot { position: relative; overflow-x: auto; padding: 0.4rem; }
+  .tfs-atlas .atlas-plot svg { display: block; width: 100%; min-width: 540px; height: auto; }
+  .tfs-atlas .atlas-band { opacity: 0.12; }
+  .tfs-atlas .atlas-band-line { fill: none; stroke: var(--atlas-line); stroke-width: 1; }
+  .tfs-atlas .atlas-ring-label { font-family: var(--atlas-mono); font-size: 13px; font-weight: 600; fill: var(--sl-color-text); }
+  .tfs-atlas .atlas-fam-num { font-family: var(--atlas-mono); font-size: 12px; fill: var(--sl-color-gray-3); }
+  .tfs-atlas .atlas-fam-num.atlas-on { fill: var(--sl-color-text); font-weight: 700; }
+  .tfs-atlas .atlas-mk { cursor: pointer; transition: opacity 0.2s; }
+  .tfs-atlas .atlas-mk.atlas-dim { opacity: 0.12; }
+  .tfs-atlas .atlas-hit { fill: transparent; }
+  .tfs-atlas .atlas-sel-ring { fill: none; stroke: var(--sl-color-text); stroke-width: 1.6; opacity: 0; }
+  .tfs-atlas .atlas-mk:hover .atlas-sel-ring, .tfs-atlas .atlas-mk.atlas-sel .atlas-sel-ring { opacity: 1; }
+  .tfs-atlas .atlas-solid { stroke: var(--sl-color-bg); stroke-width: 1.5; }
+  .tfs-atlas .atlas-lens { stroke: var(--sl-color-text); stroke-width: 1.3; }
+  .tfs-atlas .atlas-hollow { fill: var(--sl-color-bg); stroke-width: 2.3; }
+  .tfs-atlas .atlas-fold-line { fill: none; stroke: var(--sl-color-text); stroke-width: 1.1; opacity: 0.5; }
+  .tfs-atlas .atlas-fold-line.atlas-fold-all { opacity: 0.18; }
+  .tfs-atlas .atlas-tip { display: none; position: absolute; z-index: 2; max-width: 260px; font-size: 0.8rem; line-height: 1.4; padding: 0.35rem 0.55rem; border-radius: 0.4rem; border: 1px solid var(--atlas-line); background: var(--sl-color-bg-nav); color: var(--sl-color-text); pointer-events: none; }
+
+  .tfs-atlas .atlas-detail { display: flex; flex-direction: column; gap: 0.45rem; }
+  .tfs-atlas .atlas-detail h3 { margin: 0; font-size: 1.15rem; }
+  .tfs-atlas .atlas-detail p { margin: 0; }
+  .tfs-atlas .atlas-detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.9rem; margin: 0; font-size: 0.85rem; }
+  .tfs-atlas .atlas-detail dt { color: var(--sl-color-gray-3); }
+  .tfs-atlas .atlas-detail dd { margin: 0; }
+
+  .tfs-atlas .atlas-shapes { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.85rem; margin-bottom: 0.5rem; }
+  .tfs-atlas .atlas-shapes span { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .tfs-atlas .atlas-key-solid { fill: var(--sl-color-gray-2); }
+  .tfs-atlas .atlas-key-lens { fill: var(--sl-color-gray-3); stroke: var(--sl-color-text); stroke-width: 1.3; }
+  .tfs-atlas .atlas-key-hollow { fill: var(--sl-color-bg); stroke: var(--sl-color-gray-2); stroke-width: 2.3; }
+  .tfs-atlas .atlas-fams { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.35rem; margin-top: 0.5rem; }
+  .tfs-atlas .atlas-fams button { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: 0.4rem; align-items: start; text-align: left; padding: 0.3rem 0.5rem; }
+  .tfs-atlas:not(.atlas-js) .atlas-fams button { cursor: default; }
+  .tfs-atlas .atlas-fam-n { font-family: var(--atlas-mono); color: var(--sl-color-gray-3); }
+  .tfs-atlas .atlas-fam-mini { display: flex; gap: 1px; height: 0.5rem; margin-top: 0.2rem; }
+  .tfs-atlas .atlas-fam-mini span { height: 0.5rem; }
+  .tfs-atlas .atlas-fam-count { font-family: var(--atlas-mono); font-size: 0.75rem; color: var(--sl-color-gray-3); }
+
+  .tfs-atlas .atlas-table summary { cursor: pointer; font-weight: 600; }
+  .tfs-atlas .atlas-table-scroll { overflow-x: auto; margin-top: 0.6rem; }
+  .tfs-atlas .atlas-table table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+  .tfs-atlas .atlas-table th, .tfs-atlas .atlas-table td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--atlas-line); vertical-align: top; }
+  .tfs-atlas .atlas-table th { color: var(--sl-color-gray-2); font-weight: 600; white-space: nowrap; }
+</style>

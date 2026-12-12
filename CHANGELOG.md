@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Added
 
+- **The map page draws every method the library evaluated, not only the skills it shipped (#283).** `/explore/map/` now holds an evidence atlas: all 150 registry rows, placed by research family (13 sectors) and registry tier (7 rings). A filled mark is a shipped skill, a diamond is a shipped contested lens, and a hollow mark is a method that was evaluated and not shipped as a skill. A name lookup answers "where did my framework land?" from registry names and aliases, and it is a lookup, not a recommendation. Every mark links to its skill, recipe or library page, and a table on the page holds the same data. The atlas replaces the Mermaid skill map, which drew the 66 shipped skills only. The list of shipped skills by domain and the lifecycle diagram stay on the page. The atlas groups by the registry's 13 research families, while the rest of the site groups by 12 domains, and the page says so. `gen-site.mjs` writes the data to `site/src/generated/atlas.json`, and `site/src/components/Atlas.astro` renders the map at build time, so it reads with JavaScript off.
+
 - **The wave-5 research brief is committed, and wave 5 is unparked (#278).** `docs/internal/research/2026-12-12-wave5-research-brief.md` names the ten leads that wave 4 held over, the leads that no wave-4 run reached, and the thin families with the reason each one is thin. It adds six evidence rules from the wave-4 vetting rounds, and a closed list of earlier judgments that the dedup appendix cannot show. The backlog records the 2026-12-12 CrossRef sweep, which found no new retraction. No research result is in this change.
 
 ### Changed
