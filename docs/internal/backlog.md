@@ -528,7 +528,7 @@ A brainstorm session on visuals and interactivity scored 30 ideas and built thre
 | D5 (what follows the atlas and the relay?) | The fold lineage panel, then the method label. |
 | D6 (what happens to the findings?) | One small fix PR before any build. |
 
-**Order of the work:** the fix PR (merged as #281), the site-wide tier rule (#282), the atlas, the recipe relay, the fold lineage panel, then the method label. The fit playground waits. This order does not rank the visual work against the bundles in [Priority order](#priority-order-2026-11-29); that ranking is the maintainer's.
+**Order of the work:** the fix PR (merged as #281), the site-wide tier rule (#282), the atlas (#283), the recipe relay, the fold lineage panel, then the method label. The fit playground waits. This order does not rank the visual work against the bundles in [Priority order](#priority-order-2026-11-29); that ranking is the maintainer's.
 
 **The findings, and where each stands:**
 
@@ -542,17 +542,17 @@ A brainstorm session on visuals and interactivity scored 30 ideas and built thre
 - **Fixed in #282: F7 (the by-evidence page omitted the three X-tier lenses), found while fixing F6.** `groupOrder` in `gen-site.mjs` had no entry for the X group, so `think-five-whys`, `think-swot` and `think-analysis-of-competing-hypotheses` appeared in no section. The troubleshooting page links to the by-evidence page as the place that shows them. The list dated from #19, before any contested lens shipped, so the omission was probably an oversight. That is an inference, and nobody has confirmed it. The group order is now built from the tier list, and the page has a "Poor or contradictory evidence" section that says its three methods are contested lenses.
 - **Open, small: a showcase premortem keeps present-tense causes.** `mira-launch-premortem` declares the failure in the past tense, but its register causes are in the present tense. The template asks for the past tense. Only that one page was checked; the other two showcase premortems were not.
 
-**D1 as built on 2026-12-12 (the atlas PR, #283, open for the maintainer to review):**
+**D1 as built on 2026-12-12 (the atlas PR, #283):**
 
 - **What the page is now.** `/explore/map/` draws all 150 registry rows by registry family (13 sectors) and registry tier (7 rings). The Mermaid skill map is removed. The text list of shipped skills by domain and the lifecycle diagram stay on the page.
 - **Two groupings, named on the page.** The atlas uses the registry's 13 research families. The rest of the site uses 12 domains. The page says so above the domain list. A family does not link to a domain page, because the two groupings do not map one to one.
 - **The famous-name lookup from D4 ships inside it.** It matches registry names and aliases by exact, prefix and substring match. It is a lookup, not a fit recommendation, and nothing about it is measured.
 - **Every mark links to a page.** 66 marks link to skill pages, 79 to library pages and 5 to recipe pages. With JavaScript off, the map, the two strata bars, the family key and the full table still render, and each mark is still a link.
 - **Ring widths are layout, not a score.** Each ring is sized to hold its marks. The page legend says that a wider ring does not mean more evidence.
-- **New finding F8 (the tier palette fails two palette checks).** The atlas reuses the site's tier badge colors so that a tier has one color everywhere. A chart palette validator fails two of them on the chroma floor: A (`#78716c`) and C (`#9ca3af`) read as gray. C also has 2.54 to 1 contrast on a white surface, under the 3 to 1 floor. On the map itself, ring position and ring letter also carry the tier, and the table prints it. The small bars in the family key use color with a hover title only. The validator also fails C on the lightness band against a dark surface. Changing the palette is a site-wide decision and is not made here.
+- **New finding F8 (the tier palette fails a chart palette validator).** The atlas reuses the site's tier badge colors so that a tier has one color everywhere. A chart palette validator fails two of them on the chroma floor: A (`#78716c`) and C (`#9ca3af`) read as gray. C also has 2.54 to 1 contrast on a white surface, under the 3 to 1 floor. On the map itself, ring position and ring letter also carry the tier, and the table prints it. The small bars in the family key use color with a hover title only. The validator also fails C on the lightness band against a dark surface. Changing the palette is a site-wide decision and is not made here.
 - **New finding F9 (the library index calls the five recipe rows "Candidate").** `LIB_STATUS` in `gen-site.mjs` maps the registry status `recipe` to "Candidate", and the index adds "(dossier pending)". Each of the five ships as a recipe chain. The atlas labels them "Ships as a recipe" and links each to its recipe page. The library index is not changed here.
 - **The Mermaid count moves.** The site now has 22 Mermaid diagrams on 22 pages, down from 23 on 22. The Mermaid 12 entry in this file counted the skill map as one of its three checked diagrams, and that diagram no longer exists.
-- **Assistive technology is untested.** The map is a group of 150 labeled links, and the table holds the same data. No one has walked the page with a keyboard or a screen reader.
+- **No screen reader has read the page.** The map is a group of 150 labeled links with a skip link ahead of it, and the table holds the same data. The keyboard path was checked with real key presses: Tab shows a mark's tooltip, and Enter opens its detail panel.
 - **Not built yet:** D3 (the recipe relay) and D5 (the fold lineage panel, then the method label).
 
 ## Carried only in session logs until 2026-11-29
