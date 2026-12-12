@@ -9,7 +9,7 @@ generated_status: true
 
 ## What it is
 
-Structured Self-Critique is a challenge technique from intelligence tradecraft. The team that produced an analysis reviews it before the analysis is finalized. The team assumes that its key judgment is wrong, and then it works through a fixed set of questions about how the judgment was reached. Richards J. Heuer Jr. and Randolph H. Pherson codified it in *Structured Analytic Techniques for Intelligence Analysis*. In the second edition (CQ Press) it is section 9.2 of Chapter 9, "Challenge Analysis", and it sits directly after section 9.1, "Premortem Analysis". This run read that table of contents first-hand on the publisher's page. The third edition's table of contents lists only "8.2 Challenge Analysis Techniques" and does not name the technique, so its place in the current edition is unconfirmed.
+Structured Self-Critique is a challenge technique from intelligence tradecraft. The team that produced an analysis reviews it before the analysis is finalized. The team takes a critic's role toward its key judgment, and then it works through a fixed set of questions about how the judgment was reached. Richards J. Heuer Jr. and Randolph H. Pherson codified it in *Structured Analytic Techniques for Intelligence Analysis*. In the second edition (CQ Press) it is section 9.2 of Chapter 9, "Challenge Analysis", and it sits directly after section 9.1, "Premortem Analysis". This run read that table of contents first-hand on the publisher's page. The third edition's table of contents lists only "8.2 Challenge Analysis Techniques" and does not name the technique, so its place in the current edition is unconfirmed.
 
 **The method section, read 2026-12-12.** The vetting run of 2026-11-30 could not reach the book's method section, and its verifier disputed the fold target on that ground. The maintainer then supplied a copy of the second edition (2015), and section 9.2, pp. 245-249, was read in full. In paraphrase, the method has three moves:
 
@@ -48,7 +48,7 @@ It misleads or wastes effort in five cases.
 - **The authors share their own blind spots.** The technique is self-administered by design. A team that missed a gap while writing the analysis may miss it again while critiquing it. The library rejected a self-administered cognitive-bias checklist on this ground (registry row `cognitive-bias-checklist`, which cites the bias blind spot literature). Structured Self-Critique asks about process rather than biases, so that rejection does not transfer directly, but the same caution applies.
 - **The agent form critiques itself in the same context.** Experiments on language models show that a model that re-reads and critiques its own answer, with no new information, often fails to improve the answer and can make it worse (Huang et al. 2024; Kamoi et al. 2024). Those studies tested generic self-correction prompts on question-answering and reasoning tasks. They did not test a checklist about sources and assumptions, so they bound the agent form rather than refute the technique.
 - **The checklist becomes a ritual.** A list that is answered "yes" line by line adds confidence without adding scrutiny. The checklist only works when each answer must name a specific source, gap or alternative.
-- **Role-played dissent is weaker than real dissent.** The authors play their own critics. The shipped `think-red-team-light` dossier records that role-played devil's advocacy does not reproduce the gains of authentic minority dissent (Nemeth, Brown and Rogers 2001, as cited there). For a high-stakes judgment, a real dissenting reviewer is the stronger check. The book's own answer to this is to make the whole team the critic rather than one member (p. 249), which changes who plays the role but not that it is played.
+- **Role-played dissent is weaker than real dissent.** The authors play their own critics. The shipped `think-red-team-light` dossier records that role-played devil's advocacy does not reproduce the gains of authentic minority dissent (Nemeth, Brown and Rogers 2001, as cited there). For a high-stakes judgment, a real dissenting reviewer is the stronger check. The book makes a related point: a lone critic tends to make the team defensive, so it gives the critic's role to the whole team (p. 249). That changes who plays the role, not whether the dissent is authentic.
 - **The problem is a plan's failure over time, not a judgment's soundness.** That job belongs to `think-premortem`.
 
 ## What the evidence says
@@ -88,7 +88,7 @@ The test maps each working part to the shipped skill text that already carries i
 | Question: what are the gaps, and what does absent information indicate? | `think-consider-the-unknowns` enumerates the evidence not in hand and re-rates confidence against the gap | High on this item |
 | Questions: were assumptions evaluated, was contrary evidence ignored, were alternatives considered? | `think-ladder-of-inference-check` flags the riskiest leap and tests an alternative interpretation; `think-what-would-have-to-be-true` ranks the load-bearing assumptions | High on these items |
 | Question: were diverse perspectives sought? | `think-parallel-perspectives-review`; `think-authentic-dissent` for real rather than constructed dissent | Medium |
-| Questions: did deception go undetected, were agency and structural factors considered? | No shipped skill | None, but these are domain prompts for intelligence work, not a general move |
+| Questions: did deception go undetected (in the book), were agency and structural factors considered (in the Manifold adaptation only)? | No shipped skill | None, but these are domain prompts for intelligence work, not a general move |
 
 The stance is shared with `think-red-team-light` well above the 20 percent ceiling. The checklist content is spread across six shipped skills, and three of them already run as the `audit-reasoning` recipe (`think-evidence-vs-inference-sort`, then `think-ladder-of-inference-check`, then `think-parallel-perspectives-review`). Once both parts are mapped, no distinct durable move remains. The method is not a Build.
 
@@ -99,7 +99,7 @@ The stance is shared with `think-red-team-light` well above the 20 percent ceili
 **The runner-up homes, and why each loses.**
 
 - **The `audit-reasoning` recipe** carries most of the checklist content. It lacks the stance and the pre-release posture, so it covers the scaffold and not the mechanism. A recipe verdict would also duplicate a recipe that already exists.
-- **`think-premortem`** is Heuer and Pherson's adjacent technique, section 9.1 in the second edition. It shares the "assume it went wrong" reframe. It aims that reframe at a plan's failure over time and converts causes into tripwires and kill criteria. Structured Self-Critique aims at the soundness of a judgment. `think-red-team-light`'s own "When NOT to Use" routes failure over time to the premortem, which keeps that boundary.
+- **`think-premortem`** is Heuer and Pherson's adjacent technique, section 9.1 in the second edition. It shares the move of turning a critical eye on the team's own work, and the book recommends Structured Self-Critique as its follow-up. The premortem assumes the plan failed and aims at failure over time and converts causes into tripwires and kill criteria. Structured Self-Critique aims at the soundness of a judgment. `think-red-team-light`'s own "When NOT to Use" routes failure over time to the premortem, which keeps that boundary.
 
 **The boundary with the draft-blind verification candidate.** A draft-visible critique that builds objections is this fold. The separate `draft-blind-verification` candidate writes claim-level verification questions and answers each one independently. Its vetted dossier corrected the earlier boundary: its distinctness rests on that claim-verification move, and blindness to the draft is the constraint that makes the move work best. Structured Self-Critique asks process questions about the whole analysis and answers none of them independently, so the boundary holds.
 
@@ -115,9 +115,9 @@ The stance is shared with `think-red-team-light` well above the 20 percent ceili
 | Changes in the broad environment | Yes | Yes, as outside forces |
 | Deception | Yes | Yes |
 | Analytic process | No: it asks what the team did | No; `think-ladder-of-inference-check` audits the reasoning |
-| Anomalous evidence | No: it asks what was set aside | No |
-| Alternative decision models | No: it asks which models the judgment assumed | No |
-| Cultural expertise | No: it asks who the team consulted | No |
+| Anomalous evidence | No: it asks what was set aside | No; no home in the library |
+| Alternative decision models | No: it asks which models the judgment assumed | No; no home in the library |
+| Cultural expertise | No: it asks who the team consulted | No; no home in the library |
 
 The seed list carries its own P grade inside a skill graded M, in the way `think-evidence-vs-inference-sort` labels its optional E-Prime rewrite. The questions are written for general use: the book's intelligence-specific framing (foreign governments, national estimates) is dropped.
 

@@ -191,7 +191,7 @@ The maintainer answered all sixteen decisions on 2026-12-04, taking the recommen
 | 2. `e-prime-translation`, A to C | Admit | The admission PR |
 | 3. `targeted-experience-narratives`, M to C | Admit | The admission PR, with decision 16 |
 | 4. `distanced-self-reflection`, M to P | Admit | The admission PR |
-| 5. `structured-self-critique` target | **Hold** as preliminary on 2026-12-04; **Admit** on 2026-12-12 with the target unchanged | Pages 245-249 read 2026-12-12. Step 2 of `think-red-team-light` gains an optional seed list of the seven question areas a fresh subagent can answer from the thesis and its evidence, graded P on its own. The four that need the reasoning trail are left to `think-ladder-of-inference-check` |
+| 5. `structured-self-critique` target | **Hold** as preliminary on 2026-12-04; **Admit** on 2026-12-12 with the target unchanged | Pages 245-249 read 2026-12-12. Step 2 of `think-red-team-light` gains an optional seed list of the seven question areas a fresh subagent can answer from the thesis and its evidence, graded P on its own. The four that need the reasoning trail are left out; only the analytic-process question has a home, in `think-ladder-of-inference-check` |
 | 6. `linear-sequential-unmasking` | Admit | The admission PR |
 | 7. `moral-foundations-deliberation` | Admit | The admission PR |
 | 8. `robust-decision-making` | Admit, after rewording the tier reason around Popper (2019) | The admission PR |

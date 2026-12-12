@@ -32,6 +32,7 @@ When asked to red team, follow these steps:
 
 1. **State the thesis fairly** in one or two sentences - the proposal being attacked, in its strongest honest form.
 2. **Build the strongest objections.** Where a fresh subagent is available, give it only the thesis as stated in step 1 and the evidence the thesis rests on, never the reasoning or drafts that produced it, and let it build the objections there, since a subagent that never argued for the thesis beats this context merely told to suspend its cooperative stance; without one, build them here. Adopt a genuinely adversarial stance and construct the best case against it: where it is weakest, what an informed critic or competitor would attack, what evidence cuts against it. Steelman, do not strawman.
+
    Optional, to aim the objections at how the thesis was reached as well as at what it claims: seed the critique with these questions, folded in from Structured Self-Critique. Each one can be answered from the thesis and its evidence alone, so each fits the fresh subagent.
    - **Uncertainty:** does the question have one findable answer, or does it depend on how unknown factors play out, and does the thesis claim more confidence than that allows?
    - **Load-bearing assumptions:** which one or two assumptions would sink the thesis if wrong, how well supported is each, and what could make it wrong?
@@ -41,7 +42,7 @@ When asked to red team, follow these steps:
    - **Outside forces:** what change, independent of the thesis, could decide whether it holds?
    - **Deception:** does any source the thesis relies on have a motive and the means to mislead?
 
-   Each answer must name a specific assumption, gap or item of evidence, because a list answered "yes" line by line adds confidence without adding scrutiny. The method's process questions (whether alternatives were weighed, what evidence was set aside, which models of the decision were considered, whether the right expertise was consulted) need the reasoning trail, which the subagent never sees. Audit those with `think-ladder-of-inference-check` instead.
+   Each answer must name a specific assumption, gap or item of evidence, because a list answered "yes" line by line adds confidence without adding scrutiny. The method's process questions (whether alternatives were weighed, what evidence was set aside, which models of the decision were considered, whether the right expertise was consulted) need the reasoning trail, which the subagent never sees, so they are left out. To audit how the conclusion was reached, use `think-ladder-of-inference-check`.
 3. **Rank by force.** Order the objections by how much damage they do if true, not by how easy they are to raise.
 4. **Test each.** For the top objections, state how the thesis would have to answer them, and whether it plausibly can.
 5. **Verdict.** Say which objections are decisive (would sink or substantially change the plan) and which are survivable. For high stakes, note whether a real, independent dissenting view should be sought, given this is constructed dissent.
