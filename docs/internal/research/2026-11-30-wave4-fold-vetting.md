@@ -25,7 +25,7 @@
 - `tetralemma` and `e-prime-translation` each moved from A to C. In both, the anecdotal evidence belongs to a different form from the one the fold carries, so the split-read rule gives the lower grade.
 - `distanced-self-reflection` moved from M to P. The best evidence is a human diary habit, and no tested manipulation is the one-shot restatement that the fold carries.
 
-**One verifier disputes a fold target.** The `structured-self-critique` verifier argues that the stance-versus-checklist split behind the target is unresolved. It recommends marking the target provisional or moving it to `ladder-of-inference-check`. The engine and the verifier both name Heuer and Pherson, second edition, pp. 245-249, as the single source that decides it. Neither read it.
+**One verifier disputes a fold target.** The `structured-self-critique` verifier argues that the stance-versus-checklist split behind the target is unresolved. It recommends marking the target provisional or moving it to `ladder-of-inference-check`. The engine and the verifier both name Heuer and Pherson, second edition, pp. 245-249, as the single source that decides it. Neither read it. **Resolved 2026-12-12:** the maintainer supplied the book, the method section was read, and it supports the stance reading, so the target stays `red-team-light`. The row's [dossier](../../../frameworks/structured-self-critique/dossier.md) has the read.
 
 Each candidate was staged with three files, which would move on admission:
 
@@ -191,7 +191,7 @@ The maintainer answered all sixteen decisions on 2026-12-04, taking the recommen
 | 2. `e-prime-translation`, A to C | Admit | The admission PR |
 | 3. `targeted-experience-narratives`, M to C | Admit | The admission PR, with decision 16 |
 | 4. `distanced-self-reflection`, M to P | Admit | The admission PR |
-| 5. `structured-self-critique` target | **Hold** as preliminary | Read Heuer and Pherson, 2nd edition, pp. 245-249, then decide the target. Tracked under B4 in [the backlog](../backlog.md) |
+| 5. `structured-self-critique` target | **Hold** as preliminary on 2026-12-04; **Admit** on 2026-12-12 with the target unchanged | Pages 245-249 read 2026-12-12. Step 2 of `think-red-team-light` gains an optional seed list of the seven question areas a fresh subagent can answer from the thesis and its evidence, graded P on its own. The four that need the reasoning trail are left out; only the analytic-process question has a home, in `think-ladder-of-inference-check` |
 | 6. `linear-sequential-unmasking` | Admit | The admission PR |
 | 7. `moral-foundations-deliberation` | Admit | The admission PR |
 | 8. `robust-decision-making` | Admit, after rewording the tier reason around Popper (2019) | The admission PR |
@@ -209,7 +209,7 @@ Decisions 12 and 14 change procedure steps in shipped skills. The routing catalo
 ## What this vetting does not establish
 
 - No skill was built or measured, and no verdict proposes one. Several of the skill-text edits that the folds name had already shipped before this vetting, and the remaining ones are open decisions above.
-- The primary text that decides the `structured-self-critique` target, Heuer and Pherson, second edition, pp. 245-249, stayed out of reach for both the engine and the verifier. So did the third-edition table of contents.
+- The primary text that decides the `structured-self-critique` target, Heuer and Pherson, second edition, pp. 245-249, stayed out of reach for both the engine and the verifier. So did the third-edition table of contents. The second edition's pages were read on 2026-12-12; the third edition is still unchecked.
 - Other sources stayed out of reach for the engines or the verifiers: the full texts of Shaffer et al. (2016), Gordon and Hayward (1968), Weimer-Jehle (2006), Thiem (2021), Dul (2016), Popper (2019), Kukucka and Quigley-McBride (2025), Kleve et al. (2020), Voigt (2025), Parts III and IV of the tetralemma book, Bourland (1965), Korzybski (1933), Oltean and David (2020), and Murdoch et al. (2023) beyond its abstract.
 - The Kellogg and Bourland (1990) pages 6 to 16 were not read, so the "godlike mode of speech" attribution is unconfirmed.
 - Trademark status was not checked for the NCA name or for the Systemische Strukturaufstellungen terms.

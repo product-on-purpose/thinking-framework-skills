@@ -114,9 +114,16 @@ test("llms.txt has the convention shape and links the data files", () => {
 });
 
 test("evaluated.json carries the preliminary flag, so an unvetted admission is not published as settled", () => {
+  // The flag mirrors the registry row by row. This holds when no row is preliminary, as on
+  // 2026-12-12, when structured-self-critique, the last preliminary row, was vetted and admitted.
+  const flagged = new Set(registry.frameworks.filter((f) => f.preliminary === true).map((f) => f.slug));
+  assert.deepEqual(
+    new Set(evaluated.methods.filter((m) => m.preliminary).map((m) => m.slug)),
+    flagged,
+    "evaluated.json flags exactly the registry's preliminary rows",
+  );
   const fold = evaluated.methods.find((m) => m.slug === "structured-self-critique");
-  assert.ok(fold, "structured-self-critique present");
-  assert.equal(fold.preliminary, true);
+  assert.equal(fold.preliminary, false, "a vetted fold row is no longer preliminary");
   const vetted = evaluated.methods.find((m) => m.slug === "causal-dag-adjustment-check");
   assert.equal(vetted.preliminary, false, "a vetted candidate is no longer preliminary");
   const p =evaluated.methods.find((m) => m.slug === "premortem");

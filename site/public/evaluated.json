@@ -1629,8 +1629,8 @@
       "status": "fold",
       "verdict": "fold",
       "fold_into": "red-team-light",
-      "preliminary": true,
-      "mechanism": "have the team that produced an analysis critique it against a fixed set of questions about its sources, assumptions and alternative outcomes before it is finalized",
+      "preliminary": false,
+      "mechanism": "have the whole team that produced an analysis take a critic's role toward it, work through a fixed set of questions about its uncertainty, assumptions, evidence and gaps, then reassess its confidence before it is finalized",
       "url": null
     },
     {
