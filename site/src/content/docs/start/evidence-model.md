@@ -15,7 +15,7 @@ The promise of this library is **honest grading**. The field of "thinking tools"
 | <span class="tier tier-V">V</span> | **Vendor / commercial** - originates from a consultancy or branded methodology. |
 | <span class="tier tier-A">A</span> | **Anecdotal** - case reports and testimonials. |
 | <span class="tier tier-C">C</span> | **Conceptually plausible, under-tested** - reasonable, not yet demonstrated. |
-| <span class="tier tier-X">X</span> | **Poor or contradictory** - the evidence cuts against it (these are excluded, documented). |
+| <span class="tier tier-X">X</span> | **Poor or contradictory** - the evidence cuts against it. These are documented and never recommended by default. A few famous ones ship only as contested lenses, which lead with the caveat (see the [FAQ](../../about/faq/)). |
 
 A "P, useful anyway, here is when not to use it" is more trustworthy than a dressed-up "S". A practitioner-tier framework is still worth running; it is just labeled honestly.
 

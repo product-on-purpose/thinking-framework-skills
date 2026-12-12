@@ -124,6 +124,8 @@ const JOB_OF = {
   'risk-and-resilience': 'Anticipate what could go wrong',
   'synthesis': 'Synthesize into a message',
   'meta-thinking-and-reflection': 'Reflect and route',
+  'strategy-and-opportunity': 'Set strategy and find opportunities',
+  'ethics-values-deliberation': 'Weigh ethics and values',
 };
 const tierLead = (t) => (t || '').replace(/[^A-Za-z].*$/, '').toUpperCase();
 const TIER_GROUP = { S: 'Strong evidence', M: 'Moderate evidence', P: 'Practitioner', V: 'Vendor', A: 'Anecdotal', C: 'Conceptual', X: 'Excluded' };
@@ -190,6 +192,15 @@ skills.sort((a, b) => a.title.localeCompare(b.title));
 // so there is no third hardcoded list and the registry stays the single source of truth.
 const fwSlugs = new Set(registry.frameworks.map((e) => `think-${e.slug}`));
 const isTool = (s) => !fwSlugs.has(s.name);
+// The registry's single tier for a framework skill. For a split grade such as "S/M" this is the
+// tier the registry records, not the grade's first letter. Every framework has a registry row by
+// the partition below, so a miss is a bug and fails the build instead of defaulting to a tier.
+const regBySkill = new Map(registry.frameworks.map((e) => [`think-${e.slug}`, e]));
+const registryTier = (s) => {
+  const t = regBySkill.get(s.name)?.tier;
+  if (!(t in TIER_ORDER)) throw new Error(`gen-site: ${s.name} has no single-letter registry tier (found ${JSON.stringify(t)}).`);
+  return t;
+};
 const tools = skills.filter(isTool);
 const frameworks = skills.filter((s) => !isTool(s));
 
@@ -632,10 +643,37 @@ ${byContext}
 `, 'utf8');
 
 // map.md - the all-frameworks map + the lifecycle flow, each with a text fallback
+// Every domain needs a job label: the map's text fallback prints it, and a miss printed "(undefined)".
+for (const { fam } of famEntries) {
+  if (!JOB_OF[fam]) throw new Error(`gen-site: domain "${fam}" has no JOB_OF entry; add one so the map and the by-job lens can name its job.`);
+}
+// A node's color is its registry tier and its label ends with the skill's full grade, so a split
+// grade such as "S/M" is never drawn as its stronger half. The legend is built from the tiers
+// that are actually on the map, so it cannot leave a color unexplained.
+const MAP_TIER = {
+  S: { color: 'green', word: 'strong', style: 'fill:#e6f4ea,stroke:#137333,color:#0b3d20' },
+  M: { color: 'blue', word: 'moderate', style: 'fill:#e8f0fe,stroke:#1967d2,color:#10316b' },
+  P: { color: 'amber', word: 'practitioner', style: 'fill:#fef7e0,stroke:#b06000,color:#5c3a00' },
+  V: { color: 'purple', word: 'vendor', style: 'fill:#f3e8fd,stroke:#7b1fa2,color:#3b0a57' },
+  A: { color: 'brown', word: 'anecdotal', style: 'fill:#efebe9,stroke:#6d4c41,color:#3e2723' },
+  C: { color: 'grey', word: 'conceptual', style: 'fill:#f1f3f4,stroke:#5f6368,color:#202124' },
+  X: { color: 'red', word: 'poor or contradictory', style: 'fill:#fce8e6,stroke:#c5221f,color:#5c0d0a' },
+};
+const mapTiers = Object.keys(TIER_ORDER).filter((t) => frameworks.some((s) => registryTier(s) === t));
+const mapLegend = mapTiers.map((t) => `${MAP_TIER[t].color} = ${MAP_TIER[t].word} (${t})`).join(', ');
+const mapClassDefs = mapTiers.map((t) => `  classDef tier${t} ${MAP_TIER[t].style};`).join('\n');
+// A split grade's registry tier is its conservative half. check-registry asserts that (the fourth
+// invariant in scripts/lib/tier-lib.mjs), so the legend states the rule and cites a real case,
+// preferring the strongest split grade whose color differs from its first letter.
+const splitGraded = frameworks.filter((s) => s.tier.includes('/'));
+const splitCase = splitGraded.filter((s) => registryTier(s) !== tierLead(s.tier))
+  .sort((a, b) => TIER_ORDER[tierLead(a.tier)] - TIER_ORDER[tierLead(b.tier)])[0] || splitGraded[0];
+const mapSplitNote = !splitCase ? '' :
+  ` Where a grade is split, the color follows its more conservative tier: ${splitCase.title} (${splitCase.tier}) is colored as ${MAP_TIER[registryTier(splitCase)].word}.`;
 const mapSubgraphs = famEntries.map(({ fam, members }) =>
   `  subgraph fam${mmId(fam)}["${mmLabel(labelOf(fam))} (${members.length})"]\n` +
   `    direction LR\n    ` +
-  members.map((s) => `${mmId(s.name)}["${mmLabel(s.title)}"]:::tier${tierLead(s.tier) || 'P'}`).join(' ~~~ ') +
+  members.map((s) => `${mmId(s.name)}["${mmLabel(s.title)} · ${s.tier}"]:::tier${registryTier(s)}`).join(' ~~~ ') +
   `\n  end`).join('\n');
 // invisible links stack the family bands top-to-bottom instead of packing them side by side (which made the map illegible)
 const mapChain = famEntries.map(({ fam }) => `fam${mmId(fam)}`).join(' ~~~ ');
@@ -655,15 +693,13 @@ ${EBANNER}
 
 ## All frameworks, by domain
 
-Color shows evidence tier: green = strong, blue = moderate, amber = practitioner.
+Color shows the evidence tier: ${mapLegend}. Each label ends with the skill's grade.${mapSplitNote}
 
 \`\`\`mermaid
 graph TD
 ${mapSubgraphs}
   ${mapChain}
-  classDef tierS fill:#e6f4ea,stroke:#137333,color:#0b3d20;
-  classDef tierM fill:#e8f0fe,stroke:#1967d2,color:#10316b;
-  classDef tierP fill:#fef7e0,stroke:#b06000,color:#5c3a00;
+${mapClassDefs}
 \`\`\`
 
 The same map in text, by domain:
