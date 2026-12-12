@@ -191,7 +191,7 @@ Honest grading is the differentiator, so the key comes **before** the catalog: e
 | `C` | **Conceptual** - reasonable, not yet demonstrated |
 | `X` | **Poor/contradictory** - the evidence cuts against it (documented; shipped only as a caveat-first contested lens, if at all) |
 
-A few skills carry a **split grade** (for example `M/P` or `S/M`): the mechanism rests on one tier while a specific claim about it rests on another. Where a grade leans on **human-subject** research that has not been tested on an AI agent, the skill's dossier flags that transfer explicitly rather than overclaiming.
+A few skills carry a **split grade** (for example `M/P` or `S/M`): the mechanism rests on one tier while a specific claim about it rests on another. The more conservative of the two letters governs. Where a grade leans on **human-subject** research that has not been tested on an AI agent, the skill's dossier flags that transfer explicitly rather than overclaiming.
 
 A strong-evidence core anchors the library; everything else is honestly labeled around it. The [bibliography](https://thinking-framework-skills.productonpurpose.com/evidence/bibliography/) aggregates the graded sources so a skeptic can trace any claim to its grounding. See [`docs/concepts.md`](docs/concepts.md) for the short version.
 

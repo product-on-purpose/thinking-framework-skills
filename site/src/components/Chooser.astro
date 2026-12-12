@@ -45,11 +45,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <a
         class="chooser-card"
         href={`${base}/frameworks/${f.slug}/`}
-        data-tier={f.tierLead}
+        data-tier={f.tierColor}
         data-family={f.family}
         data-contexts={(f.contexts || []).join(' ')}
       >
-        <span class={`tier tier-${f.tierLead}`}>{f.tier}</span>
+        <span class={`tier tier-${f.tierColor}`}>{f.tier}</span>
         <strong>{f.title}</strong>
         <span class="chooser-job">{f.job}</span>
         {f.useWhen && <span class="chooser-when">Use when {f.useWhen}.</span>}

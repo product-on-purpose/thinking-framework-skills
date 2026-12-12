@@ -26,6 +26,7 @@ import { dirname, join, resolve } from 'node:path';
 import registry from '../frameworks/registry.mjs';
 import { BASE } from './site-base.mjs';
 import { extractReleaseTimeline, transformChangelog } from './lib/changelog-lib.mjs';
+import { conservativeTier } from './lib/tier-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = join(ROOT, 'site', 'src', 'content', 'docs');
@@ -89,9 +90,11 @@ const FAMILY_LABEL = (f) =>
   (f || 'other').split('-').map((w) => (w === 'and' ? 'and' : w[0].toUpperCase() + w.slice(1))).join(' ').replace(/ And /g, ' & ');
 function tierBadge(t) {
   if (!t) return '';
-  // a compound tier like "S/M" -> badge the dominant (first) letter, show full text
-  const lead = t.replace(/[^A-Za-z].*$/, '').toUpperCase();
-  return `<span class="tier tier-${lead}">${t}</span>`;
+  // The badge prints the full grade and takes the color of its conservative tier, so a split
+  // grade such as "S/M" is colored as M. For a framework that is the tier the registry carries
+  // (the fourth invariant in scripts/lib/tier-lib.mjs, asserted by check-registry).
+  const color = conservativeTier(t) || t.replace(/[^A-Za-z].*$/, '').toUpperCase();
+  return `<span class="tier tier-${color}">${t}</span>`;
 }
 function sectionFrom(md, headingRe) {
   const lines = md.split(/\r?\n/);
@@ -128,8 +131,8 @@ const JOB_OF = {
   'ethics-values-deliberation': 'Weigh ethics and values',
 };
 const tierLead = (t) => (t || '').replace(/[^A-Za-z].*$/, '').toUpperCase();
-const TIER_GROUP = { S: 'Strong evidence', M: 'Moderate evidence', P: 'Practitioner', V: 'Vendor', A: 'Anecdotal', C: 'Conceptual', X: 'Excluded' };
-const tierGroup = (t) => TIER_GROUP[tierLead(t)] || 'Other';
+const TIER_GROUP = { S: 'Strong evidence', M: 'Moderate evidence', P: 'Practitioner', V: 'Vendor', A: 'Anecdotal', C: 'Conceptual', X: 'Poor or contradictory evidence' };
+const tierGroup = (t) => TIER_GROUP[t] || 'Other';
 const TIER_ORDER = { S: 0, M: 1, P: 2, V: 3, A: 4, C: 5, X: 6 };
 const mmId = (s) => 'n' + s.replace(/[^A-Za-z0-9]/g, '');
 const mmLabel = (s) => (s || '').replace(/"/g, "'"); // mermaid quoted labels cannot contain a double quote
@@ -577,12 +580,16 @@ Start from what you are trying to *do*. Each job below maps to a domain; pick th
 ${byJob}
 `, 'utf8');
 
-// by-evidence (grouped by tier strength)
+// by-evidence (grouped by registry tier, so a split grade sits under its conservative half).
+// The group order is every tier in TIER_ORDER, so a tier with a shipped skill cannot go unlisted:
+// the X group was missing from a hand-written list, and three contested lenses appeared nowhere.
 const tierGroups = {};
-for (const s of frameworks) (tierGroups[tierGroup(s.tier)] ||= []).push(s);
-const groupOrder = ['Strong evidence', 'Moderate evidence', 'Practitioner', 'Vendor', 'Anecdotal', 'Conceptual', 'Other'];
+for (const s of frameworks) (tierGroups[tierGroup(registryTier(s))] ||= []).push(s);
+const groupOrder = [...Object.keys(TIER_ORDER).map((t) => TIER_GROUP[t]), 'Other'];
+const groupNote = (g) => (g === TIER_GROUP.X && tierGroups[g].every((s) => s.caveatFirst)
+  ? 'Every method in this group ships as a contested lens. It leads with its caveat, and the advisor recommends it only when you name it.\n\n' : '');
 const byEvidence = groupOrder.filter((g) => tierGroups[g]).map((g) =>
-  `## ${g}\n\n${fwTable(tierGroups[g].slice().sort((a, b) => (TIER_ORDER[tierLead(a.tier)] - TIER_ORDER[tierLead(b.tier)]) || a.title.localeCompare(b.title)))}`).join('\n\n');
+  `## ${g}\n\n${groupNote(g)}${fwTable(tierGroups[g].slice().sort((a, b) => a.title.localeCompare(b.title)))}`).join('\n\n');
 writeFileSync(join(EXPLORE, 'by-evidence.md'), `---
 title: By evidence
 description: The frameworks re-sorted by how strong their evidence is, strongest first - for the skeptic who wants the proven core.
@@ -594,7 +601,7 @@ sidebar:
 
 ${EBANNER}
 
-Honesty is the product. This view sorts every framework by its evidence tier so you can start from the strong-evidence core and see exactly what is practitioner-grade. The tiers are explained in [the evidence model](../../start/evidence-model/).
+Honesty is the product. This view sorts every framework by its evidence tier so you can start from the strong-evidence core and see exactly what is practitioner-grade. A split grade such as \`S/M\` is listed under its more conservative tier. The tiers are explained in [the evidence model](../../start/evidence-model/).
 
 ${byEvidence}
 `, 'utf8');
@@ -747,7 +754,7 @@ const chooserData = frameworks.map((s) => ({
   slug: s.name,
   title: s.title,
   tier: s.tier,
-  tierLead: tierLead(s.tier) || 'P',
+  tierColor: registryTier(s), // the registry tier: badge color and the evidence filter both use it
   family: s.family,
   familyLabel: labelOf(s.family),
   job: JOB_OF[s.family] || labelOf(s.family),
