@@ -162,6 +162,7 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
     </div>
   </div>
 
+  <a class="atlas-skip" href="#atlas-key">Skip the {M.length} marks on the map</a>
   <div class="atlas-panel atlas-plot" id="atlas-plot">
     <div class="atlas-tip" id="atlas-tip" role="status"></div>
     <svg viewBox={`0 0 ${VB} ${VB}`} role="group" aria-label={`Map of ${M.length} methods by registry tier and family. Each mark is a link. The table below the map holds the same data.`}>
@@ -210,7 +211,7 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
     <p class="atlas-muted">Pick a mark on the map, or type a name above, to see what the library decided about that method.</p>
   </div>
 
-  <div class="atlas-panel">
+  <div class="atlas-panel" id="atlas-key" tabindex="-1">
     <div class="atlas-shapes">
       <span><svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden="true"><circle class="atlas-key-solid" r="5.6" /></svg>Shipped as a skill ({SHIPPED.length - nLens})</span>
       <span><svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden="true"><rect class="atlas-key-lens" x="-5" y="-5" width="10" height="10" transform="rotate(45)" /></svg>Shipped as a contested lens ({nLens})</span>
@@ -322,14 +323,17 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
       .sort((x, y) => y[0] - x[0] || x[1].n.localeCompare(y[1].n));
 
     const plot = $('#atlas-plot'), tip = $('#atlas-tip'), foldLayer = $('#atlas-fold-layer'), detail = $('#atlas-detail');
-    const showTip = (ev, s) => {
+    const placeTip = (s, clientX, clientY) => {
       const r = plot.getBoundingClientRect();
       tip.textContent = tipText.get(s) || '';
       tip.style.display = 'block';
-      const x = ev.clientX - r.left + plot.scrollLeft + 14, y = ev.clientY - r.top + plot.scrollTop + 14;
+      const x = clientX - r.left + plot.scrollLeft + 14, y = clientY - r.top + plot.scrollTop + 14;
       tip.style.left = Math.max(4, Math.min(x, plot.scrollLeft + r.width - 270)) + 'px';
       tip.style.top = y + 'px';
     };
+    const showTip = (ev, s) => placeTip(s, ev.clientX, ev.clientY);
+    // Keyboard focus shows the same text beside the mark, so the tooltip is not pointer-only.
+    const showTipAtMark = (s) => { const b = node.get(s).getBoundingClientRect(); placeTip(s, b.right - 8, b.bottom - 8); };
     const hideTip = () => { tip.style.display = 'none'; };
 
     const drawFolds = () => {
@@ -423,6 +427,8 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
       g.addEventListener('pointerenter', (ev) => showTip(ev, s));
       g.addEventListener('pointermove', (ev) => showTip(ev, s));
       g.addEventListener('pointerleave', hideTip);
+      g.addEventListener('focus', () => showTipAtMark(s));
+      g.addEventListener('blur', hideTip);
     }
     input.addEventListener('input', () => { state.q = input.value.trim().toLowerCase(); renderLookup(); applyDim(); });
     for (const b of $$('#atlas-presets button')) b.addEventListener('click', () => setQuery(b.dataset.preset, true));
@@ -509,6 +515,9 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
   .tfs-atlas .atlas-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
   .tfs-atlas .atlas-results button { width: 100%; text-align: left; white-space: normal; line-height: 1.4; }
 
+  /* The map adds one tab stop per mark, so a keyboard user gets a way past it. */
+  .tfs-atlas .atlas-skip { position: absolute; left: -9999px; }
+  .tfs-atlas .atlas-skip:focus { position: static; align-self: flex-start; font-size: 0.85rem; }
   .tfs-atlas .atlas-plot { position: relative; overflow-x: auto; padding: 0.4rem; }
   .tfs-atlas .atlas-plot svg { display: block; width: 100%; min-width: 540px; height: auto; }
   .tfs-atlas .atlas-band { opacity: 0.12; }
@@ -520,7 +529,7 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
   .tfs-atlas .atlas-mk.atlas-dim { opacity: 0.12; }
   .tfs-atlas .atlas-hit { fill: transparent; }
   .tfs-atlas .atlas-sel-ring { fill: none; stroke: var(--sl-color-text); stroke-width: 1.6; opacity: 0; }
-  .tfs-atlas .atlas-mk:hover .atlas-sel-ring, .tfs-atlas .atlas-mk.atlas-sel .atlas-sel-ring { opacity: 1; }
+  .tfs-atlas .atlas-mk:hover .atlas-sel-ring, .tfs-atlas .atlas-mk:focus-visible .atlas-sel-ring, .tfs-atlas .atlas-mk.atlas-sel .atlas-sel-ring { opacity: 1; }
   .tfs-atlas .atlas-solid { stroke: var(--sl-color-bg); stroke-width: 1.5; }
   .tfs-atlas .atlas-lens { stroke: var(--sl-color-text); stroke-width: 1.3; }
   .tfs-atlas .atlas-hollow { fill: var(--sl-color-bg); stroke-width: 2.3; }
