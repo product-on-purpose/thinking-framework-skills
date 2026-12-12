@@ -5,6 +5,8 @@
 //
 // Progressive enhancement: the map, the strata bars, the family key and the full table are
 // rendered at build time, so the page reads with no JS and every mark that has a page is a link.
+// The SVG is a group, not an image, because an image role would hide its links from assistive
+// technology. Each mark carries an aria-label, since the client script removes its <title>.
 // The client script below adds the name lookup, the filters, the detail panel and the fold lines.
 //
 // Encoding rule (decision D2, 2026-12-12): a mark's ring and color are its REGISTRY tier, which
@@ -162,7 +164,7 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
 
   <div class="atlas-panel atlas-plot" id="atlas-plot">
     <div class="atlas-tip" id="atlas-tip" role="status"></div>
-    <svg viewBox={`0 0 ${VB} ${VB}`} role="img" aria-label={`Radial map of ${M.length} methods by registry tier and family. The table below the map holds the same data.`}>
+    <svg viewBox={`0 0 ${VB} ${VB}`} role="group" aria-label={`Map of ${M.length} methods by registry tier and family. Each mark is a link. The table below the map holds the same data.`}>
       <g>
         {TIERS.map((t) => (
           <>
@@ -190,7 +192,7 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
         {marks.map(({ m, x, y }) => {
           const Tag = m.u ? 'a' : 'g';
           return (
-            <Tag class="atlas-mk" href={href(m)} data-s={m.s} data-x={x} data-y={y} transform={`translate(${x},${y})`}>
+            <Tag class="atlas-mk" href={href(m)} aria-label={`${m.n}. ${cap(verdictLine(m))}.`} data-s={m.s} data-x={x} data-y={y} transform={`translate(${x},${y})`}>
               <title>{`${m.n}. ${cap(verdictLine(m))}.`}</title>
               <circle class="atlas-sel-ring" r="10" />
               {m.st === 'shipped' && m.cf && <rect class="atlas-lens" x="-5" y="-5" width="10" height="10" transform="rotate(45)" style={`fill:var(--atlas-${m.t})`} />}
@@ -218,6 +220,7 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
       Rings, from the center out:
       {atlas.tiers.map((t, i) => (<><span class="atlas-chip"><i style={`background:var(--atlas-${t.t})`}></i>{t.t}</span> {t.word}{i < atlas.tiers.length - 1 ? ', ' : '. '}</>))}
       A mark sits in the ring of its registry tier. For a split grade such as S/M, that is the more conservative letter, and the full grade is printed in the table and the detail panel.
+      Each ring is as wide as its marks need, so a wider ring does not mean more evidence.
       The <a href={`${base}/start/evidence-model/`}>evidence model</a> says what each tier means.
     </p>
     <p class="atlas-small atlas-muted">Sectors are the {FAMS.length} research families, numbered clockwise from the top. Each row shows shipped skills out of methods evaluated.</p>

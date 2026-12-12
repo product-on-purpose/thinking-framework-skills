@@ -677,7 +677,7 @@ import Atlas from '../../../components/Atlas.astro';
 
 ## Every evaluated method, by family and evidence tier
 
-The library evaluated ${evaluatedCount} methods and shipped ${shippedRowCount} of them as skills. This map draws all ${evaluatedCount}. Each ring is an evidence tier and each numbered sector is a research family, so a mark's position is its grade. A filled mark is a shipped skill, and a hollow mark is a method that was evaluated and not shipped as a skill.
+The library evaluated ${evaluatedCount} methods and shipped ${shippedRowCount} of them as skills. This map draws all ${evaluatedCount}. Each ring is an evidence tier and each numbered sector is a research family, so a mark's position shows its family and its registry tier. A filled mark is a shipped skill, and a hollow mark is a method that was evaluated and not shipped as a skill.
 
 <Atlas />
 
