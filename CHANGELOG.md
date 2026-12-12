@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Added
+
+- **The wave-5 research brief is committed, and wave 5 is unparked (#278).** `docs/internal/research/2026-12-12-wave5-research-brief.md` names the ten leads that wave 4 held over, the leads that no wave-4 run reached, and the thin families with the reason each one is thin. It adds six evidence rules from the wave-4 vetting rounds, and a closed list of earlier judgments that the dedup appendix cannot show. The backlog records the 2026-12-12 CrossRef sweep, which found no new retraction. No research result is in this change.
+
 ### Fixed
 
 - **Stale evidence statements that the 2026-11-30 fold vetting found are corrected (fold vetting decision 15, #275).** The optional "who observed what" rewrite in `think-evidence-vs-inference-sort` and the "neither?" pre-step in `think-contradiction-tension-mapping` are now graded C, as the vetting set them, not A. The observer pre-pass in `think-parallel-perspectives-review` is graded P, not M, and its dossier gives the Grossmann and Kross (2014) sample correctly: distancing was tested on 589 of 693 people. The `think-contradiction-tension-mapping` dossier no longer says only German-language sources exist, and the `think-morphological-analysis` dossier cites the cross-impact source it said was missing, Gordon and Hayward (1968). Step 8 of `think-scenario-planning` now says how its failure search differs from a premortem, so it no longer contradicts the skill's "not failure-anchored" line. The `stakeholder-lens-review` library entry and the `think-ethical-matrix` dossier no longer claim that `think-parallel-perspectives-review` has a stakeholder mode, because its six lenses are fixed. The ethical-matrix quotation of Atari et al. (2023) was re-checked against the source PDF and matched, so it stands. No routing description or "When NOT to Use" text changed, so the routing catalog is unchanged. Released changelog entries keep their original wording.
