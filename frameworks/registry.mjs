@@ -96,7 +96,7 @@ export default {
       verdict: 'fold',
       foldInto: 'parallel-perspectives-review',
       oneLine: "walk a proposal through each affected party's eyes",
-      reasoning: "Subsumed by parallel-perspectives-review's separated-lens mechanism, with the affected parties as the lenses. Corrected 2026-12-12 (fold vetting decision 15, stale statements): this row used to say the move ships as the stakeholder mode of parallel-perspectives, but that skill has no stakeholder mode. Its six lenses are fixed, so a stakeholder sweep means substituting the parties for those lenses by hand.",
+      reasoning: "Subsumed by parallel-perspectives-review's separated-lens mechanism, with the affected parties as the lenses. Corrected 2026-12-12 (fold vetting decision 15, stale statements): this row used to say the move ships as the stakeholder mode of parallel-perspectives-review, but that skill has no stakeholder mode. Its six lenses are fixed, so a stakeholder sweep means substituting the parties for those lenses by hand.",
       dossierPath: "frameworks/stakeholder-lens-review/dossier.md",
     },
     {
