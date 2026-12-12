@@ -2,6 +2,23 @@
 
 Curated, user-facing highlights per release. For the full technical history, see [`CHANGELOG.md`](CHANGELOG.md). For everything in the library, browse the [live docs site](https://thinking-framework-skills.productonpurpose.com/).
 
+## v0.25.0
+
+**The routing eval was repeated on an unchanged setup, the trust page now shows those figures, and one more researched method is documented and folded into a skill.** No new skills and no change to any skill's overall evidence grade.
+
+### For everyone
+
+- **`think-red-team-light` can aim its critique at how a conclusion was reached.** Step 2 gains an optional list of seven questions: how uncertain the question is, which assumptions would sink the thesis, which evidence actually rules out the alternatives, what is missing or out of date, what you would expect to see but do not, what outside change could decide it, and whether a source has reason to mislead. Each one can be answered by a critic who sees only the thesis and its evidence. The list comes from Structured Self-Critique, an intelligence-analysis technique, and is graded P on its own: practitioner tradecraft with no controlled test.
+- **Structured Self-Critique has a full documentation page.** It was the last method waiting on a source nobody had read. The book's method section is now read: the team that wrote an analysis takes a critic's role toward it, works through a fixed set of questions, then reassesses its confidence. That role change is what `think-red-team-light` already does, so the method folds into it rather than becoming a new skill.
+- **The trust page shows the newest figures, including a slightly lower one.** "Does this actually work?" now leads with 395 of 396 situations routed to the right framework on the first pick (99.7%), from 2026-12-07. The run before, on the same setup, scored 396 of 396, and the page shows both.
+
+### For builders and contributors
+
+- **The routing eval was repeated on byte-identical inputs.** The framework eval scored 395 of 396 top-1, zero false fires on 401 anti-cases and 181 of 185 right-alternatives. The skill-selection eval scored 409 of 412, 421 of 422 and 183 of 198. The top picks matched the 2026-11-30 run on 791 of 797 and 821 of 833 cases, which is this instrument's first same-setup noise figure.
+- **The `none` answer key has its first fresh measurement.** Routers declined every case where no tool fits (122 of 122 and 128 of 128). They picked an accepted tool on 58 of 72 and 54 of 73 cases that name a kind of tool, and scored 22 of 22 and 22 of 23 where either answer is right. The key was fixed before the run, but its author had read earlier routes on the same prompts, so these figures show the key's reading holds on a repeat, not on new prompts. The false-fire figure stays open-book, because the catalog still lists the anti-trigger lines.
+- **The scorer handles three edge cases from the 2026-12-04 review.** Skill-selection scoring sees collision-normalized picks, an answer-key slug must exist in some routing corpus, and a command pick on a classified case is described as the key reads it. No published figure moved.
+- **No registry row is preliminary.** The gen-catalog test now checks that `evaluated.json` flags exactly the registry's preliminary rows, which holds when there are none.
+
 ## v0.24.0
 
 **Nine more researched methods are vetted and documented, four skills gain small procedure steps, and the eval's answer key for "no framework should fire" is final.** No new skills and no change to any skill's overall evidence grade; the catalog stays 59 evidence-graded core skills plus 7 contested lenses. No eval ran for this release, so nothing below is newly measured. Nothing breaks: if you already have the plugin, run `/plugin marketplace update product-on-purpose` and restart Claude Code to load it.
