@@ -13,7 +13,7 @@ The evidence is mixed, and we say so on every page. A handful rest on strong, re
 
 ## What do the evidence tiers (S/M/P/V/A/C/X) mean?
 
-They grade the evidence behind each method's mechanism: S strong research, M moderate, P practitioner, V vendor, A anecdotal, C conceptually plausible but under-tested, X poor or contradictory (excluded, documented). A method labeled P is still worth running; it is just labeled honestly. Full definitions are in [The evidence model](../../start/evidence-model/).
+They grade the evidence behind each method's mechanism: S strong research, M moderate, P practitioner, V vendor, A anecdotal, C conceptually plausible but under-tested, X poor or contradictory (documented, and shipped only as a caveat-first contested lens, if at all). A method labeled P is still worth running; it is just labeled honestly. Full definitions are in [The evidence model](../../start/evidence-model/).
 
 ## How do I pick the right framework?
 

@@ -513,6 +513,35 @@ The synthesis is committed as [`research/2026-10-19-wave4-external-research.md`]
   - **The case is `c719` in the current answer key,** and both 2026-11-07 arms routed it to `none`, open-book. A description-only roster arm would show whether the missing `not_use` field explains the 2026-11-04 fires, if that ever matters.
   - In the same batch, `c392` (now `c718`, "Should we even launch the self-serve free tier at all?") went to a decision tool in all 5 repeats, as it did on 2026-11-04 and 2026-11-07. Its key bullet names a category, not a slug, so the scorer lists it rather than scoring it; it belongs to the open item about the two meanings of `none` above. The routes are in gitignored `_local/eval-rerun/2026-11-29-c393/`, as `routes.json` for the open-book arm and `closed-book/routes.json` for the closed-book arm. The original entry follows. **Open, low priority: why `c393` fired in all four 2026-11-04 arms.** The inputs that could be checked were identical. The tool was already in the top 3 in two of the four earlier runs, so it looks like a near-tie that tipped over (medium confidence, inferred). Repeating that router batch several times would show how often it fires. Do not add a bullet or edit the description to change this case.
 
+## From the visual brainstorm (2026-12-12)
+
+A brainstorm session on visuals and interactivity scored 30 ideas and built three prototypes on the registry and catalog data. It also found errors on the site and in one worked example. The maintainer decided all six open decisions on 2026-12-12. The session's artifact is private to the maintainer, so this entry is the repo's record.
+
+**The six decisions, as decided on 2026-12-12:**
+
+| Decision | Answer |
+|---|---|
+| D1 (should the evidence atlas become the site's map?) | Yes. The atlas replaces the Mermaid map at `/explore/map/`. It draws all 150 evaluated methods by registry family and tier, and it draws the methods that did not ship as hollow marks. |
+| D2 (which tier drives color for a split grade?) | The registry tier, which is the conservative half of the grade. The full grade is printed as text. |
+| D3 (where does the recipe relay live?) | On each recipe page, generated from that recipe's `_workflows/` file. |
+| D4 (what happens to the fit playground?) | It is held, because its word match is unmeasured. The famous-name lookup ships inside the atlas. |
+| D5 (what follows the atlas and the relay?) | The fold lineage panel, then the method label. |
+| D6 (what happens to the findings?) | One small fix PR before any build. |
+
+**Order of the work:** the fix PR, the site-wide tier rule, the atlas, the recipe relay, the fold lineage panel, then the method label. The fit playground waits. This order does not rank the visual work against the bundles in [Priority order](#priority-order-2026-11-29); that ranking is the maintainer's.
+
+**The findings, and where each stands:**
+
+- **Fixed 2026-12-12 in the fix PR: F1 (map legend), F2 (Premortem drawn as strong), F3 (two "(undefined)" labels), F4 (premortem example) and F6 (X wording).**
+  - F1 and F2: the map legend named three tiers, while twelve of the 66 marks carried C, X or A. The map colored each skill by the first letter of its grade, so Premortem (`S/M`) was drawn as strong while the registry says M. The map now colors by registry tier, prints each grade in the label, and builds its legend from the tiers that are on it.
+  - F3: two domains had no `JOB_OF` entry in `gen-site.mjs`, so the map's text list printed "(undefined)". Both have a job label now, and the build fails if a domain lacks one.
+  - F4: the premortem worked example lacked the "The failure, declared" section that the skill and its template have required since #57. The section is added, and the five register causes are in the past tense, as the template asks.
+  - F6: the evidence model page, the FAQ and the README said that X-tier methods are excluded. Three of the seven X-tier methods ship as caveat-first contested lenses, so the three sentences now say that.
+- **Open: F5 (the evidence model page calls the first letter of a split grade "governing").** The page says the first letter is the ceiling and the second is where most of the evidence sits. The registry carries the conservative half, which is the second letter for six of the eight split grades and the first letter for the two `C/P` grades. The README describes a split grade a third way. The rewrite belongs with the site-wide tier rule, so that the sentence and the colors change together.
+- **Open: the first-letter rule is site-wide, not only on the map.** `tierBadge`, the chooser and the by-evidence grouping in `gen-site.mjs` all use the first letter of a grade. D2 settles color. It does not settle membership: grouping by the registry tier moves Premortem out of "Strong evidence" on the by-evidence page and out of the chooser's Strong filter. That is a change to a published claim, so it waits for the maintainer in its own PR, with a list of every sentence and count that moves.
+- **Open: F7 (the by-evidence page omits the three X-tier lenses), found while fixing F6.** `groupOrder` in `gen-site.mjs` has no entry for the X group, so `think-five-whys`, `think-swot` and `think-analysis-of-competing-hypotheses` appear in no section. The troubleshooting page links to the by-evidence page as the place that shows them. The list dates from #19, before any contested lens shipped, so the omission is probably an oversight. That is an inference, and nobody has confirmed it.
+- **Open, small: a showcase premortem keeps present-tense causes.** `mira-launch-premortem` declares the failure in the past tense, but its register causes are in the present tense. The template asks for the past tense. Only that one page was checked; the other two showcase premortems were not.
+
 ## Carried only in session logs until 2026-11-29
 
 These four items were parked in session logs between 2026-10-20 and 2026-11-03 and carried forward by each wrap, but no entry here recorded them. Each entry says what is known and what is not, and each was checked against the repository on 2026-11-29.

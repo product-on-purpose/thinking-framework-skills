@@ -189,7 +189,7 @@ Honest grading is the differentiator, so the key comes **before** the catalog: e
 | `V` | **Vendor** - originates from a consultancy or branded methodology |
 | `A` | **Anecdotal** - case reports and testimonials |
 | `C` | **Conceptual** - reasonable, not yet demonstrated |
-| `X` | **Poor/contradictory** - the evidence cuts against it (excluded, documented) |
+| `X` | **Poor/contradictory** - the evidence cuts against it (documented; shipped only as a caveat-first contested lens, if at all) |
 
 A few skills carry a **split grade** (for example `M/P` or `S/M`): the mechanism rests on one tier while a specific claim about it rests on another. Where a grade leans on **human-subject** research that has not been tested on an AI agent, the skill's dossier flags that transfer explicitly rather than overclaiming.
 
