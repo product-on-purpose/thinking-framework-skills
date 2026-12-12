@@ -11,7 +11,15 @@ generated_status: true
 
 Structured Self-Critique is a challenge technique from intelligence tradecraft. The team that produced an analysis reviews it before the analysis is finalized. The team assumes that its key judgment is wrong, and then it works through a fixed set of questions about how the judgment was reached. Richards J. Heuer Jr. and Randolph H. Pherson codified it in *Structured Analytic Techniques for Intelligence Analysis*. In the second edition (CQ Press) it is section 9.2 of Chapter 9, "Challenge Analysis", and it sits directly after section 9.1, "Premortem Analysis". This run read that table of contents first-hand on the publisher's page. The third edition's table of contents lists only "8.2 Challenge Analysis Techniques" and does not name the technique, so its place in the current edition is unconfirmed.
 
-This run did not read the book's method section. The only question list it read is a secondary adaptation. A security-analysis textbook chapter on the Open Education Network's Manifold site cites the second edition (pp. 245-249) as the fuller definition, and gives a figure of key questions that the page says is modified from Pherson and Pherson (pp. 198-199), not copied from the second edition. The figure opens by asking what follows if the main conclusion turns out to be wrong. It then asks, in paraphrase, about these topics:
+**The method section, read 2026-12-12.** The vetting run of 2026-11-30 could not reach the book's method section, and its verifier disputed the fold target on that ground. The maintainer then supplied a copy of the second edition (2015), and section 9.2, pp. 245-249, was read in full. In paraphrase, the method has three moves:
+
+1. **Change the frame.** The whole team that produced the analysis puts on a critic's "black hat". From then on the members are judged by the weaknesses they find in the earlier analysis, not by their support for it (pp. 245-246).
+2. **Work through eleven question areas:** sources of uncertainty, the analytic process used, critical assumptions, diagnostic evidence, information gaps, missing evidence, anomalous evidence, changes in the broad environment, alternative decision models, cultural expertise, and deception (pp. 246-248).
+3. **Take the hats off and reassess.** The team reconsiders how confident it should be, and whether to reaffirm or modify the judgment (p. 248).
+
+The book says the questions amount to a prescription for careful analysis, so a team that already asked them during the analysis needs less time (p. 245). It places the value added in the change of frame, which frees members who held back doubts to voice them (p. 246). Its pitfalls are about the same role switch: the technique depends on members moving from supporters to critics of their own ideas, and the book suggests separate meetings with a different leader and venue (p. 249). It contrasts the technique with one form of Devil's Advocacy, where a single member plays critic, and argues that the whole team taking the critic's role works better because a lone critic tends to make the team defensive (p. 249). Chapter 9's introduction groups it with Premortem Analysis as a technique that helps analysts challenge their own thinking, and recommends it as the next step when a premortem leaves questions unresolved (pp. 235, 243 and 245).
+
+Before that read, the only question list this run had seen was a secondary adaptation. A security-analysis textbook chapter on the Open Education Network's Manifold site cites the second edition (pp. 245-249) as the fuller definition, and gives a figure of key questions that the page says is modified from Pherson and Pherson (pp. 198-199), not copied from the second edition. The figure opens by asking what follows if the main conclusion turns out to be wrong. It then asks, in paraphrase, about these topics:
 
 - how reliable the key evidence was, and whether there were significant information gaps;
 - what the absence of information should indicate;
@@ -25,7 +33,7 @@ The method has two working parts.
 1. **The stance.** The authors switch from defending the judgment to attacking it, on their own finished work, before it ships.
 2. **The scaffold.** A fixed checklist points that attack at the analytic process: sources, gaps, assumptions, contrary evidence and alternative explanations.
 
-This run reads the stance as the mechanism and the checklist as a scaffold that aims the stance at the process. That split is this run's own reading, made without the book's method section, and the one source read leans partly the other way. The Manifold chapter describes the technique as a deep review of the analytic process behind the findings, which is the scaffold half. The split matters for the overlap test below. If the book's method section turned out to have no adversarial stance, the technique would be a process audit, and the better outcome would be the `audit-reasoning` recipe or a reject.
+The 2026-11-30 run read the stance as the mechanism and the checklist as a scaffold, without the method section, and the Manifold chapter leaned partly the other way by calling the technique a deep review of the analytic process. The method section settles the question for the stance. The authors name the change of frame as the value added, call the questions a prescription for careful analysis, and build the pitfalls and the contrast with Devil's Advocacy around the role switch. So the stance is the mechanism and the question list is what it carries.
 
 ## When it helps / when it misleads
 
@@ -40,7 +48,7 @@ It misleads or wastes effort in five cases.
 - **The authors share their own blind spots.** The technique is self-administered by design. A team that missed a gap while writing the analysis may miss it again while critiquing it. The library rejected a self-administered cognitive-bias checklist on this ground (registry row `cognitive-bias-checklist`, which cites the bias blind spot literature). Structured Self-Critique asks about process rather than biases, so that rejection does not transfer directly, but the same caution applies.
 - **The agent form critiques itself in the same context.** Experiments on language models show that a model that re-reads and critiques its own answer, with no new information, often fails to improve the answer and can make it worse (Huang et al. 2024; Kamoi et al. 2024). Those studies tested generic self-correction prompts on question-answering and reasoning tasks. They did not test a checklist about sources and assumptions, so they bound the agent form rather than refute the technique.
 - **The checklist becomes a ritual.** A list that is answered "yes" line by line adds confidence without adding scrutiny. The checklist only works when each answer must name a specific source, gap or alternative.
-- **Role-played dissent is weaker than real dissent.** The authors play their own critics. The shipped `think-red-team-light` dossier records that role-played devil's advocacy does not reproduce the gains of authentic minority dissent (Nemeth, Brown and Rogers 2001, as cited there). For a high-stakes judgment, a real dissenting reviewer is the stronger check.
+- **Role-played dissent is weaker than real dissent.** The authors play their own critics. The shipped `think-red-team-light` dossier records that role-played devil's advocacy does not reproduce the gains of authentic minority dissent (Nemeth, Brown and Rogers 2001, as cited there). For a high-stakes judgment, a real dissenting reviewer is the stronger check. The book's own answer to this is to make the whole team the critic rather than one member (p. 249), which changes who plays the role but not that it is played.
 - **The problem is a plan's failure over time, not a judgment's soundness.** That job belongs to `think-premortem`.
 
 ## What the evidence says
@@ -84,7 +92,7 @@ The test maps each working part to the shipped skill text that already carries i
 
 The stance is shared with `think-red-team-light` well above the 20 percent ceiling. The checklist content is spread across six shipped skills, and three of them already run as the `audit-reasoning` recipe (`think-evidence-vs-inference-sort`, then `think-ladder-of-inference-check`, then `think-parallel-perspectives-review`). Once both parts are mapped, no distinct durable move remains. The method is not a Build.
 
-**Why red-team-light is the home.** The stance is the mechanism, and the stance lives in `think-red-team-light`. That skill also carries the correction that the agent evidence calls for. It moves the critique out of the author's context when it can, which the self-administered technique does not do. The target holds mainly because the prior tag stands and this run found no sourced reason to overturn it, not because the evidence singles out red-team-light.
+**Why red-team-light is the home.** The stance is the mechanism, and the stance lives in `think-red-team-light`. That skill also carries the correction that the agent evidence calls for. It moves the critique out of the author's context when it can, which the self-administered technique does not do. On 2026-11-30 the target held mainly because the prior tag stood. The 2026-12-12 read of the method section now grounds it: the book's mechanism is the change of frame, and that move lives in `think-red-team-light`, not in `think-ladder-of-inference-check`, whose steps audit one inference rung by rung and take no critic's role.
 
 **The precedent cuts both ways.** The `cognitive-bias-checklist` row ended in reject, not fold. Its overlap was diffuse, and no single shipped skill subsumed the scan. That row also said a fixed taxonomy "is a prompt, not a move" and belongs as an optional reference inside `think-red-team-light` or `think-ladder-of-inference-check`. The checklist half of Structured Self-Critique is diffuse in the same way, as the table shows. This method folds rather than being rejected because it also has a stance, and the stance concentrates in one shipped skill. The bias scan had no such stance.
 
@@ -95,11 +103,27 @@ The stance is shared with `think-red-team-light` well above the 20 percent ceili
 
 **The boundary with the draft-blind verification candidate.** A draft-visible critique that builds objections is this fold. The separate `draft-blind-verification` candidate writes claim-level verification questions and answers each one independently. Its vetted dossier corrected the earlier boundary: its distinctness rests on that claim-verification move, and blindness to the draft is the constraint that makes the move work best. Structured Self-Critique asks process questions about the whole analysis and answers none of them independently, so the boundary holds.
 
-**What a fold would add to `think-red-team-light`.** A fold would add an optional seed list of process questions to step 2: how reliable the key evidence is, what is missing or anomalous, which assumption matters most if it is wrong, and which alternative explanation was set aside. The objections would then cover how the analysis was made as well as what it claims.
+**What the fold adds to `think-red-team-light` (decided 2026-12-12).** Step 2 of that skill gives a fresh subagent only the thesis and the evidence it rests on, never the reasoning that produced it. The book's form is the opposite: the same team critiques its own work with the reasoning in view. So the fold adds only the question areas a subagent can answer from the thesis and its evidence, as an optional seed list in step 2:
+
+| Question area (pp. 246-248) | Answerable without the reasoning trail? | In the seed list |
+|---|---|---|
+| Sources of uncertainty | Yes: the kind of question and the quality of the evidence are visible | Yes |
+| Critical assumptions | Yes, as inferred from the thesis | Yes |
+| Diagnostic evidence | Yes | Yes |
+| Information gaps | Yes | Yes |
+| Missing evidence | Yes | Yes |
+| Changes in the broad environment | Yes | Yes, as outside forces |
+| Deception | Yes | Yes |
+| Analytic process | No: it asks what the team did | No; `think-ladder-of-inference-check` audits the reasoning |
+| Anomalous evidence | No: it asks what was set aside | No |
+| Alternative decision models | No: it asks which models the judgment assumed | No |
+| Cultural expertise | No: it asks who the team consulted | No |
+
+The seed list carries its own P grade inside a skill graded M, in the way `think-evidence-vs-inference-sort` labels its optional E-Prime rewrite. The questions are written for general use: the book's intelligence-specific framing (foreign governments, national estimates) is dropped.
 
 ## Lineage and who to read
 
-- **Heuer and Pherson, *Structured Analytic Techniques for Intelligence Analysis*, 2nd edition (CQ Press), section 9.2.** This is the primary codification. Read the method section itself, which this run did not reach.
+- **Heuer and Pherson, *Structured Analytic Techniques for Intelligence Analysis*, 2nd edition (CQ Press), section 9.2.** This is the primary codification. The method section, pp. 245-249, was read on 2026-12-12.
 - **The security-analysis textbook chapter on OEN Manifold (chapter 11, "Written Reports and Verbal Briefings").** It shows how a teaching text adapts the question list and places it first in a three-step review, ahead of a self-review and a devil's advocacy challenge. The page names no author.
 - **Artner, Girven and Bruce (2016), RAND RR-1408.** Read this for the state of validation of the technique family.
 - **Mandel, Karvetski and Dhami (2018).** This is a controlled test of a sibling technique, and it failed.
@@ -112,7 +136,7 @@ Every page this run marks as read first-hand was read through the fetch tool, wh
 
 | # | Source | What it measured or states | How this run read it | Grade of the line |
 |---|---|---|---|---|
-| 1 | Heuer and Pherson, *Structured Analytic Techniques for Intelligence Analysis*, 2nd ed., CQ Press, section 9.2 | Codifies the technique; places it after Premortem Analysis in "Challenge Analysis" | Table of contents first-hand on the SAGE/CQ Press page; method section not read | P (practitioner) |
+| 1 | Heuer and Pherson, *Structured Analytic Techniques for Intelligence Analysis*, 2nd ed., CQ Press, section 9.2 | Codifies the technique: the critic's frame for the whole team, eleven question areas, then a reassessment of confidence | Table of contents first-hand on the SAGE/CQ Press page on 2026-11-30; method section, pp. 245-249, read in full on 2026-12-12 from a copy the maintainer supplied | P (practitioner) |
 | 2 | Security Analysis Text, chapter 11, OEN Manifold (no author named), citing Heuer and Pherson 2nd ed. pp. 245-249 | Adapted list of key questions | Page read first-hand through the fetch tool | P (secondary adaptation) |
 | 3 | Artner, Girven and Bruce (2016), *Assessing the Value of Structured Analytic Techniques in the U.S. Intelligence Community*, RAND RR-1408 | Little effort to assess the techniques; pilot of interviews and product review | Landing page and key findings first-hand; full report not read | Bound on the family (descriptive) |
 | 4 | Mandel, Karvetski and Dhami (2018), *Judgment and Decision Making* 13(6): 607-621 | Analysis of Competing Hypotheses failed to improve accuracy; coherentizing then aggregating cut mean absolute error by 61 percent | Abstract first-hand on the Cambridge page | Controlled test of a sibling, not of this move |
@@ -130,14 +154,15 @@ Every page this run marks as read first-hand was read through the fetch tool, wh
 - 15 experts, 18 ECGs, 0.29 against 0.03 errors corrected, 1.04 against 0.39 net errors: Sibbald et al. (2013), abstract, read through the fetch tool's summary.
 - About 20 percent across 7 tasks: Madaan et al. (2023), abstract, read first-hand.
 - More than 2,000 studies: Coulthart (2015), abstract read by the verifier, no weight in the grade.
-- Pages 245-249: the Manifold chapter's citation of the second edition, read first-hand; not checked against the book.
+- Pages 245-249, and the page citations in "What it is": checked against the second edition on 2026-12-12. Section 9.2 starts on p. 245 and section 9.3 on p. 250.
+- Eleven question areas: counted in the book's method section, pp. 246-248. Seven of them are in the seed list.
 - 20 percent overlap ceiling: the library's own selection bar in `docs/contributing.md`, not a research figure.
 
 No other numeric claim appears in this dossier.
 
 ## What this run could not reach
 
-- The method section of Heuer and Pherson, so the book's own question list and steps are unconfirmed.
+- On 2026-11-30, the method section of Heuer and Pherson. It was read on 2026-12-12 and is no longer a gap.
 - Whether the third edition keeps the technique, and under what name.
 - The full RAND report, which the DTIC copy refused with HTTP 403.
 - The full texts of Coulthart (2015 or 2017) and Chang et al. (2018).
