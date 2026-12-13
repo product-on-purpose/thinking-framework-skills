@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { scoreTrigger, scoreOutput, formatPct } from '../scripts/eval/score-lib.mjs';
+import { scoreTrigger, scoreOutput, formatPct, flooredPct } from '../scripts/eval/score-lib.mjs';
 
 const FX = join(dirname(fileURLToPath(import.meta.url)), 'fixtures', 'eval');
 const read = (f) => readFileSync(join(FX, f), 'utf8');
@@ -386,4 +386,37 @@ test('scoreTrigger: an own-skill pick on an either case is both a false fire and
   assert.equal(json.totals.falseFires, 1);
   assert.equal(json.totals.antiNoFire, 0);
   assert.deepEqual(json.perSkill.premortem.noneEitherMiss.map((m) => [m.id, m.got]), [['c1', 'premortem']]);
+});
+
+// --- flooredPct: the .json agrees with the .md -----------------------------------------
+// Decided 2026-12-12: the scorecard .json floors like the .md. Before, the .json rounded, so on
+// 2026-11-30 one figure read 97.2 in the .md and 97.3 in the .json.
+
+test('flooredPct: floors, never rounds up', () => {
+  assert.equal(flooredPct(2, 3), 66.6);     // rounding would give 66.7
+  assert.equal(flooredPct(399, 400), 99.7); // rounding would give 99.8
+  assert.equal(flooredPct(1999, 2000), 99.9);
+  assert.equal(flooredPct(4, 4), 100);
+  assert.equal(flooredPct(0, 10), 0);
+  assert.equal(flooredPct(0, 0), null);
+});
+
+test('flooredPct: an exact tenth never floors one step low', () => {
+  // Every n/d with d up to 1000 whose tenth-percent value is whole must come back exactly.
+  for (let d = 1; d <= 1000; d++) {
+    for (let n = 0; n <= d; n++) {
+      if ((1000 * n) % d === 0) assert.equal(flooredPct(n, d), (1000 * n) / d / 10, `${n}/${d}`);
+    }
+  }
+});
+
+test('scorecard .json percentages match the .md exactly', () => {
+  // 2/3 is the shape that used to disagree: .md 66.6%, .json 66.7.
+  const results = [
+    { skill: 'a', perCheck: [{ check: 'x', pass: true }, { check: 'y', pass: true }, { check: 'z', pass: false, reason: 'r' }], passed: 2, total: 3 },
+  ];
+  const { md, json } = scoreOutput(results);
+  assert.equal(json.totals.passPct, 66.6);
+  assert.match(md, /66\.6% of checks passed/);
+  assert.equal(`${formatPct(2, 3)}`, `${json.totals.passPct}%`);
 });
