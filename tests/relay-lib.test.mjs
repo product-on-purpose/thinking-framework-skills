@@ -40,6 +40,14 @@ test("refuses a skill step with no handoff", () => {
   assert.throws(() => parseRelay(recipe(body), ["think-issue-tree", "think-premortem"]), /cannot read step 2/);
 });
 
+test("refuses step numbers that do not run 1, 2, 3 in order", () => {
+  const steps = ["think-issue-tree", "think-premortem"];
+  const lazy = GOOD_BODY.replace("2. `think-premortem`", "1. `think-premortem`");
+  assert.throws(() => parseRelay(recipe(lazy), steps), /position 2 is numbered 1/);
+  const gap = GOOD_BODY.replace("2. `think-premortem`", "3. `think-premortem`");
+  assert.throws(() => parseRelay(recipe(gap), steps), /position 2 is numbered 3/);
+});
+
 test("refuses a body whose skills differ from the frontmatter steps", () => {
   assert.throws(() => parseRelay(recipe(GOOD_BODY), ["think-issue-tree", "think-swot"]), /differ from the frontmatter steps/);
   assert.throws(() => parseRelay(recipe(GOOD_BODY), ["think-premortem", "think-issue-tree"]), /differ from the frontmatter steps/);

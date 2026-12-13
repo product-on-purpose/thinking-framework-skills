@@ -12,9 +12,10 @@
 //               the page cannot drift from the file the command and the subagent are built from.
 // used-by:      scripts/gen-site.mjs (recipe pages); tests/relay-lib.test.mjs
 //
-// The parser throws rather than guessing. A numbered line it cannot read, a body whose skills
-// differ from the frontmatter `steps`, or a missing "Composite artifact:" line fails the site
-// build, because a relay with a silent gap would show a chain the recipe does not run.
+// The parser throws rather than guessing. A numbered line it cannot read, step numbers that do
+// not run in order, a body whose skills differ from the frontmatter `steps`, or a missing
+// "Composite artifact:" line fails the site build, because a relay with a silent gap would show
+// a chain the recipe does not run.
 // =============================================================================
 
 import { frontmatterBlock } from './recipe-command-lib.mjs';
@@ -82,6 +83,11 @@ export function parseRelay(recipeMd, steps) {
     throw new Error(`relay: cannot read step ${n} ("${text.slice(0, 60)}"). A step is \`think-<skill>\` (role) -> handoff, or *(a step in the world)*.`);
   }
   if (!stations.length) throw new Error('relay: the recipe body has no numbered step lines.');
+  // The page prints the file's own step numbers and refers to steps by number ("after step 2"),
+  // so a file numbered 1, 1, 1 or 1, 3 would print a chain that reads wrong.
+  stations.forEach((s, i) => {
+    if (s.n !== i + 1) throw new Error(`relay: the step in position ${i + 1} is numbered ${s.n}. Step numbers must run 1, 2, 3 in order, because the page prints them.`);
+  });
   const named = stations.filter((s) => s.kind === 'skill').map((s) => s.skill);
   const declared = (steps || []).map(String);
   if (JSON.stringify(named) !== JSON.stringify(declared)) {
