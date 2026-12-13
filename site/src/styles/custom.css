@@ -26,6 +26,42 @@
 .tier-C { background: #99999933; border-color: #9ca3af; }
 .tier-X { background: #99182033; border-color: #ef4444; }
 
+/* Recipe relay (written into each recipe page by gen-site.mjs through relay-lib.mjs): the chain
+   as stations on a track, with the handoff each step carries forward. Static HTML, no script.
+   A station's ring takes the tier color of its badge, and the badge prints the full grade. */
+.relay { list-style: none; margin: 1.25rem 0 1rem; padding: 0; }
+.relay-step { position: relative; margin: 0; padding: 0 0 1.1rem 3rem; }
+.relay-step::before { content: ''; position: absolute; left: calc(1rem - 1px); top: 2rem; bottom: 0; width: 2px; background: var(--sl-color-gray-5); }
+.relay-step:last-child { padding-bottom: 0; }
+.relay-step:last-child::before { display: none; }
+.relay-num {
+  position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; line-height: 1;
+  border: 2px solid var(--relay-c, var(--sl-color-gray-3)); background: var(--sl-color-bg);
+}
+/* Read aloud, not shown: the word "Step" ahead of each station's number. */
+.relay-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.relay-step[data-tier='S'] { --relay-c: #16a34a; }
+.relay-step[data-tier='M'] { --relay-c: #3b82f6; }
+.relay-step[data-tier='P'] { --relay-c: #d97706; }
+.relay-step[data-tier='V'] { --relay-c: #a855f7; }
+.relay-step[data-tier='A'] { --relay-c: #78716c; }
+.relay-step[data-tier='C'] { --relay-c: #9ca3af; }
+.relay-step[data-tier='X'] { --relay-c: #ef4444; }
+.relay-world .relay-num { border-style: dashed; }
+.relay-finish .relay-num { background: var(--sl-color-text); border-color: var(--sl-color-text); color: var(--sl-color-bg); }
+.relay-station { min-height: 2rem; padding-top: 0.2rem; line-height: 1.5; }
+.relay-title { font-weight: 600; }
+.relay a { color: var(--sl-color-text-accent); }
+.relay-role, .relay-produces { color: var(--sl-color-gray-2); font-size: 0.9em; }
+.relay code { font-size: 0.9em; padding: 0.05em 0.3em; border: 1px solid var(--sl-color-gray-5); border-radius: 0.25rem; }
+.relay-baton {
+  margin-top: 0.5rem; padding: 0.45rem 0.75rem; font-size: 0.95em; line-height: 1.5;
+  border-left: 3px solid var(--sl-color-accent); border-radius: 0 0.4rem 0.4rem 0; background: var(--sl-color-gray-6);
+}
+.relay-baton-label { font-size: 0.72em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sl-color-gray-2); margin-right: 0.35rem; }
+.relay-note { display: block; margin-top: 0.3rem; font-size: 0.9em; color: var(--sl-color-gray-2); }
+
 /* Collapsible deep-dive / grounding sections read as quiet, not loud. */
 details {
   border: 1px solid var(--sl-color-gray-6);
