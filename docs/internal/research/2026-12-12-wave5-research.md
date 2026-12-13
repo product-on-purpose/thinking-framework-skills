@@ -84,7 +84,7 @@ The rule was stated to the maintainer before the run.
 
 ## Leads, look by look
 
-`W4` is the wave-4 proposal. A blank cell means the track did not search the lead.
+`W4` is the wave-4 proposal. A blank cell means the track did not search the lead. The Outcome column says where the research looks left each lead, before any vetting and before the maintainer decided. Where it differs from the Decisions table above, the Decisions table says what happened.
 
 ### The ten held leads
 
