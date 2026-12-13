@@ -1,10 +1,23 @@
 /* Minimal brand layer. Evidence-tier badges are the one bespoke element: the
    honest-grading promise is the product, so tiers get a consistent visual. */
 
+/* Accent, dark theme. Starlight keeps its own styles in a cascade layer, and this block is not in
+   one, so it beats Starlight's accent rules in every theme. The light theme therefore needs the
+   block below: without it, the light theme runs on these three dark-theme values. */
 :root {
   --sl-color-accent-low: #1f2937;
   --sl-color-accent: #5c7cfa;
   --sl-color-accent-high: #c7d2fe;
+}
+
+/* Accent, light theme. The three roles flip against the dark theme. "accent" is link text and the
+   fill under white text (the current sidebar item, link buttons): 5.67 to 1 on white and 4.89 to 1
+   on the inline-code background, by the WCAG formula. "high" is the dark fill under the default
+   badge's white text. "low" is the pale tint behind a focused search result. */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbe4ff;
+  --sl-color-accent: #3b5bdb;
+  --sl-color-accent-high: #0f288a;
 }
 
 /* Evidence-tier badge (used in generated method labels and indexes).
