@@ -7,7 +7,7 @@
   --sl-color-accent-high: #c7d2fe;
 }
 
-/* Evidence-tier badge (used in generated "Quick facts" cards and indexes).
+/* Evidence-tier badge (used in generated method labels and indexes).
    Wrap a tier letter in <span class="tier tier-S">S</span>. */
 .tier {
   display: inline-block;
@@ -90,4 +90,44 @@ details {
 details > summary {
   cursor: pointer;
   font-weight: 600;
+}
+
+/* Method label (written into each framework page by gen-site.mjs through method-label-lib.mjs):
+   five fixed rows, the same on every skill page, so a caveat always sits beside the grade.
+   "Use when" and "Do not use when" share one class and one style, and sit side by side when the
+   label is wide enough: neither is set smaller or quieter than the other. Static HTML, no script. */
+.mlabel {
+  container-type: inline-size;
+  margin: 0 0 1.5rem; padding: 0.7rem 1rem 0.75rem;
+  border: 2px solid var(--sl-color-gray-3); border-radius: 0.5rem;
+  background: var(--sl-color-bg); color: var(--sl-color-text); line-height: 1.5;
+}
+.mlabel-title {
+  margin: 0; padding-bottom: 0.3rem; border-bottom: 3px solid var(--sl-color-text);
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.mlabel-rows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.25rem; margin: 0; }
+.mlabel-row {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 0.15rem 1rem;
+  padding: 0.5rem 0; border-bottom: 1px solid var(--sl-color-gray-5);
+}
+.mlabel dt { font-weight: 700; }
+.mlabel dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.mlabel-fit { padding: 0.6rem 0 0.1rem; min-width: 0; }
+.mlabel-fit dt {
+  margin-bottom: 0.35rem; padding-bottom: 0.2rem; border-bottom: 2px solid var(--sl-color-gray-3);
+  font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.mlabel-fit p, .mlabel-fit ul { margin: 0; }
+.mlabel-fit ul { padding-left: 1.15rem; list-style: disc; }
+.mlabel-fit li + li { margin-top: 0.4rem; }
+.mlabel-fit .mlabel-more { margin-top: 0.5rem; font-size: 0.9em; color: var(--sl-color-gray-2); }
+.mlabel-aside, .mlabel-domain { color: var(--sl-color-gray-2); font-size: 0.9em; }
+.mlabel-contested { display: inline-block; }
+.mlabel-domain { margin: 0.6rem 0 0; padding-top: 0.45rem; border-top: 1px solid var(--sl-color-gray-5); }
+.mlabel a { color: var(--sl-color-text-accent); }
+.mlabel code { font-size: 0.9em; padding: 0.05em 0.3em; border: 1px solid var(--sl-color-gray-5); border-radius: 0.25rem; overflow-wrap: anywhere; }
+@container (max-width: 34rem) {
+  .mlabel-rows { grid-template-columns: minmax(0, 1fr); }
+  .mlabel-row { grid-template-columns: minmax(0, 1fr); }
 }

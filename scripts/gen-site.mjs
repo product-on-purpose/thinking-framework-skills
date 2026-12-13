@@ -29,6 +29,7 @@ import { extractReleaseTimeline, transformChangelog } from './lib/changelog-lib.
 import { conservativeTier } from './lib/tier-lib.mjs';
 import { parseRelay, renderRelay } from './lib/relay-lib.mjs';
 import { foldPanels } from './lib/fold-lineage-lib.mjs';
+import { buildLabel, renderLabel } from './lib/method-label-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = join(ROOT, 'site', 'src', 'content', 'docs');
@@ -272,14 +273,29 @@ ${src('CHANGELOG.md')}${transformChangelog(cl, { selfLinks, repoBlobBase: blob }
 
 let count = 0;
 for (const s of frameworks) {
-  const card = [
-    ':::note[Quick facts]',
-    `**Mechanism:** ${firstSentence(s.description)}`,
-    s.artifact ? `**Produces:** ${s.artifact}` : '',
-    `**Evidence:** ${tierBadge(s.tier)}${s.caveatFirst ? ' · **Contested lens** (caveat-first, explicit-request-only)' : ''}  ·  **Domain:** [${FAMILY_LABEL(s.family)}](../../families/${s.family}/)`,
-    useWhen(s.description) ? `**${useWhen(s.description)}**` : '',
-    ':::',
-  ].filter(Boolean).join('\n\n');
+  // The method label (decision D5 of the 2026-12-12 visual brainstorm) replaces the "Quick facts"
+  // card. It has five fixed rows, and each is read from the skill's own files, so a caveat always
+  // sits beside the grade. A row that cannot be filled fails the build with the skill's name. The
+  // card's old one-line mechanism is not a row: the page's opening paragraph states it.
+  const labelHref = (code) => {
+    const t = skills.find((x) => x.name === code);
+    return t ? `../../${isTool(t) ? 'tools' : 'frameworks'}/${t.name}/` : null;
+  };
+  let card;
+  try {
+    card = renderLabel(buildLabel({
+      name: s.name,
+      grade: s.tier,
+      badge: tierBadge(s.tier),
+      tierName: tierGroup(registryTier(s)),
+      artifact: s.artifact,
+      description: s.description,
+      skillBody: s.body,
+      dossier: s.dossier,
+      contested: s.caveatFirst,
+      domain: { label: FAMILY_LABEL(s.family), href: `../../families/${s.family}/` },
+    }), { hrefFor: labelHref });
+  } catch (err) { throw new Error(`gen-site: ${err.message}`); }
 
   // Contested lenses lead with a "use with caution" admonition: a famous-but-weak framework we
   // grade honestly and run caveat-first (or warn-and-redirect), never an endorsed default skill.
