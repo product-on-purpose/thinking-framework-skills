@@ -40,13 +40,31 @@
  * up overstates, and only one of those is a lie in the direction that matters here.
  */
 export function formatPct(n, d) {
-  if (!d) return 'n/a';
-  if (n === d) return '100%';
-  // Floor to one decimal, then drop a trailing `.0` so a clean ratio still reads `75%` rather than
-  // `75.0%`. The decimal appears exactly when there is one to report, which is also the only case
-  // where dropping it could have overstated.
-  const floored = Math.floor((100 * n / d) * 10) / 10;
+  const floored = flooredPct(n, d);
+  if (floored === null) return 'n/a';
+  // Drop a trailing `.0` so a clean ratio still reads `75%` rather than `75.0%`. The decimal
+  // appears exactly when there is one to report, which is also the only case where dropping it
+  // could have overstated.
   return Number.isInteger(floored) ? `${floored}%` : `${floored.toFixed(1)}%`;
+}
+
+/**
+ * The number behind formatPct: a pass ratio as a percentage floored to one decimal, or null when
+ * there is no denominator. The scorecard .json files store this number, so the .json and the .md
+ * always agree and neither can show more than the counts support.
+ *
+ * Until 2026-12-12 the .json used `+(100*n/d).toFixed(1)`, which rounds: on 2026-11-30 a framework
+ * figure read 97.2 in the .md and 97.3 in the .json. The maintainer decided on 2026-12-12 that both
+ * files floor (docs/internal/backlog.md, the rounding item). Committed scorecards are not rewritten.
+ *
+ * `1000 * n / d` is computed before the floor, rather than `(100 * n / d) * 10`, so that a ratio
+ * whose tenth-of-a-percent value is a whole number divides exactly and cannot floor one step low
+ * through a floating-point remainder.
+ */
+export function flooredPct(n, d) {
+  if (!d) return null;
+  if (n === d) return 100;
+  return Math.floor((1000 * n) / d) / 10;
 }
 
 export function scoreTrigger(cases, routedRaw, opts = {}) {
@@ -205,9 +223,9 @@ export function scoreTrigger(cases, routedRaw, opts = {}) {
     generated: opts.generated || 'TRIGGER eval', cases: scored.length,
     totals: { trigger: tTrig, anti: tAnti, antiNamed: tNamed, unrouted,
       triggerTop1: tTrigHit, triggerTop3: tTrigSoft, antiNoFire: tNoFire, antiRightAlt: tNamedHit,
-      triggerTop1Pct: tTrig ? +(100 * tTrigHit / tTrig).toFixed(1) : null,
-      antiNoFirePct: tAnti ? +(100 * tNoFire / tAnti).toFixed(1) : null,
-      antiRightAltPct: tNamed ? +(100 * tNamedHit / tNamed).toFixed(1) : null,
+      triggerTop1Pct: flooredPct(tTrigHit, tTrig),
+      antiNoFirePct: flooredPct(tNoFire, tAnti),
+      antiRightAltPct: flooredPct(tNamedHit, tNamed),
       falseFires: fires.length,
       antiNone: tNone, antiNoneDeclined: tNoneDeclined, antiNoneOtherPick: tNoneOther,
       ...(anySplit ? { noneNoTool: tNoTool, noneNoToolHit: tNoToolHit, noneCategory: tCat, noneCategoryHit: tCatHit, ...(anyEither ? { noneEither: tEither, noneEitherHit: tEitherHit } : {}) } : {}) },
@@ -243,7 +261,7 @@ export function scoreOutput(rawResults, opts = {}) {
 
   const json = {
     generated: 'OUTPUT eval', skills: results.length,
-    totals: { checks: tTotal, passed: tPassed, passPct: tTotal ? +(100 * tPassed / tTotal).toFixed(1) : null, perfectSkills: perfect, failedChecks: fails.length },
+    totals: { checks: tTotal, passed: tPassed, passPct: flooredPct(tPassed, tTotal), perfectSkills: perfect, failedChecks: fails.length },
     // artifactChars is carried through deliberately. The harness measures it on every run and the
     // .md has always printed it, but the .json dropped it - so the one machine-readable record of
     // how big each skill's deliverable actually is existed only as a rendered table. It is the
