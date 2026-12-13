@@ -38,7 +38,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildArtifacts, casesReader } from './finalize.mjs';
-import { resolveRunModel } from '../lib/fingerprint-lib.mjs';
+import { resolveRunModel, routingInputForScorecard } from '../lib/fingerprint-lib.mjs';
 import { stampMeta, missingStampTargets } from './stamp-meta.mjs';
 import { noneSplitProvenance } from '../lib/none-split-lib.mjs';
 import { buildRoster, tallyCommandPicks, normalizeForScoring } from '../lib/selection-lib.mjs';
@@ -52,7 +52,7 @@ const positional = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && argv[
 const [date, casesPath, routedPath] = positional;
 const model = flag('--model');
 
-const USAGE = 'Usage: node scripts/eval/score-selection.mjs <YYYY-MM-DD> <cases.json> <routed.json> --model <id> [--model-tier <tier>] [--sampling <text>] [--stamp a,b,c | --no-stamp] [--note <text>] [--dry-run]';
+const USAGE = 'Usage: node scripts/eval/score-selection.mjs <YYYY-MM-DD> <cases.json> <routed.json> --model <id> [--model-tier <tier>] [--sampling <text>] [--stamp a,b,c | --no-stamp] [--note <text>] [--legacy-routing-input <why>] [--dry-run]';
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !casesPath || !routedPath || !model) {
   console.error(USAGE);
   process.exit(2);
@@ -94,6 +94,16 @@ const provenance = {
 };
 
 if (splitProv) Object.assign(provenance, splitProv);
+
+// The routing input (backlog B5): which roster and which workflow the routers had, as the routes
+// carried it back. Never rebuilt here: the roster below comes from today's manifest, not the run's.
+try {
+  const ri = routingInputForScorecard({ routedRaw, expectedCorpus: 'roster', date, legacyNote: flag('--legacy-routing-input') });
+  if (ri) Object.assign(provenance, ri);
+} catch (err) {
+  console.error(`score-selection: ${err.message} Nothing was written.\n${USAGE}`);
+  process.exit(2);
+}
 
 // A scorecard that was re-scored from stored routes rather than produced by a fresh run has to
 // say so ON ITS FACE, or the date at the top silently claims more than the artifact earned.

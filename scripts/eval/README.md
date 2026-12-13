@@ -126,7 +126,8 @@ node scripts/eval/extract-roster.mjs --corpus > roster.json     # the 80-tool co
 node scripts/eval/extract-cases.mjs --roster > cases.json        # answer key, roster resolution
 # write a blind copy ([{id,prompt}] only), then:
 #   Workflow scriptPath: scripts/eval/skill-selection.workflow.mjs
-#            args: {model, blindPath, rosterPath, count, batchSize}
+#            args: {model, blindPath, rosterPath, count, batchSize, routingInput}
+#            (routingInput is summary.routingInput from cases.json)
 node scripts/eval/score-selection.mjs <YYYY-MM-DD> cases.json routed.json --model <resolved model id>
 ```
 
@@ -143,7 +144,7 @@ Scorecards land as `<date>-skill-selection-trigger-eval.{md,json}` with `generat
    ```
    Prints `{ summary, cases:[{id,prompt,expected,type,source}] }`. Save it (the full key), and write a blind copy (`[{id,prompt}]` only) for the router to read.
 
-2. **Route the blind prompts** with the router workflow (via the Workflow tool, `scriptPath: scripts/eval/route.workflow.mjs`), passing `args = {model, blindPath, count, batchSize}`. It shards the prompts into batches, fans out blind router agents (serial groups, throttle-safe), and returns `{routes:[{id,top1,top3}]}`.
+2. **Route the blind prompts** with the router workflow (via the Workflow tool, `scriptPath: scripts/eval/route.workflow.mjs`), passing `args = {model, blindPath, count, batchSize, routingInput}`, where `routingInput` is `summary.routingInput` from step 1. It shards the prompts into batches, fans out blind router agents (serial groups, throttle-safe), and returns `{routes:[{id,top1,top3}]}`.
 
 3. **Score (ad-hoc inspection only).**
    ```
@@ -182,7 +183,7 @@ Every row it prints ends in exactly one of two places.
 
 **Never cure a miss by adding a "Should NOT trigger" case.** That case would be published into the catalog it is scored against (see the correction above). Widening an answer key, as #132 did, is the maintainer's decision, not a loop step.
 
-After a write-back, re-run only the touched skills and their confusion partners, under `--prefix`. `npm run eval:freshness` will not flag a write-back, because it fingerprints `eval/cases.md` and a write-back changes `SKILL.md`. Name the skills whose boundary moved in the commit.
+After a write-back, re-run only the touched skills and their confusion partners, under `--prefix`. A write-back changes `SKILL.md` and so the routing corpus, not `eval/cases.md`. From 2026-12-13, `npm run eval:freshness` flags it through the routing-input fingerprint (see below), but only against a scorecard that recorded one. Until a run records one, name the skills whose boundary moved in the commit.
 
 ### Known ambiguities (from the 2026-09-13 trigger run)
 
@@ -372,11 +373,11 @@ Add `--prefix contested` for a cohort run (writes `<date>-contested-<kind>-eval.
 
 `eval.workflow.mjs` runs both halves in one Workflow call, so a pass is **extract -> the combined Workflow -> `finalize`**:
 
-    node scripts/eval/extract-cases.mjs > cases.json     # + write the blind [{id,prompt}] copy
+    node scripts/eval/extract-cases.mjs --workflow scripts/eval/eval.workflow.mjs > cases.json   # + the blind copy
     node scripts/eval/extract-output.mjs > out-cases.json
 
     # Workflow scriptPath: scripts/eval/eval.workflow.mjs
-    #   args: { model, blindPath, count, casesPath, skills, batchSize?, corpusPath? }
+    #   args: { model, blindPath, count, casesPath, skills, batchSize?, corpusPath?, routingInput }
     #   returns { modelTier, count, routed, corpusPath, routes, evaluated, of, results }
 
     node scripts/eval/finalize.mjs <YYYY-MM-DD> --model <resolved model id> \
@@ -399,6 +400,11 @@ A scorecard that records only a date can be re-measured but not reproduced. When
 - **The tier is recorded by construction; the version by the operator.** Each workflow returns `modelTier`, and `finalize.mjs` reads it from the run output. A tier alone cannot tell Opus 5 from Opus 5.5, so `finalize.mjs` and `score-selection.mjs` also require `--model <resolved model id>`, for example `claude-opus-5-5`. They refuse when the ID does not name the tier the run used, when two sources disagree on the tier, or when no source names one. `--model-tier` exists only for run output from before the workflows returned it.
 - **What lands in the scorecard.** The `.json` records `provenance.model`, `modelTier`, `casesSha` and `skillCasesSha`, and the `.md` carries a `Run:` line under its title. `skillCasesSha` holds one fingerprint per measured skill: sha256 of its `eval/cases.md`, line endings normalized, first 12 hex characters. `casesSha` is a fingerprint over those, so it means the same thing for every scorecard kind.
 - **One known gap, kept narrow on purpose.** The fingerprints are taken from the tree when `finalize` runs, not when the cases were extracted. An edit between those two steps would record cases the run never saw, so run extract, the Workflow and finalize together.
+- **The routing input: which corpus the routers read, and which workflow asked them (backlog B5, 2026-12-12).** `casesSha` names the answer key. It cannot see a description edit, a "When NOT to Use" write-back or a router-prompt edit, and each of those can move routing figures: the 2026-11-07 prompt change took the Sonnet false fires from 6 of 379 to 0. So `extract-cases.mjs` also writes `summary.routingInput`. It holds `corpusSha` (the whole corpus file), `corpusEntrySha` (one fingerprint per entry, which only names what changed), `workflow` and `instrumentSha` (the workflow script, with comment and blank lines removed so a header edit does not count). A Workflow script cannot read files, so the run takes these as `args.routingInput` and returns them with its routes. Each workflow refuses input that was prepared for another workflow. `finalize.mjs` and `score-selection.mjs` record what the routes carried, never the files on disk at scoring time.
+  - **The framework corpus is `recommendable.json`, recipes included. The roster corpus is the text `extract-roster.mjs --corpus` writes**; both scripts build it through one function, `rosterCorpusText`. For a full pass through `eval.workflow.mjs`, run `extract-cases.mjs --workflow scripts/eval/eval.workflow.mjs`, so the fingerprint names the script that ran.
+  - **Scoring routes that carry no routing input** (a rescore of routes from before 2026-12-13) needs `--legacy-routing-input "<why>"`, which lands as `provenance.routingInputNote`. Without it, both scorers refuse routes dated from 2026-12-13 that carry none.
+  - **`finalize.mjs` refuses routes made against a non-default `corpusPath`.** Such routes are an experiment, scored with `score.mjs`.
+  - **The gap.** The fingerprints are taken when the cases are extracted. An edit between extraction and the run is not seen, so extract right before routing. For the skill-selection eval, write `roster.json` with `extract-roster.mjs --corpus` in the same sitting: the fingerprint describes the roster built at extraction, and nothing checks the file at `rosterPath` against it.
 - **The gate holds new scorecards to it.** Gate layer 15 requires `model`, `modelTier` and `casesSha` on every TRIGGER, OUTPUT and SKILL-SELECTION scorecard dated `2026-10-14` or later. Older scorecards genuinely carry none. They stay valid, and no model is guessed for them.
 - **Only like-for-like runs are comparable.** A run on a different model or tier starts a new baseline; compare it against the old figure only to describe the change, not to claim one.
 
@@ -407,6 +413,8 @@ A scorecard that records only a date can be re-measured but not reproduced. When
     npm run eval:freshness
 
 For every skill the committed scorecards measured, this compares the newest scorecard's recorded `eval/cases.md` fingerprint with the file as it is now, and lists the skills whose cases changed since they were measured: a re-eval queue. It is advisory and always exits 0, because the eval is offline and a re-run is paid spend. Skills last measured before fingerprints were recorded are counted as `measured before fingerprints were recorded` until the next run.
+
+A second line reports the routing input. For each routing scorecard kind, it compares the newest scorecard for each skill with the corpus and the workflow as they are now, and prints one line per scorecard that read something since changed, naming the changed entries. One changed entry makes the whole run stale, for every skill it measured, because every router chose among the full corpus. A scorecard that recorded no routing input is counted apart and never called stale. The gate requires the routing input, or a `routingInputNote`, on every TRIGGER and SKILL-SELECTION scorecard dated 2026-12-13 or later, and checks the fingerprints' format whenever they are present.
 
 ## Status / roadmap
 

@@ -45,6 +45,15 @@ const stripThink = (name) => String(name).replace(/^think-/, '');
 // Returns { entries, slugs, collisions, counts, problems }.
 //   entry: { id, slug, kind: 'skill'|'command', name, description }
 //   id: the bare slug for a skill, `command:<slug>` for a command.
+/**
+ * The roster corpus exactly as the skill-selection routers read it: the text that
+ * `extract-roster.mjs --corpus` writes. extract-cases.mjs --roster hashes this same text, so the
+ * fingerprint a run records describes the file its routers were handed.
+ */
+export function rosterCorpusText(entries) {
+  return JSON.stringify(entries.map((e) => ({ id: e.id, kind: e.kind, description: e.description })), null, 2) + '\n';
+}
+
 export function buildRoster(manifest) {
   const problems = [];
   const entries = [];

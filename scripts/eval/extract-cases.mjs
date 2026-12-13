@@ -54,9 +54,9 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname, join, relative, basename, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildRoster, resolveExpected, resolveAccepted } from '../lib/selection-lib.mjs';
+import { buildRoster, resolveExpected, resolveAccepted, rosterCorpusText } from '../lib/selection-lib.mjs';
 import { applyNoneSplit, validateNoneSplit } from '../lib/none-split-lib.mjs';
-import { casesFingerprint } from '../lib/fingerprint-lib.mjs';
+import { casesFingerprint, frameworkCorpusInput, rosterCorpusInput, instrumentFingerprint } from '../lib/fingerprint-lib.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..');
@@ -68,22 +68,47 @@ const splitFlagAt = argv.indexOf('--none-split');
 const splitPath = splitFlagAt === -1 ? null : argv[splitFlagAt + 1];
 if (splitFlagAt !== -1 && (!splitPath || splitPath.startsWith('--'))) { console.error('extract-cases: --none-split needs a path'); process.exit(2); }
 const skipSplit = argv.includes('--no-none-split');
-const want = argv.filter((a, i) => !a.startsWith('--') && !(splitFlagAt !== -1 && i === splitFlagAt + 1));
+// Which runner will route these cases: route.workflow.mjs by default, or the combined
+// eval.workflow.mjs for a full pass. The routing input fingerprints that script.
+if (argv.some((a) => a.startsWith('--workflow='))) { console.error('extract-cases: write --workflow <path>, with a space, not --workflow=<path>'); process.exit(2); }
+const wfFlagAt = argv.indexOf('--workflow');
+const FRAMEWORK_WORKFLOWS = ['scripts/eval/route.workflow.mjs', 'scripts/eval/eval.workflow.mjs'];
+const wfArg = wfFlagAt === -1 ? FRAMEWORK_WORKFLOWS[0] : String(argv[wfFlagAt + 1] || '').replace(/\\/g, '/');
+if (wfFlagAt !== -1 && (useRoster || !FRAMEWORK_WORKFLOWS.includes(wfArg))) {
+  console.error(`extract-cases: --workflow takes one of ${FRAMEWORK_WORKFLOWS.join(', ')}, and not with --roster`);
+  process.exit(2);
+}
+const want = argv.filter((a, i) => !a.startsWith('--') && !(splitFlagAt !== -1 && i === splitFlagAt + 1) && !(wfFlagAt !== -1 && i === wfFlagAt + 1));
 
 const shippedSlugs = reg.frameworks.filter((f) => f.status === 'shipped').map((f) => f.slug);
 
 // The corpus an anti-case's named alternative must exist in to be a scoreable expectation,
 // and the default set of skills whose cases.md we read.
-let corpus, defaultSlugs, rosterMeta = null;
+let corpus, defaultSlugs, rosterMeta = null, routingInput;
+// The routing input (backlog B5): the corpus the routers will read and the workflow that will ask
+// them, fingerprinted now because a Workflow script cannot read files. Pass `summary.routingInput`
+// to the workflow as `args.routingInput`; it comes back with the routes and lands in the scorecard.
+// Anything edited between this extraction and the run is not seen, so extract right before routing.
+const FRAMEWORK_CORPUS = 'skills/think-framework-advisor/references/recommendable.json';
 if (useRoster) {
   const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.generated.json'), 'utf8'));
   const roster = buildRoster(manifest);
   corpus = roster.slugs;
   defaultSlugs = roster.entries.filter((e) => e.kind === 'skill').map((e) => e.slug);
   rosterMeta = { counts: roster.counts, collisions: roster.collisions };
+  const workflow = 'scripts/eval/skill-selection.workflow.mjs';
+  routingInput = {
+    corpus: 'roster', corpusPath: 'extract-roster.mjs --corpus', ...rosterCorpusInput(rosterCorpusText(roster.entries)),
+    workflow, instrumentSha: instrumentFingerprint(readFileSync(join(ROOT, workflow), 'utf8')),
+  };
 } else {
   corpus = new Set(shippedSlugs);
   defaultSlugs = shippedSlugs;
+  const workflow = wfArg;
+  routingInput = {
+    corpus: 'frameworks', corpusPath: FRAMEWORK_CORPUS, ...frameworkCorpusInput(readFileSync(join(ROOT, FRAMEWORK_CORPUS), 'utf8')),
+    workflow, instrumentSha: instrumentFingerprint(readFileSync(join(ROOT, workflow), 'utf8')),
+  };
 }
 const slugs = want.length ? want : defaultSlugs;
 
@@ -192,6 +217,7 @@ const summary = {
   perSkill,
 };
 if (rosterMeta) summary.roster = rosterMeta;
+summary.routingInput = routingInput;
 if (noneSplit) summary.noneSplit = noneSplit;
 if (staleSplit.length) process.exit(1);
 process.stdout.write(JSON.stringify({ summary, cases: annotated }, null, 2) + '\n');

@@ -8,8 +8,10 @@
 //               only .json files that carry a `generated` eval-kind field are checked for the
 //               required totals.* keys for that kind, and the required provenance.* keys: per
 //               kind for kinds introduced after provenance was required, and for every eval kind
-//               dated on or after RUN_PROVENANCE_FROM (roadmap C2-1). Also exports the advisory
-//               checkFreshness used by `npm run eval:freshness`.
+//               dated on or after RUN_PROVENANCE_FROM (roadmap C2-1), and the routing-input
+//               fingerprints of a routing scorecard (format when present, presence from
+//               ROUTING_INPUT_FROM). Also exports the advisory checkFreshness and
+//               checkRoutingFreshness used by `npm run eval:freshness`.
 // why:          a scorecard with no sibling doc (or vice versa) is an eval result nobody can find
 //               the write-up for, and a scorecard missing its required totals/provenance can't be
 //               trusted or reproduced later; this keeps the gate schema-agnostic so it can't red
@@ -17,6 +19,8 @@
 // used-by:      scripts/check-eval-results.mjs (run by scripts/check.mjs / npm run check);
 //               tests/check-eval-results.test.mjs
 // =============================================================================
+
+import { ROUTING_INPUT_FROM, SHA12 } from './fingerprint-lib.mjs';
 
 const REQUIRED_TOTALS = {
   'TRIGGER eval': ['triggerTop1Pct', 'falseFires'],
@@ -132,6 +136,75 @@ export function checkFreshness(entries, currentSha) {
   return out;
 }
 
+// Routing input (backlog B5, decided 2026-12-12): which corpus the routers read and which workflow
+// asked them. One line per scorecard that is the newest of its kind for at least one skill, because
+// a changed entry changes the run's corpus for every skill that run measured, not just its own.
+// `current` maps a kind to { corpusSha, corpusEntrySha, instruments: { <workflow path>: sha } } as
+// they are now, and a run is compared with the current text of the workflow it recorded. A
+// scorecard without corpusSha is counted as unrecorded, never as stale. Same-day ties go to the
+// later file name, so the answer does not depend on the order a file system lists the directory.
+const ROUTING_KINDS = ['TRIGGER eval', 'SKILL-SELECTION eval'];
+export function checkRoutingFreshness(entries, current) {
+  const out = { stale: [], fresh: [], unrecorded: [] };
+  const sorted = [...(entries || [])].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  for (const kind of ROUTING_KINDS) {
+    const newest = {};
+    for (const e of sorted) {
+      const p = e && e.parsed;
+      if (!p || p.generated !== kind || !p.perSkill || typeof p.perSkill !== 'object') continue;
+      const date = (String(e.name).match(/^(\d{4}-\d{2}-\d{2})/) || [])[1];
+      if (!date) continue;
+      for (const slug of Object.keys(p.perSkill)) {
+        const cur = newest[slug];
+        if (!cur || date >= cur.date) newest[slug] = { date, file: e.name, parsed: p };
+      }
+    }
+    const byFile = new Map();
+    for (const { file, parsed } of Object.values(newest)) {
+      const rec = byFile.get(file) || { file, parsed, skills: 0 };
+      rec.skills++;
+      byFile.set(file, rec);
+    }
+    const now = current[kind] || {};
+    for (const { file, parsed, skills } of [...byFile.values()].sort((a, b) => (a.file < b.file ? -1 : 1))) {
+      const prov = parsed.provenance || {};
+      if (prov.corpusSha === undefined) { out.unrecorded.push({ kind, file, skills }); continue; }
+      const was = prov.corpusEntrySha;
+      const is = now.corpusEntrySha || {};
+      const changedEntries = was ? [...new Set([...Object.keys(was), ...Object.keys(is)])].sort().filter((k) => was[k] !== is[k]) : [];
+      const corpusChanged = prov.corpusSha !== now.corpusSha;
+      const instrumentChanged = prov.instrumentSha !== (now.instruments || {})[prov.instrument];
+      const rec = { kind, file, skills, corpusChanged, changedEntries, instrumentChanged };
+      (corpusChanged || instrumentChanged ? out.stale : out.fresh).push(rec);
+    }
+  }
+  return out;
+}
+
+// The routing-input fields' format, whenever a scorecard carries them, and their presence on
+// routing scorecards dated from ROUTING_INPUT_FROM. A legacy rescore says why it has none.
+function routingInputProblems(base, p, date) {
+  const problems = [];
+  const prov = p.provenance || {};
+  for (const k of ['corpusSha', 'instrumentSha']) {
+    if (k in prov && !SHA12.test(String(prov[k]))) problems.push(`${base}.json provenance.${k} is not a 12-hex fingerprint`);
+  }
+  if ('corpusEntrySha' in prov) {
+    const m = prov.corpusEntrySha;
+    if (!m || typeof m !== 'object' || Array.isArray(m) || Object.values(m).some((v) => !SHA12.test(String(v)))) {
+      problems.push(`${base}.json provenance.corpusEntrySha must map each entry to a 12-hex fingerprint`);
+    }
+  }
+  if (ROUTING_KINDS.includes(p.generated) && date && date >= ROUTING_INPUT_FROM) {
+    const has = 'corpusSha' in prov && 'instrumentSha' in prov && typeof prov.instrument === 'string' && prov.instrument !== '';
+    const legacy = typeof prov.routingInputNote === 'string' && prov.routingInputNote.trim() !== '';
+    if (!has && !legacy) {
+      problems.push(`${base}.json (${p.generated}) records no routing input: it needs provenance.corpusSha, provenance.instrumentSha and provenance.instrument, or a provenance.routingInputNote saying why not`);
+    }
+  }
+  return problems;
+}
+
 export function checkEvalResults(entries) {
   const problems = [];
   const byBase = new Map();
@@ -164,6 +237,7 @@ export function checkEvalResults(entries) {
       for (const k of new Set(requiredProv)) {
         if (!p.provenance || !(k in p.provenance)) problems.push(`${base}.json (${p.generated}) missing provenance.${k}`);
       }
+      problems.push(...routingInputProblems(base, p, date));
     }
   }
   return problems;

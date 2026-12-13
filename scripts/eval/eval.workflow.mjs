@@ -29,6 +29,8 @@
 //                and judges keep the default subagent, because they need its full tools.
 //   interleave : optional, routers only, as in route.workflow.mjs.
 //   wholeRead  : optional, default true, routers only, as in route.workflow.mjs.
+//   routingInput : summary.routingInput from `extract-cases.mjs --workflow scripts/eval/eval.workflow.mjs`,
+//                passed through and returned with the routes, as in route.workflow.mjs.
 //
 // THE PROMPTS BELOW ARE COPIES, AND THAT IS A HAZARD THIS FILE OWNS.
 //
@@ -65,8 +67,12 @@ const skills = A.skills || []
 const agentType = A.agentType
 const interleave = A.interleave === true
 const wholeRead = A.wholeRead !== false
+const routingInput = A.routingInput
 if (!blindPath || !count || !casesPath || !skills.length) {
-  throw new Error('eval.workflow.mjs requires args { model, blindPath, count, casesPath, skills:[...], batchSize?, corpusPath?, agentType?, interleave?, wholeRead? }')
+  throw new Error('eval.workflow.mjs requires args { model, blindPath, count, casesPath, skills:[...], batchSize?, corpusPath?, agentType?, interleave?, wholeRead?, routingInput? }')
+}
+if (routingInput && (routingInput.corpus !== 'frameworks' || routingInput.workflow !== 'scripts/eval/eval.workflow.mjs')) {
+  throw new Error('eval.workflow.mjs: args.routingInput was prepared for ' + routingInput.workflow + ' (' + routingInput.corpus + ' corpus); run extract-cases.mjs --workflow scripts/eval/eval.workflow.mjs.')
 }
 
 // The model every eval agent below runs on (roadmap C2-1). Required, so a run's model is a
@@ -226,6 +232,8 @@ return {
   ...(agentType ? { agentType } : {}),
   ...(interleave ? { interleave } : {}),
   ...(wholeRead ? { reading: 'whole-file' } : {}),
+  batchSize,
+  ...(routingInput ? { routingInput } : {}),
   count,
   routed: routes.length,
   corpusPath,

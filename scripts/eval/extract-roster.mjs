@@ -31,7 +31,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildRoster } from '../lib/selection-lib.mjs';
+import { buildRoster, rosterCorpusText } from '../lib/selection-lib.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..');
@@ -48,7 +48,7 @@ if (problems.length) {
 const corpus = entries.map((e) => ({ id: e.id, kind: e.kind, description: e.description }));
 
 if (process.argv.includes('--corpus')) {
-  process.stdout.write(JSON.stringify(corpus, null, 2) + '\n');
+  process.stdout.write(rosterCorpusText(entries));
 } else {
   process.stdout.write(JSON.stringify({ counts, collisions, corpus }, null, 2) + '\n');
 }
