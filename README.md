@@ -11,7 +11,7 @@ Every method is reduced to its working mechanism, graded honestly on how strong 
 <p>
   <img src="https://img.shields.io/badge/status-active-success?style=flat-square" alt="Status: Active">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License: Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/version-0.25.0-blue?style=flat-square" alt="Version 0.25.0">
+  <img src="https://img.shields.io/badge/version-0.26.0-blue?style=flat-square" alt="Version 0.26.0">
   <a href="#-conformance-what-advanced-gold-tier-means"><img src="https://img.shields.io/badge/tier-advanced%20(Gold)-B8860B?style=flat-square" alt="Conformance tier: advanced (Gold)"></a>
   <a href="#-the-catalog"><img src="https://img.shields.io/badge/frameworks-66-brightgreen?style=flat-square" alt="Frameworks: 66"></a>
   <a href="#-tools-meta-skills"><img src="https://img.shields.io/badge/tools-4-brightgreen?style=flat-square" alt="Tools: 4"></a>
@@ -465,13 +465,13 @@ Two Gold checks are **not applicable** here, and the library says so rather than
 
 ## 📊 Project status
 
-`v0.25.0` - **public and growing.** The library grows additively, and evidence grades are refreshed as the research does. User-facing highlights live in [`RELEASE-NOTES.md`](RELEASE-NOTES.md); the full technical history is in [`CHANGELOG.md`](CHANGELOG.md).
+`v0.26.0` - **public and growing.** The library grows additively, and evidence grades are refreshed as the research does. User-facing highlights live in [`RELEASE-NOTES.md`](RELEASE-NOTES.md); the full technical history is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ### At a glance
 
 |  |  |
 |---|---|
-| **Current version** | [v0.25.0](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.25.0) |
+| **Current version** | [v0.26.0](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.26.0) |
 | **Frameworks** | 66, across 12 cognitive-operation families (59 core + 7 contested lenses) |
 | **Tools** | 4 meta-skills (a router, two applicators, the research engine) |
 | **Recipes** | 9 (skill chains shipped as workflow components), each runnable as a slash command |
@@ -525,6 +525,7 @@ Full detail in [`CHANGELOG.md`](CHANGELOG.md); curated highlights in [`RELEASE-N
 
 | Version | Highlights |
 |---|---|
+| [**0.26.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.26.0) | Minor. The docs site shows what the library evaluated: the map is an evidence atlas of all 165 evaluated methods, every framework page opens with a method label that gives "Do not use when" equal weight, 29 skill pages list the methods folded into them, and each recipe page shows its chain as a relay. Wave 5 adds fifteen registry rows and no skill. No eval ran. No governing-tier changes; catalog stays 59 core + 7 contested. |
 | [**0.25.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.25.0) | Minor. The first fresh routing run under the final `none` key (395 of 396 top-1, 0 false fires on 401) is on the trust page with its limits. `structured-self-critique` is admitted as a fold, and `think-red-team-light` gains an optional seed list of seven questions graded P. No governing-tier changes; catalog stays 59 core + 7 contested. |
 | [**0.24.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.24.0) | Minor. Nine vetted wave-4 fold rows are admitted with full documentation pages, and four skills carry the wording those decisions approved. The `none` answer key is final at 128 no-tool, 73 category and 23 either, and the scorer reads the third answer in its own bucket. No eval ran, so its rescore figures are open-book. No governing-tier changes; catalog stays 59 core + 7 contested. |
 | [**0.23.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.23.0) | Minor. Three new skills ship and are measured: a causal DAG adjustment check, objectives-first alternative generation and draft-blind verification. Framework routing scored 396/396 with 0 false fires on 401, and the eval can now split what `none` means in its answer key. No governing-tier changes; catalog grows to 59 core + 7 contested. |
