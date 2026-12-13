@@ -76,8 +76,10 @@ import meta from '../generated/site-meta.json';
   .tfs-version {
     margin-top: 0.75rem;
     font-size: 0.75rem;
-    color: var(--sl-color-gray-4);
+    /* gray-3, not gray-4: gray-4 measured 3.37 to 1 in the light theme and 2.53 to 1 in the dark
+       theme, under the 4.5 to 1 floor for text this small (finding F11, 2026-12-12). */
+    color: var(--sl-color-gray-3);
     text-align: center;
   }
-  .tfs-version span { font-variant-numeric: tabular-nums; color: var(--sl-color-gray-3); }
+  .tfs-version span { font-variant-numeric: tabular-nums; color: var(--sl-color-gray-2); }
 </style>

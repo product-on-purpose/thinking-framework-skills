@@ -13,7 +13,8 @@
 //               when to use a skill but not when to avoid it. Every row is read from text that
 //               already exists, so the label cannot say something the skill does not, and a
 //               caveat always sits beside the grade.
-// used-by:      scripts/gen-site.mjs (framework pages); tests/method-label-lib.test.mjs
+// used-by:      scripts/gen-site.mjs (framework pages, and useWhenParts for the chooser data);
+//               tests/method-label-lib.test.mjs
 //
 // The readers throw rather than guess. A skill with no "Use when" clause, no dossier Confidence
 // line, no artifact, or a "When NOT to Use" section that holds anything but whole top-level bullets
@@ -51,12 +52,27 @@ export const DEFAULT_SHOWN = 3;
  * including any "Not for ..." sentence. Returns null when the description has neither form.
  */
 export function useWhenClause(description) {
+  const p = useWhenParts(description);
+  if (!p) return null;
+  return cap(p.only ? `only when ${p.rest}` : p.rest);
+}
+
+/**
+ * The same clause in two parts, for a reader that prints its own lead words (the chooser prints
+ * "Use when ..." in a sentence, where the label prints a row heading).
+ *
+ * `only` is true when the description says "Use only when", which is how a contested lens states
+ * its restriction, so no reader may drop it. `rest` is everything after the clause, as authored.
+ * Returns null when the description has neither form, or when nothing follows the clause. A
+ * lower-case "use when" inside a sentence is not the clause.
+ */
+export function useWhenParts(description) {
   const d = String(description || '');
   const m = d.match(/\bUse (only )?when\b\s*/);
   if (!m) return null;
   const rest = d.slice(m.index + m[0].length).trim();
   if (!rest) return null;
-  return cap(m[1] ? `only when ${rest}` : rest);
+  return { only: Boolean(m[1]), rest };
 }
 
 /**

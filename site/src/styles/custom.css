@@ -20,6 +20,34 @@
   --sl-color-accent-high: #0f288a;
 }
 
+/* The seven tier colors, defined once. The badge border, the relay ring and the atlas
+   (src/components/Atlas.astro) all read these, so a tier has one color everywhere. A and C are gray
+   on purpose: the two weakest grades of evidence carry no hue. A tier is never shown by color
+   alone, because its letter is always printed beside it. */
+:root {
+  --tier-S: #16a34a;
+  --tier-M: #3b82f6;
+  --tier-P: #d97706;
+  --tier-V: #a855f7;
+  --tier-A: #78716c;
+  --tier-C: #9ca3af;
+  --tier-X: #ef4444;
+}
+
+/* Light theme. C at #9ca3af is 2.54 to 1 on white, under the 3 to 1 floor for a graphic (part of
+   finding F8, 2026-12-12). A darker C alone comes too close to A to tell the two apart, so A moves
+   darker with it. Both values were chosen with a chart palette validator: every tier is 3 to 1 or
+   better on white, and A and C stay apart. The dark theme keeps the values above. */
+:root[data-theme='light'] {
+  --tier-A: #57534e;
+  --tier-C: #8b9098;
+}
+
+/* Mermaid's dark theme paints an edge label #ccc on #585858, which is 4.43 to 1 and under the
+   4.5 to 1 floor (finding F11, 2026-12-12). The rule names the label's paragraph, which inherits
+   its color, so it needs no "!important". */
+:root[data-theme='dark'] .mermaid .edgeLabel p { color: #e6e6e6; }
+
 /* Evidence-tier badge (used in generated method labels and indexes).
    Wrap a tier letter in <span class="tier tier-S">S</span>. */
 .tier {
@@ -31,13 +59,13 @@
   line-height: 1.4;
   border: 1px solid var(--sl-color-gray-5);
 }
-.tier-S { background: #16653433; border-color: #16a34a; }
-.tier-M { background: #1d4ed833; border-color: #3b82f6; }
-.tier-P { background: #92400e33; border-color: #d97706; }
-.tier-V { background: #6b21a833; border-color: #a855f7; }
-.tier-A { background: #44403c33; border-color: #78716c; }
-.tier-C { background: #99999933; border-color: #9ca3af; }
-.tier-X { background: #99182033; border-color: #ef4444; }
+.tier-S { background: #16653433; border-color: var(--tier-S); }
+.tier-M { background: #1d4ed833; border-color: var(--tier-M); }
+.tier-P { background: #92400e33; border-color: var(--tier-P); }
+.tier-V { background: #6b21a833; border-color: var(--tier-V); }
+.tier-A { background: #44403c33; border-color: var(--tier-A); }
+.tier-C { background: #99999933; border-color: var(--tier-C); }
+.tier-X { background: #99182033; border-color: var(--tier-X); }
 
 /* Recipe relay (written into each recipe page by gen-site.mjs through relay-lib.mjs): the chain
    as stations on a track, with the handoff each step carries forward. Static HTML, no script.
@@ -54,13 +82,13 @@
 }
 /* Read aloud, not shown: the word "Step" ahead of each station's number. */
 .relay-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.relay-step[data-tier='S'] { --relay-c: #16a34a; }
-.relay-step[data-tier='M'] { --relay-c: #3b82f6; }
-.relay-step[data-tier='P'] { --relay-c: #d97706; }
-.relay-step[data-tier='V'] { --relay-c: #a855f7; }
-.relay-step[data-tier='A'] { --relay-c: #78716c; }
-.relay-step[data-tier='C'] { --relay-c: #9ca3af; }
-.relay-step[data-tier='X'] { --relay-c: #ef4444; }
+.relay-step[data-tier='S'] { --relay-c: var(--tier-S); }
+.relay-step[data-tier='M'] { --relay-c: var(--tier-M); }
+.relay-step[data-tier='P'] { --relay-c: var(--tier-P); }
+.relay-step[data-tier='V'] { --relay-c: var(--tier-V); }
+.relay-step[data-tier='A'] { --relay-c: var(--tier-A); }
+.relay-step[data-tier='C'] { --relay-c: var(--tier-C); }
+.relay-step[data-tier='X'] { --relay-c: var(--tier-X); }
 .relay-world .relay-num { border-style: dashed; }
 .relay-finish .relay-num { background: var(--sl-color-text); border-color: var(--sl-color-text); color: var(--sl-color-bg); }
 .relay-station { min-height: 2rem; padding-top: 0.2rem; line-height: 1.5; }
