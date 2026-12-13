@@ -73,6 +73,23 @@ test("the dossier sentence stays true when one row or every row is pending", () 
   assert.ok(!/Use instead|<a /.test(all));
 });
 
+test("marks a preliminary fold row, with or without a dossier, and says what the mark means", () => {
+  // Negative first: a panel with no preliminary row carries no mark and no sentence about one.
+  const plain = renderFoldPanel(groupFolds(ROWS, OPTS).get("premortem"), OPTS);
+  assert.ok(!/preliminary/.test(plain), "no mark on a panel whose rows are all vetted");
+  // A preliminary row with no dossier, which is how a research wave admits one.
+  const unwritten = renderFoldPanel(groupFolds(withRow("fmea-lite", { dossierPath: undefined, preliminary: true }), OPTS).get("premortem"), OPTS);
+  assert.match(unwritten, /<em class="fold-lineage-pending">\(dossier pending\)<\/em> <em class="fold-lineage-pending">\(preliminary, not yet vetted\)<\/em>/, "both marks, the dossier's first");
+  assert.match(unwritten, /A method marked &quot;\(preliminary, not yet vetted\)&quot; was proposed by a research wave and has not been vetted, so its fold can still change\./);
+  assert.ok(!/Inversion<\/a> <span class="tier tier-P">P<\/span> <em/.test(unwritten), "the vetted row beside it carries no mark");
+  // A preliminary row whose dossier exists keeps its link and still carries the mark.
+  const written = renderFoldPanel(groupFolds(withRow("pestle", { preliminary: true }), OPTS).get("issue-tree"), OPTS);
+  assert.match(written, /<a class="fold-lineage-name" href="\.\.\/\.\.\/library\/pestle\/">PEST\(LE\)<\/a> <span class="tier tier-P">P<\/span> <em class="fold-lineage-pending">\(preliminary, not yet vetted\)<\/em>/);
+  // Only the literal true counts, as in the registry schema.
+  const truthy = renderFoldPanel(groupFolds(withRow("pestle", { preliminary: "yes" }), OPTS).get("issue-tree"), OPTS);
+  assert.ok(!/preliminary/.test(truthy));
+});
+
 test("refuses a fold row with no evidence tier", () => {
   const groups = groupFolds(withRow("pestle", { tier: "" }), OPTS);
   assert.throws(() => renderFoldPanel(groups.get("issue-tree"), OPTS), /"pestle" has no evidence tier/);

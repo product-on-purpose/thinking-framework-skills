@@ -23,6 +23,11 @@
 const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // No dossier is written yet. gen-site.mjs writes no library page for such a row, so it gets no link.
 const dossierPending = (r) => !r.dossierPath || r.dossierPath === 'pending';
+// A preliminary row came from a research wave and the research engine has not vetted it. Every
+// generated view marks such a row (#196), and this panel is one of them: without the mark, the
+// lead's "evaluated ... and folded" would claim more than the registry says.
+const preliminary = (r) => r.preliminary === true;
+const PRELIM_MARK = '(preliminary, not yet vetted)';
 const sentence = (s) => {
   const t = String(s || '').trim().replace(/^[a-z]/, (c) => c.toUpperCase());
   return /[.!?]$/.test(t) ? t : `${t}.`;
@@ -91,6 +96,7 @@ export function renderFoldPanel(rows, { badge, trademark }) {
   else if (!pending) dossiers = [`Each method's dossier ${USE_INSTEAD}`];
   else if (pending === rows.length) dossiers = ['Their dossiers are not written yet, so the names are not links.'];
   else dossiers = [`Each linked dossier ${USE_INSTEAD}`, 'A method marked "(dossier pending)" has no dossier yet.'];
+  if (rows.some(preliminary)) dossiers.push(`A method marked "${PRELIM_MARK}" was proposed by a research wave and has not been vetted, so its fold can still change.`);
   const lead = one
     ? [
       'The library evaluated this method and folded it into this skill instead of shipping it as a skill of its own.',
@@ -115,7 +121,9 @@ export function renderFoldPanel(rows, { badge, trademark }) {
     const name = dossierPending(r)
       ? `<span class="fold-lineage-name">${escHtml(r.name)}</span> ${tier} <em class="fold-lineage-pending">(dossier pending)</em>`
       : `<a class="fold-lineage-name" href="../../library/${escHtml(r.slug)}/">${escHtml(r.name)}</a> ${tier}`;
-    out.push(`<li class="fold-lineage-item">${name}<span class="fold-lineage-line">${escHtml(sentence(r.oneLine))}</span>${tm}</li>`);
+    // The preliminary mark follows the name and its grade, whether or not a dossier exists.
+    const pre = preliminary(r) ? ` <em class="fold-lineage-pending">${escHtml(PRELIM_MARK)}</em>` : '';
+    out.push(`<li class="fold-lineage-item">${name}${pre}<span class="fold-lineage-line">${escHtml(sentence(r.oneLine))}</span>${tm}</li>`);
   }
   out.push('</ul>', '</div>');
   return `## Folded into this skill\n\n${out.join('\n')}`;

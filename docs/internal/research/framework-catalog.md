@@ -105,6 +105,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Linear Sequential Unmasking (sequential evaluation) | record a judgment from the task-relevant evidence before any biasing context is revealed, then reveal the context in a fixed order and allow a change only for a named reason | C | `[fold]` -> Belief-update routine |
 | E-Prime translation | restate each 'X is Y' conclusion without any form of the verb to be, so that it says who observed what | C | `[fold]` -> Evidence vs Inference Sort |
 | Structured Self-Critique | have the whole team that produced an analysis take a critic's role toward it, work through a fixed set of questions about its uncertainty, assumptions, evidence and gaps, then reassess its confidence before it is finalized | P | `[fold]` -> Red Team / Blue Team |
+| Lateral source check | before relying on an unfamiliar source, leave it and check what independent parties say about who is behind it and whether it is reliable, then keep, discount or replace it | P | `[cand]` |
 
 ## 5. Risk, failure, and resilience
 
@@ -119,6 +120,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Regret minimization | choose the least-future-regret option (project to age 80, pick what you would most regret not trying) | P | `[fold]` -> One-way vs Two-way Door |
 | Pre-commitment / Ulysses contract | bind future behavior in advance against known weakness | P | `[fold]` -> WOOP / MCII |
 | Targeted Experience Narratives | before forecasting how an outcome will feel, read accounts from people who experienced it, chosen to target the specific forecasting error rather than to be representative | C | `[fold]` -> Reference Class Forecasting |
+| Guide-word deviation scan | sweep each step of a plan with a fixed set of deviation words (more, less, none, reverse, early, late) to surface failure causes, then name a barrier before and after each | C | `[fold]` -> Premortem (preliminary) |
 
 ## 6. Systems and consequences
 
@@ -140,6 +142,8 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Causal DAG adjustment check | draw the causal graph behind an observational claim, then decide which variables the comparison must adjust for and which (colliders, mediators) it must not | P | `[shipped]` |
 | Necessary Condition Analysis | test whether a condition is necessary for an outcome, and at what level, by looking for an empty ceiling zone in the data | C | `[fold]` -> Qualitative Comparative Analysis (QCA) |
 | Cross-Impact Analysis | rate how each possible development raises or lowers the likelihood of each other one, then read which combinations hang together | P | `[fold]` -> Morphological analysis |
+| Positive deviance (bright-spots analysis) | pick the cases that already succeed under the same constraints as their peers, contrast them with ordinary cases, and keep the uncommon practices others could adopt | C | `[cand]` |
+| Structured diagnostic reflection | for the leading explanation, list the findings it predicts that are absent, then ask which rival explains the case as well | P | `[fold]` -> Process tracing (preliminary) |
 
 ## 7. Decision and option evaluation
 
@@ -163,6 +167,8 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Dialectical bootstrapping | estimate, assume the estimate is wrong and list why, estimate again from those changed assumptions, then average the two numbers | M | `[shipped]` |
 | Interest-based negotiation (BATNA / principled negotiation) | separate both sides' interests from their positions, decide against your BATNA inside the mapped ZOPA, and invent options for mutual gain across differently-valued issues before dividing value | P | `[shipped]` |
 | Objectives-first alternative generation | before listing options, list the decision's objectives, challenge the list for completeness, keep the fundamental objectives apart from the means, then generate alternatives from each fundamental objective in turn | P | `[shipped]` |
+| Assumption-Based Planning | find the assumptions a plan rests on, then name a signpost, a shaping action and a hedging action for each | P | `[fold]` -> What Would Have to Be True (preliminary) |
+| Real options reasoning | ask what staging or delaying a commitment would buy, and what it would cost | C | `[fold]` -> One-way vs Two-way Door (preliminary) |
 
 ## 8. Strategy and opportunity
 
@@ -180,6 +186,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Porter's Five Forces | competitive-structure scan | V | `[flag]` (branded) |
 | SWOT | strengths / weaknesses / opportunities / threats | X | `[shipped]` |
 | Robust Decision Making | start from a candidate strategy, search the space of futures for the conditions under which it fails, then adapt the strategy to those conditions | C | `[fold]` -> Scenario planning |
+| Portfolio lifecycle sort (Ecocycle planning) | place each concurrent activity in a portfolio on a four-phase loop (birth, maturity, creative destruction, renewal) by its current state, then name the activities kept alive past maturity (rigidity trap) and the ones starved before birth (scarcity trap), each with a first action | C | `[cand]` (branded) |
 
 ## 9. Synthesis and reasoning clarity
 
@@ -198,6 +205,8 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Toulmin argument model | lay out a claim as data, warrant, and backing, with qualifier and rebuttal, to test whether it holds | C | `[fold]` -> Argument Mapping |
 | Issue-Position-Argument mapping (IBIS) | capture a deliberation as a typed graph where positions may only answer issues and arguments may only support or attack positions | P | `[recipe]` (ships as a workflow) |
 | Lookahead search with backtracking (Tree of Thoughts) | explore several partial lines of reasoning, score each one, and back up from dead ends instead of committing to the first chain | C | `[cand]` |
+| Split-the-space next test | choose the next test by how evenly it divides the causes still standing | C | `[fold]` -> Issue Trees (preliminary) |
+| Fault-tree reasoning | break a failure into the combinations of causes that produce it | C | `[fold]` -> Issue Trees (preliminary) |
 
 ## 10. Facilitation and group structures
 
@@ -221,6 +230,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Socratic self-questioning | disciplined self-interrogation of a belief via a fixed set of probing question-types | P | `[fold]` -> Ladder of Inference Check |
 | Plus/Delta, Start/Stop/Continue, Rose/Thorn/Bud | fast retro formats | P | `[fold]` -> After Action Review |
 | Interval calibration check | test a stated confidence interval against an equivalent bet, widen until indifferent, then score stated confidence against the actual hit rate wherever outcomes resolve | P | `[shipped]` |
+| Retrieval practice (the testing effect) | after studying material, close it, recall or reconstruct it from memory, check the recall against the source, and mark the gaps | C | `[cand]` |
 
 ## 12. Self and team awareness
 
@@ -250,6 +260,8 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Speculative harms and anti-goals | assume the design succeeds at scale, narrate the dystopian near-future in which it harms third parties and is exploited in bad faith, then convert each harm into an explicit anti-goal constraining the design | A | `[shipped]` |
 | Reflective equilibrium | iterate between case judgments and general principles, revising whichever fits worse, until they cohere | C | `[shipped]` |
 | Moral Foundations deliberation | add moral-foundations columns to a values analysis, so that each party's moral concerns are named rather than assumed | C | `[fold]` -> Ethical Matrix |
+| Paradigm-case line-drawing | place a disputed case between a clearly acceptable case and a clearly unacceptable one, compare them feature by feature, and run the comparison with the anchors in both orders | C | `[fold]` -> Reflective equilibrium (preliminary) |
+| Universalization test | ask what would happen if everyone in your position did the same thing, and judge the act by that outcome | C | `[fold]` -> Veil-of-ignorance reasoning (preliminary) |
 
 <!-- END GENERATED FRAMEWORK TABLES -->
 
