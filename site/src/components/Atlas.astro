@@ -472,11 +472,11 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
 </script>
 
 <style is:global>
-  /* Tier colors are the site's tier-badge colors (src/styles/custom.css), so a tier has one
-     color everywhere. On the map, ring position and the ring label carry the tier; color repeats it. */
+  /* Tier colors are the site's tier variables (--tier-S to --tier-X in src/styles/custom.css), so
+     a tier has one color everywhere, in each theme. On the map, ring position and the ring label carry the tier; color repeats it. */
   .tfs-atlas {
-    --atlas-S: #16a34a; --atlas-M: #3b82f6; --atlas-P: #d97706; --atlas-V: #a855f7;
-    --atlas-A: #78716c; --atlas-C: #9ca3af; --atlas-X: #ef4444;
+    --atlas-S: var(--tier-S); --atlas-M: var(--tier-M); --atlas-P: var(--tier-P); --atlas-V: var(--tier-V);
+    --atlas-A: var(--tier-A); --atlas-C: var(--tier-C); --atlas-X: var(--tier-X);
     --atlas-line: var(--sl-color-gray-5);
     --atlas-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     display: flex; flex-direction: column; gap: 0.9rem; margin-block: 1rem;
@@ -552,10 +552,12 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
   .tfs-atlas .atlas-fams { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.35rem; margin-top: 0.5rem; }
   .tfs-atlas .atlas-fams button { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: 0.4rem; align-items: start; text-align: left; padding: 0.3rem 0.5rem; }
   .tfs-atlas:not(.atlas-js) .atlas-fams button { cursor: default; }
-  .tfs-atlas .atlas-fam-n { font-family: var(--atlas-mono); color: var(--sl-color-gray-3); }
+  /* The family number and count use gray-2: gray-3 measured 4.49 to 1 on the button background
+     in the dark theme, a hair under the 4.5 to 1 floor (finding F11, 2026-12-12). */
+  .tfs-atlas .atlas-fam-n { font-family: var(--atlas-mono); color: var(--sl-color-gray-2); }
   .tfs-atlas .atlas-fam-mini { display: flex; gap: 1px; height: 0.5rem; margin-top: 0.2rem; }
   .tfs-atlas .atlas-fam-mini span { height: 0.5rem; }
-  .tfs-atlas .atlas-fam-count { font-family: var(--atlas-mono); font-size: 0.75rem; color: var(--sl-color-gray-3); }
+  .tfs-atlas .atlas-fam-count { font-family: var(--atlas-mono); font-size: 0.75rem; color: var(--sl-color-gray-2); }
 
   .tfs-atlas .atlas-table summary { cursor: pointer; font-weight: 600; }
   .tfs-atlas .atlas-table-scroll { overflow-x: auto; margin-top: 0.6rem; }

@@ -5,7 +5,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import registry from "../frameworks/registry.mjs";
 import {
-  useWhenClause, confidenceLine, whenNotToUse, buildLabel, renderLabel, labelMd, WHEN_NOT_ANCHOR, DEFAULT_SHOWN,
+  useWhenClause, useWhenParts, confidenceLine, whenNotToUse, buildLabel, renderLabel, labelMd, WHEN_NOT_ANCHOR, DEFAULT_SHOWN,
 } from "../scripts/lib/method-label-lib.mjs";
 
 // The method label on a framework page is read out of the skill's own files, so the label cannot
@@ -68,6 +68,14 @@ test("useWhenClause drops the words the heading says, and keeps a restriction", 
   assert.equal(useWhenClause("Does X, which you can use when stuck."), null, "a lower-case 'use when' inside a sentence is not the clause");
   assert.equal(useWhenClause("Does X."), null);
   assert.equal(useWhenClause("Does X. Use when"), null, "a clause with nothing after it is no clause");
+});
+
+test("useWhenParts gives a reader the clause and whether it is restricted", () => {
+  assert.equal(useWhenParts("Does X."), null, "no clause is no parts, not an empty clause");
+  assert.equal(useWhenParts("Does X. Use only when"), null);
+  assert.deepEqual(useWhenParts("Does X. Use when about to commit."), { only: false, rest: "about to commit." });
+  assert.deepEqual(useWhenParts("Runs it caveat-first. Use only when it is asked for by name."),
+    { only: true, rest: "it is asked for by name." }, "the restriction is reported, so a reader cannot drop it");
 });
 
 test("confidenceLine reads the dossier's Confidence header line, and only that", () => {
@@ -190,6 +198,17 @@ const shipped = lib.components.skills.filter((c) => regBySkill.has(c.name)).map(
     dossier: readFileSync(join(dir, "evidence", "dossier.md"), "utf8"),
     contested: /(^|\n)\s*caveat_first:\s*true\b/.test(sidecar),
   };
+});
+
+// The chooser prints each skill's clause through useWhenParts. Before 2026-12-12 it used its own
+// pattern, which missed "Use only when", so the 7 contested lenses had no text there at all.
+test("every shipped framework skill has a clause for the chooser, and exactly the contested ones are restricted", () => {
+  for (const s of shipped) {
+    const parts = useWhenParts(s.description);
+    assert.ok(parts && parts.rest, `${s.name}: the description has no "Use when" or "Use only when" clause`);
+    assert.equal(parts.only, s.contested, `${s.name}: "Use only when" and caveat_first must agree`);
+  }
+  assert.ok(shipped.some((s) => s.contested), "the library has contested lenses, so the restricted branch is exercised");
 });
 
 test("every shipped framework skill fills all five rows, and the label drops no bullet in silence", () => {
