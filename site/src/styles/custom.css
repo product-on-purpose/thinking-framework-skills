@@ -63,8 +63,9 @@
 .relay-note { display: block; margin-top: 0.3rem; font-size: 0.9em; color: var(--sl-color-gray-2); }
 
 /* Fold lineage panel (written into a skill page by gen-site.mjs through fold-lineage-lib.mjs): the
-   evaluated methods folded into that skill, each linked to its Framework Library page. Static HTML,
-   no script. The badge beside a name is the folded method's own grade, under the tier badge rule. */
+   evaluated methods folded into that skill, each linked to its Framework Library page once its
+   dossier is written. Static HTML, no script. The badge beside a name is the folded method's own
+   grade, under the tier badge rule. A name with no dossier yet is plain text, not accent-colored. */
 .fold-lineage {
   margin: 1rem 0 1.25rem; padding: 0.75rem 1rem; line-height: 1.5;
   border: 1px solid var(--sl-color-gray-5); border-left: 3px solid var(--sl-color-accent); border-radius: 0.5rem;
@@ -73,7 +74,9 @@
 .fold-lineage-list { list-style: none; margin: 0; padding: 0; }
 .fold-lineage-item { margin: 0; padding: 0.5rem 0; border-top: 1px solid var(--sl-color-gray-5); overflow-wrap: anywhere; }
 .fold-lineage-item:last-child { padding-bottom: 0; }
-.fold-lineage-name { font-weight: 600; color: var(--sl-color-text-accent); }
+.fold-lineage-name { font-weight: 600; }
+a.fold-lineage-name { color: var(--sl-color-text-accent); }
+.fold-lineage-pending { font-size: 0.9em; color: var(--sl-color-gray-2); }
 .fold-lineage-line { display: block; margin-top: 0.15rem; font-size: 0.9em; color: var(--sl-color-gray-2); }
 .fold-lineage-tm { display: block; margin-top: 0.2rem; font-size: 0.82em; color: var(--sl-color-gray-2); }
 

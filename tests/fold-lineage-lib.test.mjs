@@ -7,8 +7,9 @@ import registry from "../frameworks/registry.mjs";
 import { groupFolds, renderFoldPanel, foldPanels } from "../scripts/lib/fold-lineage-lib.mjs";
 
 // The panel on a skill page lists the evaluated methods folded into that skill, each linked to its
-// Framework Library page. That only holds while the grouping refuses a row it cannot place or
-// link. Negative-first: each way the panel could drop a row or print a link that does not resolve.
+// Framework Library page once its dossier is written. That only holds while the grouping refuses a
+// row it cannot place or link. Negative-first: each way the panel could drop a row or print a link
+// that does not resolve. Then the pending dossier, which is normal in this repo and not an error.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -43,10 +44,33 @@ test("refuses a foldInto whose skill has no page on the site", () => {
   assert.throws(() => groupFolds(ROWS, opts), /"inversion" folds into "premortem", which has no skill page/);
 });
 
-test("refuses a fold row with no dossier page, whether absent, pending or missing on disk", () => {
-  assert.throws(() => groupFolds(withRow("fmea-lite", { dossierPath: undefined }), OPTS), /"fmea-lite" has no Framework Library page to link to \(dossierPath null\)/);
-  assert.throws(() => groupFolds(withRow("fmea-lite", { dossierPath: "pending" }), OPTS), /"fmea-lite" has no Framework Library page to link to \(dossierPath "pending"\)/);
-  assert.throws(() => groupFolds(withRow("fmea-lite", { dossierPath: "gone/dossier.md" }), OPTS), /"fmea-lite" has no Framework Library page to link to \(dossierPath "gone\/dossier.md"\)/);
+test("refuses a dossierPath that names a file not on disk", () => {
+  assert.throws(() => groupFolds(withRow("fmea-lite", { dossierPath: "gone/dossier.md" }), OPTS), /"fmea-lite" names the dossier "gone\/dossier.md", which is not on disk/);
+});
+
+test("keeps a fold row whose dossier is pending or absent, listed as plain text marked pending", () => {
+  for (const dossierPath of ["pending", undefined]) {
+    const groups = groupFolds(withRow("fmea-lite", { dossierPath }), OPTS);
+    assert.deepEqual(groups.get("premortem").map((r) => r.slug), ["fmea-lite", "inversion"], `dossierPath ${dossierPath}: the row stays listed`);
+    const block = renderFoldPanel(groups.get("premortem"), OPTS);
+    assert.ok(!block.includes("../../library/fmea-lite/"), "no link to a library page that is not written");
+    assert.match(block, /<span class="fold-lineage-name">FMEA-lite<\/span> <span class="tier tier-C">C<\/span> <em class="fold-lineage-pending">\(dossier pending\)<\/em>/, "the grade stays, and the mark is the library index's wording");
+    assert.match(block, /fold-lineage-line">List failure modes by likelihood x severity x detection\.<\/span>/, "the one-line mechanism stays");
+    assert.match(block, /<a class="fold-lineage-name" href="\.\.\/\.\.\/library\/inversion\/">Inversion<\/a>/, "the other row keeps its link");
+    assert.match(block, /Each linked dossier names this skill under &quot;Use instead&quot;/, "the dossier sentence names only dossiers that exist");
+    assert.match(block, /A method marked &quot;\(dossier pending\)&quot; has no dossier yet\./);
+    assert.ok(!/Each method's dossier/.test(block));
+  }
+});
+
+test("the dossier sentence stays true when one row or every row is pending", () => {
+  const one = renderFoldPanel(groupFolds(withRow("pestle", { dossierPath: "pending" }), OPTS).get("issue-tree"), OPTS);
+  assert.match(one, /The method's dossier is not written yet, so its name is not a link\./);
+  assert.ok(!/Use instead/.test(one), "no claim about a dossier that does not exist");
+  const rows = withRow("inversion", { dossierPath: "pending" }).map((r) => (r.slug === "fmea-lite" ? { ...r, dossierPath: undefined } : r));
+  const all = renderFoldPanel(groupFolds(rows, OPTS).get("premortem"), OPTS);
+  assert.match(all, /Their dossiers are not written yet, so the names are not links\./);
+  assert.ok(!/Use instead|<a /.test(all));
 });
 
 test("refuses a fold row with no evidence tier", () => {
@@ -92,7 +116,7 @@ test("renderFoldPanel speaks of one method when there is one, and keeps a closin
 });
 
 test("renderFoldPanel escapes names and one-lines, and prints a branded row's trademark line", () => {
-  const rows = [{ slug: "kai", name: "A <b> & \"B\"", tier: "P", oneLine: "x -> y", branded: true, trademark: "KAI <Foundation>" }];
+  const rows = [{ slug: "kai", name: "A <b> & \"B\"", tier: "P", oneLine: "x -> y", branded: true, trademark: "KAI <Foundation>", dossierPath: "frameworks/kai/dossier.md" }];
   const block = renderFoldPanel(rows, OPTS);
   assert.match(block, />A &lt;b&gt; &amp; &quot;B&quot;<\/a>/);
   assert.match(block, /X -&gt; y\./);
@@ -118,6 +142,10 @@ test("every fold row in the registry lands once, on its own target's panel", () 
   assert.equal(items, folds.length, "every fold row is listed, and none twice");
   for (const e of folds) {
     const section = panels.get(`think-${e.foldInto}`);
-    assert.ok(section.includes(`href="../../library/${e.slug}/"`), `${e.slug} is on the panel of think-${e.foldInto}`);
+    const pending = !e.dossierPath || e.dossierPath === "pending";
+    const listed = pending
+      ? section.includes(`<span class="fold-lineage-name">${e.name}</span>`) && section.includes("(dossier pending)")
+      : section.includes(`href="../../library/${e.slug}/"`);
+    assert.ok(listed, `${e.slug} is on the panel of think-${e.foldInto}`);
   }
 });

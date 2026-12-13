@@ -13,12 +13,16 @@
 // used-by:      scripts/gen-site.mjs (framework skill pages); tests/fold-lineage-lib.test.mjs
 //
 // The grouping throws rather than guessing, and it names the row. A fold row with no foldInto, a
-// foldInto that is not a shipped skill with a page, and a fold row with no dossier page all fail
-// the site build, because the panel would otherwise drop a row or print a link that does not
-// resolve.
+// foldInto that is not a shipped skill with a page, and a dossierPath that names a file not on
+// disk all fail the site build, because the panel would otherwise drop a row or print a link that
+// does not resolve. A fold row whose dossier is not written yet (no dossierPath, or 'pending') is
+// not an error: the registry often records a fold weeks before its dossier. That row is listed as
+// plain text marked "(dossier pending)", the words the library index uses for it.
 // =============================================================================
 
 const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// No dossier is written yet. gen-site.mjs writes no library page for such a row, so it gets no link.
+const dossierPending = (r) => !r.dossierPath || r.dossierPath === 'pending';
 const sentence = (s) => {
   const t = String(s || '').trim().replace(/^[a-z]/, (c) => c.toUpperCase());
   return /[.!?]$/.test(t) ? t : `${t}.`;
@@ -28,9 +32,10 @@ const sentence = (s) => {
  * Group the registry's fold rows by the shipped skill each one folds into.
  *
  * A row is listed only when its status is `fold`. Every such row must name a `foldInto` that is a
- * shipped registry row with a skill page, and it must have a dossier page to link to. The dossier
- * rule is the one gen-site.mjs uses to write a Framework Library page: `dossierPath` is set, is not
- * `pending`, and names a file on disk.
+ * shipped registry row with a skill page. A row whose `dossierPath` is set to anything but
+ * `pending` must name a file on disk, because gen-site.mjs writes a Framework Library page from
+ * that file and the panel links to it. A row with no `dossierPath`, or `pending`, is kept: its
+ * dossier is not written yet, and the panel lists it without a link.
  *
  * @param {object[]} rows  registry.frameworks
  * @param {{ isSkillPage: (name: string) => boolean, dossierExists: (path: string) => boolean }} opts
@@ -49,8 +54,8 @@ export function groupFolds(rows, { isSkillPage, dossierExists }) {
     if (!isSkillPage(`think-${r.foldInto}`)) {
       throw new Error(`fold lineage: the fold row "${r.slug}" folds into "${r.foldInto}", which has no skill page on this site.`);
     }
-    if (!r.dossierPath || r.dossierPath === 'pending' || !dossierExists(r.dossierPath)) {
-      throw new Error(`fold lineage: the fold row "${r.slug}" has no Framework Library page to link to (dossierPath ${JSON.stringify(r.dossierPath ?? null)}). Every folded method links to its dossier.`);
+    if (!dossierPending(r) && !dossierExists(r.dossierPath)) {
+      throw new Error(`fold lineage: the fold row "${r.slug}" names the dossier "${r.dossierPath}", which is not on disk. Write the dossier, or set dossierPath to 'pending'.`);
     }
     if (!groups.has(r.foldInto)) groups.set(r.foldInto, []);
     groups.get(r.foldInto).push(r);
@@ -74,21 +79,30 @@ export function groupFolds(rows, { isSkillPage, dossierExists }) {
 export function renderFoldPanel(rows, { badge, trademark }) {
   if (!rows?.length) return '';
   const one = rows.length === 1;
+  const pending = rows.filter(dossierPending).length;
   // "Folded" and "Use instead" are the words of the fold row's own library page, so the two
-  // directions of the link agree. "May not run every part" keeps the panel from claiming more
-  // than a fold row says: some dossiers name parts of a method that this skill does not run.
+  // directions of the link agree. A row whose dossier is not written yet has no library page, so
+  // the sentence about the dossier names only the dossiers that exist. "May not run every part"
+  // keeps the panel from claiming more than a fold row says: some dossiers name parts of a method
+  // that this skill does not run.
+  const USE_INSTEAD = 'names this skill under "Use instead" and says why the method was folded here.';
+  let dossiers;
+  if (one) dossiers = pending ? ['The method\'s dossier is not written yet, so its name is not a link.'] : [`The method's dossier ${USE_INSTEAD}`];
+  else if (!pending) dossiers = [`Each method's dossier ${USE_INSTEAD}`];
+  else if (pending === rows.length) dossiers = ['Their dossiers are not written yet, so the names are not links.'];
+  else dossiers = [`Each linked dossier ${USE_INSTEAD}`, 'A method marked "(dossier pending)" has no dossier yet.'];
   const lead = one
     ? [
       'The library evaluated this method and folded it into this skill instead of shipping it as a skill of its own.',
       'A fold is a result of the evaluation, not a gap in the catalog.',
-      'The method\'s dossier names this skill under "Use instead" and says why the method was folded here.',
+      ...dossiers,
       'This skill may not run every part of the folded method.',
       'The grade beside the name is the method\'s own evidence grade, not this skill\'s.',
     ]
     : [
       `The library evaluated these ${rows.length} methods and folded each one into this skill instead of shipping it as a skill of its own.`,
       'A fold is a result of the evaluation, not a gap in the catalog.',
-      'Each method\'s dossier names this skill under "Use instead" and says why the method was folded here.',
+      ...dossiers,
       'This skill may not run every part of a folded method.',
       'The grade beside each name is that method\'s own evidence grade, not this skill\'s.',
     ];
@@ -97,10 +111,11 @@ export function renderFoldPanel(rows, { badge, trademark }) {
     const tier = badge(r.tier);
     if (!tier) throw new Error(`fold lineage: the fold row "${r.slug}" has no evidence tier.`);
     const tm = r.branded ? `<span class="fold-lineage-tm">${escHtml(trademark(r))}</span>` : '';
-    out.push(
-      `<li class="fold-lineage-item"><a class="fold-lineage-name" href="../../library/${escHtml(r.slug)}/">${escHtml(r.name)}</a> ${tier}` +
-      `<span class="fold-lineage-line">${escHtml(sentence(r.oneLine))}</span>${tm}</li>`,
-    );
+    // A pending row is plain text, marked as the library index marks it, with no link to invent.
+    const name = dossierPending(r)
+      ? `<span class="fold-lineage-name">${escHtml(r.name)}</span> ${tier} <em class="fold-lineage-pending">(dossier pending)</em>`
+      : `<a class="fold-lineage-name" href="../../library/${escHtml(r.slug)}/">${escHtml(r.name)}</a> ${tier}`;
+    out.push(`<li class="fold-lineage-item">${name}<span class="fold-lineage-line">${escHtml(sentence(r.oneLine))}</span>${tm}</li>`);
   }
   out.push('</ul>', '</div>');
   return `## Folded into this skill\n\n${out.join('\n')}`;

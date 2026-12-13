@@ -209,8 +209,9 @@ const registryTier = (s) => {
 const tools = skills.filter(isTool);
 const frameworks = skills.filter((s) => !isTool(s));
 // The fold lineage panel for each skill page: the evaluated methods folded into that skill, each
-// linked to its library page. Built from every fold row before any page is written, so a fold row
-// that names no shipped skill, or has no dossier page, fails the build with the row's slug.
+// linked to its library page once its dossier is written. Built from every fold row before any
+// page is written, so a fold row that names no shipped skill, or names a dossier file that is not
+// on disk, fails the build with the row's slug.
 const foldPanelOf = foldPanels(registry.frameworks, {
   isSkillPage: (name) => frameworks.some((s) => s.name === name),
   dossierExists: (p) => existsSync(join(ROOT, p)),
