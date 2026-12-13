@@ -7,7 +7,7 @@
 | **Skill** | `thinking-framework-skills.reference-class-forecasting` (installable name `think-reference-class-forecasting`) |
 | **Family** | risk-and-resilience |
 | **Evidence tier** | **S** (strong; empirical + real-world institutional adoption) |
-| **Confidence** | High - among the best-evidenced debiasing methods |
+| **Confidence** | High that anchoring a forecast on a reference class of comparable past cases reduces forecast error, with institutional adoption; it needs real base-rate data, and the evidence is from human forecasting, not AI use |
 | **Status** | draft (authored 2026-05-31 from the discovery corpus) |
 
 ## 1. The mechanism (what actually does the work)
