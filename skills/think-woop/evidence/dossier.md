@@ -7,7 +7,7 @@
 | **Skill** | `thinking-framework-skills.woop` (installable name `think-woop`) |
 | **Family** | risk-and-resilience |
 | **Evidence tier** | **S** (meta-analytic support: 21 controlled field studies, g = 0.336) |
-| **Confidence** | High - among the best-evidenced behavior-change methods |
+| **Confidence** | High that the effect on goal attainment is real; the effect is small to medium (g = 0.336 across 21 controlled field studies), publication bias may make the true effect smaller, and the evidence is for people pursuing their own goals, not AI use |
 | **Status** | draft (authored 2026-05-31 from the discovery corpus) |
 
 ## 1. The mechanism (what actually does the work)

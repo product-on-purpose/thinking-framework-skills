@@ -7,7 +7,7 @@
 | **Skill** | `thinking-framework-skills.brainwriting` (installable name `think-brainwriting`) |
 | **Family** | divergent-ideation |
 | **Evidence tier** | **S** (strong; replicated experimental evidence) |
-| **Confidence** | High - this is among the best-evidenced ideation findings |
+| **Confidence** | High that silent parallel generation yields more and better ideas than verbal brainstorming in human groups; the AI adaptation transfers the mechanism, not a measured effect |
 | **Status** | draft (authored 2026-05-31 from the discovery corpus) |
 
 ## 1. The mechanism (what actually does the work)
