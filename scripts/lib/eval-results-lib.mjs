@@ -169,9 +169,9 @@ export function checkRoutingFreshness(entries, current) {
     for (const { file, parsed, skills } of [...byFile.values()].sort((a, b) => (a.file < b.file ? -1 : 1))) {
       const prov = parsed.provenance || {};
       if (prov.corpusSha === undefined) { out.unrecorded.push({ kind, file, skills }); continue; }
-      const was = prov.corpusEntrySha || {};
+      const was = prov.corpusEntrySha;
       const is = now.corpusEntrySha || {};
-      const changedEntries = [...new Set([...Object.keys(was), ...Object.keys(is)])].sort().filter((k) => was[k] !== is[k]);
+      const changedEntries = was ? [...new Set([...Object.keys(was), ...Object.keys(is)])].sort().filter((k) => was[k] !== is[k]) : [];
       const corpusChanged = prov.corpusSha !== now.corpusSha;
       const instrumentChanged = prov.instrumentSha !== (now.instruments || {})[prov.instrument];
       const rec = { kind, file, skills, corpusChanged, changedEntries, instrumentChanged };
@@ -196,10 +196,10 @@ function routingInputProblems(base, p, date) {
     }
   }
   if (ROUTING_KINDS.includes(p.generated) && date && date >= ROUTING_INPUT_FROM) {
-    const has = 'corpusSha' in prov && 'instrumentSha' in prov;
+    const has = 'corpusSha' in prov && 'instrumentSha' in prov && typeof prov.instrument === 'string' && prov.instrument !== '';
     const legacy = typeof prov.routingInputNote === 'string' && prov.routingInputNote.trim() !== '';
     if (!has && !legacy) {
-      problems.push(`${base}.json (${p.generated}) records no routing input: it needs provenance.corpusSha and provenance.instrumentSha, or a provenance.routingInputNote saying why not`);
+      problems.push(`${base}.json (${p.generated}) records no routing input: it needs provenance.corpusSha, provenance.instrumentSha and provenance.instrument, or a provenance.routingInputNote saying why not`);
     }
   }
   return problems;

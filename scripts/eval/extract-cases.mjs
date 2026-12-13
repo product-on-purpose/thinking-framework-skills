@@ -70,6 +70,7 @@ if (splitFlagAt !== -1 && (!splitPath || splitPath.startsWith('--'))) { console.
 const skipSplit = argv.includes('--no-none-split');
 // Which runner will route these cases: route.workflow.mjs by default, or the combined
 // eval.workflow.mjs for a full pass. The routing input fingerprints that script.
+if (argv.some((a) => a.startsWith('--workflow='))) { console.error('extract-cases: write --workflow <path>, with a space, not --workflow=<path>'); process.exit(2); }
 const wfFlagAt = argv.indexOf('--workflow');
 const FRAMEWORK_WORKFLOWS = ['scripts/eval/route.workflow.mjs', 'scripts/eval/eval.workflow.mjs'];
 const wfArg = wfFlagAt === -1 ? FRAMEWORK_WORKFLOWS[0] : String(argv[wfFlagAt + 1] || '').replace(/\\/g, '/');

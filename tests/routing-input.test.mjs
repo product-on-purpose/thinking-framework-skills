@@ -104,9 +104,13 @@ const trig = (date, provenance) => [
 
 test('the gate: a routing scorecard from the cutoff on must record routing input or say why not', () => {
   assert.ok(checkEvalResults(trig(ROUTING_INPUT_FROM, {})).some((p) => /records no routing input/.test(p)));
-  assert.deepEqual(checkEvalResults(trig(ROUTING_INPUT_FROM, { corpusSha: 'aaaaaaaaaaaa', corpusEntrySha: {}, instrumentSha: 'cccccccccccc' })), []);
+  assert.deepEqual(checkEvalResults(trig(ROUTING_INPUT_FROM, { corpusSha: 'aaaaaaaaaaaa', corpusEntrySha: {}, instrumentSha: 'cccccccccccc', instrument: 'scripts/eval/route.workflow.mjs' })), []);
   assert.deepEqual(checkEvalResults(trig(ROUTING_INPUT_FROM, { routingInputNote: 'rescore of stored routes' })), []);
   assert.deepEqual(checkEvalResults(trig('2026-12-07', {})), [], 'committed history is not rewritten');
+});
+
+test('the gate: routing input without the workflow path it was taken from fails', () => {
+  assert.ok(checkEvalResults(trig(ROUTING_INPUT_FROM, { corpusSha: 'aaaaaaaaaaaa', instrumentSha: 'cccccccccccc' })).some((p) => /records no routing input/.test(p)));
 });
 
 test('the gate: a malformed fingerprint fails whatever the date', () => {
@@ -157,6 +161,18 @@ test('extract-cases.mjs --workflow prepares the input for the combined runner, a
   assert.equal(ri.instrumentSha, instrumentFingerprint(read('scripts/eval/eval.workflow.mjs')));
   const bad = spawnSync(process.execPath, [join(ROOT, 'scripts/eval/extract-cases.mjs'), '--workflow', 'scripts/eval/output.workflow.mjs'], { encoding: 'utf8' });
   assert.equal(bad.status, 2);
+});
+
+test('freshness: a run with no per-entry map reports a whole-file change, not every entry', () => {
+  const { corpusEntrySha, ...noMap } = RECORDED;
+  const r = checkRoutingFreshness([card('2026-12-20-trigger-eval.json', 'TRIGGER eval', ['premortem'], { ...noMap, corpusSha: 'eeeeeeeeeeee' })], NOW);
+  assert.equal(r.stale[0].corpusChanged, true);
+  assert.deepEqual(r.stale[0].changedEntries, []);
+});
+
+test('extract-cases.mjs refuses --workflow=<path> rather than ignoring it', () => {
+  const r = spawnSync(process.execPath, [join(ROOT, 'scripts/eval/extract-cases.mjs'), '--workflow=scripts/eval/eval.workflow.mjs', 'premortem'], { encoding: 'utf8' });
+  assert.equal(r.status, 2);
 });
 
 test('freshness: a scorecard with no routing input is unrecorded, never stale', () => {

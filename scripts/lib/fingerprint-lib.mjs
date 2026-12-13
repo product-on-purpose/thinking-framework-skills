@@ -204,7 +204,7 @@ export function routingInputProvenance(routedRaw, expectedCorpus) {
   }
   return {
     corpusSha: ri.corpusSha,
-    corpusEntrySha: ri.corpusEntrySha || {},
+    ...(ri.corpusEntrySha ? { corpusEntrySha: ri.corpusEntrySha } : {}),
     instrumentSha: ri.instrumentSha,
     instrument: ri.workflow,
   };
