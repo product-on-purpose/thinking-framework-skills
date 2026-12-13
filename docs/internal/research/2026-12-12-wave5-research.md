@@ -277,7 +277,7 @@ Three things rest on one read. The Thompson (2000) full-text details and the tab
 
 The dossiers and proposed entries carry 84 text replacements, 59 in the dossiers and 25 in the reasoning strings. They were drawn from the 25 findings and from the session's own checks. No verdict or tier was changed. Each verifier report is unedited, so its findings refer to the files as the engine wrote them. The three reports are in [`2026-12-12-wave5-verify/`](2026-12-12-wave5-verify/). All three entries passed `node scripts/check-proposed-entry.mjs`.
 
-Admission made four further wording changes. "The session" became "the vetting session" in 14 places, to match the first round's dossiers. A sentence that said no document-only row is graded P now says no other row is. A phrase that named the working checkout was removed. The maintainer's picks were recorded in two dossiers and in two reasoning strings.
+Admission made four further wording changes. "The session" became "the vetting session" in 13 places, to match the first round's dossiers. A sentence that said no document-only row is graded P now says no other row is. A phrase that named the working checkout was removed. The maintainer's picks were recorded in two dossiers and in two reasoning strings.
 
 ### Cost and scope of the second round
 
@@ -287,7 +287,7 @@ Admission made four further wording changes. "The session" became "the vetting s
 
 No agent failed and no retry was needed. With the first round, the wave had used 5,211,568 subagent tokens against the ceiling of 8.5M. The stakeholder grid's second vetting is not in these figures.
 
-No engine or verifier changed a repository file outside its own `frameworks/_proposed/<slug>/` folder. The engine's contract permits one Bash command, the entry validator. All three engines ran read-only commands beyond it and reported doing so. The walkthrough engine read every source through a fetch tool that returns a model-written summary, so its dossier labels each source as a tool summary. The session then read the sources listed above first-hand.
+No engine or verifier changed a repository file outside its own `frameworks/_proposed/<slug>/` folder. The engine's contract permits one Bash command, the entry validator. All three engines ran read-only commands beyond it and reported doing so. The walkthrough engine read every source through a fetch tool that returns a model-written summary, so it labeled each source as a tool summary. The session then read the sources listed above first-hand, and the dossier marks those reads.
 
 ## Fold rows proposed, unvetted
 
