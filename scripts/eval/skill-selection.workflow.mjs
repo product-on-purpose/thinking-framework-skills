@@ -29,6 +29,9 @@
 //   interleave : optional. true deals prompts across routers instead of cutting contiguous batches,
 //                and is returned in the result. This changes the router prompt's wording, so a run
 //                with it is a different instrument from one without, and the two do not compare.
+//   routingInput : the `summary.routingInput` object from extract-cases.mjs --roster, passed
+//                through unchanged and returned with the routes, so the scorecard can say which
+//                roster and which script the routers had. Omit it and none is recorded.
 //   wholeRead  : optional, default true. The router prompt tells routers to read both files whole,
 //                because a default Read returns 25,000 tokens and the blind file is larger. The
 //                framework catalog was the file most routers cut short (2026-11-06,
@@ -87,7 +90,9 @@ const batchSize = A.batchSize || 25
 const agentType = A.agentType
 const interleave = A.interleave === true
 const wholeRead = A.wholeRead !== false
-if (!blindPath || !rosterPath || !count) throw new Error('skill-selection.workflow.mjs requires args { model, blindPath, rosterPath, count, batchSize?, agentType?, interleave?, wholeRead? }')
+const routingInput = A.routingInput
+if (!blindPath || !rosterPath || !count) throw new Error('skill-selection.workflow.mjs requires args { model, blindPath, rosterPath, count, batchSize?, agentType?, interleave?, wholeRead?, routingInput? }')
+if (routingInput && (routingInput.corpus !== 'roster' || routingInput.workflow !== 'scripts/eval/skill-selection.workflow.mjs')) throw new Error('skill-selection.workflow.mjs: args.routingInput was prepared for ' + routingInput.workflow + ' (' + routingInput.corpus + ' corpus); pass summary.routingInput from extract-cases.mjs --roster.')
 
 // The model every eval agent below runs on (roadmap C2-1). Required, so a run's model is a
 // deliberate choice rather than whatever the session inherits, and returned as modelTier so
@@ -177,4 +182,4 @@ for (let g = 0; g < groups.length; g++) {
 
 const routes = parts.flat()
 log(`Selection complete: ${routes.length}/${count} situations selected.`)
-return { modelTier, ...(agentType ? { agentType } : {}), ...(interleave ? { interleave } : {}), ...(wholeRead ? { reading: 'whole-file' } : {}), count, routed: routes.length, routes }
+return { modelTier, ...(agentType ? { agentType } : {}), ...(interleave ? { interleave } : {}), ...(wholeRead ? { reading: 'whole-file' } : {}), batchSize, ...(routingInput ? { routingInput } : {}), count, routed: routes.length, routes }

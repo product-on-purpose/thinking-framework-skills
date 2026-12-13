@@ -24,7 +24,7 @@
 //
 // Usage:
 //   node scripts/eval/finalize.mjs <YYYY-MM-DD> --model <id> [--model-tier <tier>] [--prefix <name>] \
-//        [--trigger <routed.json> <cases.json>] [--output <results.json>]
+//        [--trigger <routed.json> <cases.json>] [--output <results.json>] [--legacy-routing-input "<why>"]
 // At least one of --trigger / --output is required. Explicit paths only (no auto-discovery).
 // --model is the resolved model ID the run measured (e.g. claude-opus-5-5). The tier is read from
 // the run output (the workflows return modelTier); --model-tier is only for output that predates it.
@@ -35,10 +35,11 @@ import { fileURLToPath } from 'node:url';
 import { scoreTrigger, scoreOutput } from './score-lib.mjs';
 import { stampMeta, missingStampTargets } from './stamp-meta.mjs';
 import { noneSplitProvenance } from '../lib/none-split-lib.mjs';
-import { resolveRunModel, routerProvenance, runProvenance, withRunLine } from '../lib/fingerprint-lib.mjs';
+import { resolveRunModel, routerProvenance, runProvenance, withRunLine, routingInputForScorecard } from '../lib/fingerprint-lib.mjs';
 
 const OUT_DIR = 'docs/internal/eval-results';
-const USAGE = 'Usage: node scripts/eval/finalize.mjs <YYYY-MM-DD> --model <id> [--model-tier <tier>] [--prefix <name>] [--trigger <routed> <cases>] [--output <results>]';
+const USAGE = 'Usage: node scripts/eval/finalize.mjs <YYYY-MM-DD> --model <id> [--model-tier <tier>] [--prefix <name>] [--trigger <routed> <cases>] [--output <results>] [--legacy-routing-input "<why>"]';
+const DEFAULT_CORPUS = 'skills/think-framework-advisor/references/recommendable.json';
 
 // With `run` (roadmap C2-1), a scorecard also records which model and which case set produced it:
 // in the .json under `provenance`, and as a `Run:` line under the .md title. Without `run` the
@@ -118,6 +119,26 @@ if (invokedDirectly) {
       // these cases, from the sha extract-cases.mjs put in its summary. Only when a case is annotated.
       const splitProv = noneSplitProvenance(casesDoc);
       if (splitProv) { opts.trigger.provenance = splitProv; opts.trigger.noneSplitPath = splitProv.noneSplitPath; }
+      // route.workflow.mjs lets an experiment route against another catalog, and says such a run
+      // must never become a scorecard: it would stamp the sidecars off a catalog that does not ship.
+      const usedCorpus = opts.trigger.routedRaw.corpusPath;
+      if (usedCorpus) {
+        const norm = (p) => { const r = resolve(ROOT, p); return process.platform === 'win32' ? r.toLowerCase() : r; };
+        if (norm(usedCorpus) !== norm(DEFAULT_CORPUS)) {
+          console.error(`finalize: these routes were made against ${usedCorpus}, not the shipped catalog (${DEFAULT_CORPUS}). An experiment's routes are scored with score.mjs, never finalized. Nothing was written.`);
+          process.exit(2);
+        }
+      }
+      // The routing input (backlog B5): what the routers read, as the routes carried it back.
+      try {
+        const ri = routingInputForScorecard({
+          routedRaw: opts.trigger.routedRaw, expectedCorpus: 'frameworks', date, legacyNote: (flag('--legacy-routing-input') || [])[0],
+        });
+        if (ri) opts.trigger.provenance = { ...(opts.trigger.provenance || {}), ...ri };
+      } catch (err) {
+        console.error(`finalize: ${err.message} Nothing was written.`);
+        process.exit(2);
+      }
     }
     const out = flag('--output');
     if (out) opts.output = { rawResults: readJson(out[0]) };

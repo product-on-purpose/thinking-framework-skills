@@ -89,6 +89,124 @@ export function routerProvenance(routedRaw) {
     agentType: routedRaw?.agentType || 'default',
     batching: routedRaw?.interleave ? 'interleaved' : 'contiguous',
     ...(routedRaw?.reading ? { reading: routedRaw.reading } : {}),
+    ...(Number.isInteger(routedRaw?.batchSize) ? { batchSize: routedRaw.batchSize } : {}),
+  };
+}
+
+// -----------------------------------------------------------------------------
+// The routing input: what the routers read, and the instrument that asked them (backlog B5,
+// decided 2026-12-12). `casesSha` above says which ANSWER KEY scored a run. These say which
+// CORPUS the routers chose from and which WORKFLOW (router prompt, schema, batching code) asked
+// them, so that `eval:freshness` can see a description edit, a "When NOT to Use" write-back or a
+// router-prompt edit, none of which touches any eval/cases.md.
+//
+// A Workflow script cannot read files, so these are taken when the run is PREPARED, by
+// extract-cases.mjs, and handed to the workflow as `args.routingInput`. The workflow returns them
+// with its routes, and the scorer records what the routes carry. A rescore of stored routes from
+// before this existed therefore records no routing input, which is the truth, rather than the
+// corpus on disk on the day of the rescore.
+// -----------------------------------------------------------------------------
+
+export const SHA12 = /^[0-9a-f]{12}$/;
+
+/** JSON with object keys sorted at every depth, so an entry's hash ignores key order. */
+export function stableStringify(value) {
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value).sort().map((k) => `${JSON.stringify(k)}:${stableStringify(value[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+/** One 12-hex hash per corpus entry, keyed by `keyOf(entry)`, sorted by key. */
+export function entryFingerprints(entries, keyOf, valueOf = (e) => e) {
+  const out = {};
+  const pairs = (entries || []).map((e) => [keyOf(e), casesFingerprint(stableStringify(valueOf(e)))]);
+  for (const [k, sha] of pairs.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))) out[k] = sha;
+  return out;
+}
+
+/**
+ * The framework corpus as the trigger-eval routers read it: recommendable.json. The whole-file hash
+ * says whether the run's corpus differs; the per-entry hashes only name WHICH entries changed. Every
+ * router chooses among the full set, so one changed entry can move picks for any skill.
+ */
+export function frameworkCorpusInput(text) {
+  const doc = JSON.parse(String(text));
+  const entries = [
+    ...(doc.skills || []).map((s) => ({ key: s.name, entry: s })),
+    ...(doc.recipes || []).map((r) => ({ key: `recipe:${r.name || r.slug}`, entry: r })),
+  ];
+  return {
+    corpusSha: casesFingerprint(text),
+    corpusEntrySha: entryFingerprints(entries, (x) => x.key, (x) => x.entry),
+  };
+}
+
+/** The roster corpus as the skill-selection routers read it: the extract-roster --corpus text. */
+export function rosterCorpusInput(corpusText) {
+  const entries = JSON.parse(String(corpusText));
+  return {
+    corpusSha: casesFingerprint(corpusText),
+    corpusEntrySha: entryFingerprints(entries, (e) => e.id),
+  };
+}
+
+/**
+ * The instrument: a workflow script with its full-line comments and blank lines removed. Those
+ * lines cannot change what a router is asked, so a header edit does not mark every scorecard
+ * stale. Everything else counts, including the router prompt, the output schema and the batching.
+ */
+export function instrumentFingerprint(workflowText) {
+  const kept = String(workflowText).replace(/\r\n?/g, '\n').split('\n')
+    .filter((l) => l.trim() !== '' && !l.trim().startsWith('//'));
+  return casesFingerprint(kept.join('\n'));
+}
+
+/**
+ * What a scorer records about the routing input, or the error that stops it. `legacyNote` is the
+ * operator's stated reason to score routes that carry no routing input, such as a rescore of a run
+ * from before 2026-12-12. From ROUTING_INPUT_FROM a scorecard needs one or the other, so a run that
+ * forgot to pass `routingInput` is caught when it is scored, not after it is published.
+ */
+export function routingInputForScorecard({ routedRaw, expectedCorpus, date, legacyNote }) {
+  const prov = routingInputProvenance(routedRaw, expectedCorpus);
+  if (prov && legacyNote) throw new Error('the routes carry routing input, so --legacy-routing-input does not apply; drop it.');
+  if (prov) return prov;
+  if (legacyNote) return { routingInputNote: legacyNote };
+  if (date >= ROUTING_INPUT_FROM) {
+    throw new Error(
+      'the routes carry no routing input. Pass summary.routingInput from extract-cases.mjs to the workflow as ' +
+      'args.routingInput, or, to score routes from before that existed, pass --legacy-routing-input "<why>".',
+    );
+  }
+  return null;
+}
+
+// From this date a routing scorecard must record its routing input or say why it cannot. It is
+// later than every committed scorecard, so history stays valid without a rewrite.
+export const ROUTING_INPUT_FROM = '2026-12-13';
+
+/**
+ * The routing-input provenance a scorecard records, from what the routes carried back. Returns
+ * null when the routes carry none (a run prepared before 2026-12-12, or a workflow called without
+ * `routingInput`). Throws when the routes carry input for the other corpus, because a scorecard
+ * would then describe a file its routers never read.
+ */
+export function routingInputProvenance(routedRaw, expectedCorpus) {
+  const ri = routedRaw && routedRaw.routingInput;
+  if (!ri) return null;
+  if (ri.corpus !== expectedCorpus) {
+    throw new Error(`the routes carry routing input for the "${ri.corpus}" corpus, but this scorer reads the "${expectedCorpus}" corpus.`);
+  }
+  for (const k of ['corpusSha', 'instrumentSha']) {
+    if (!SHA12.test(String(ri[k]))) throw new Error(`routingInput.${k} is not a 12-hex fingerprint (got ${JSON.stringify(ri[k])}).`);
+  }
+  return {
+    corpusSha: ri.corpusSha,
+    corpusEntrySha: ri.corpusEntrySha || {},
+    instrumentSha: ri.instrumentSha,
+    instrument: ri.workflow,
   };
 }
 

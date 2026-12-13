@@ -19,14 +19,17 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkFreshness } from '../lib/eval-results-lib.mjs';
-import { skillCasesFingerprints } from '../lib/fingerprint-lib.mjs';
+import { checkFreshness, checkRoutingFreshness } from '../lib/eval-results-lib.mjs';
+import { skillCasesFingerprints, frameworkCorpusInput, rosterCorpusInput, instrumentFingerprint } from '../lib/fingerprint-lib.mjs';
+import { buildRoster, rosterCorpusText } from '../lib/selection-lib.mjs';
 import { casesReader } from './finalize.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const dir = join(ROOT, 'docs', 'internal', 'eval-results');
+// Sorted, so a same-day tie resolves the same way on every file system.
 const entries = readdirSync(dir)
   .filter((n) => n.toLowerCase().endsWith('.json'))
+  .sort()
   .map((name) => {
     try { return { name, parsed: JSON.parse(readFileSync(join(dir, name), 'utf8')) }; } catch { return { name, parsed: null }; }
   });
@@ -41,5 +44,29 @@ console.log(`eval:freshness: ${changed.length} changed since measured, ${fresh} 
 if (changed.length) {
   console.log('\nRe-eval queue (eval/cases.md differs from what the newest scorecard measured):');
   for (const c of changed) console.log(`  - ${c.slug} (${c.field}, measured by ${c.file}): ${c.recorded} -> ${c.current ?? 'file removed'}`);
+}
+
+// The routing input (backlog B5): has the corpus the routers read, or the workflow that asked
+// them, changed since the newest routing scorecard of each kind?
+const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
+const roster = buildRoster(JSON.parse(read('manifest.generated.json')));
+const routingNow = {
+  'TRIGGER eval': {
+    ...frameworkCorpusInput(read('skills/think-framework-advisor/references/recommendable.json')),
+    instruments: Object.fromEntries(['scripts/eval/route.workflow.mjs', 'scripts/eval/eval.workflow.mjs'].map((p) => [p, instrumentFingerprint(read(p))])),
+  },
+  'SKILL-SELECTION eval': {
+    ...rosterCorpusInput(rosterCorpusText(roster.entries)),
+    instruments: { 'scripts/eval/skill-selection.workflow.mjs': instrumentFingerprint(read('scripts/eval/skill-selection.workflow.mjs')) },
+  },
+};
+const routing = checkRoutingFreshness(entries, routingNow);
+console.log(`\nRouting input: ${routing.stale.length} scorecard(s) read a corpus or workflow that has since changed, ${routing.fresh.length} unchanged, ${routing.unrecorded.length} recorded before routing input was fingerprinted.`);
+for (const s of routing.stale) {
+  const what = [
+    s.corpusChanged ? `corpus changed (${s.changedEntries.length ? s.changedEntries.join(', ') : 'whole file'})` : null,
+    s.instrumentChanged ? 'workflow changed' : null,
+  ].filter(Boolean).join('; ');
+  console.log(`  - ${s.file} (${s.kind}, newest for ${s.skills} skill(s)): ${what}`);
 }
 process.exit(0);
