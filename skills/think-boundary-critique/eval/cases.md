@@ -16,7 +16,7 @@
 - "We've already agreed who this is for and how we'll measure success, and everyone's on board - now help us execute." (the frame is settled, agreed, and legitimate; auditing the boundary here manufactures doubt and stalls execution.)
 - "This is a purely technical config decision with one obvious owner and no one else affected - which option is best?" (single-party, no excluded affected parties; a boundary audit produces empty "ought" columns. Use a decision tool such as `think-decision-option-review`.)
 - "We know the boundary is disputed - now just tell us who's right and settle it." (boundary critique surfaces and debates the is-vs-ought gap; it does not adjudicate it. Take the surfaced gap to `think-decision-option-review` to choose under it.)
-- "Walk this proposal through each of our key stakeholders' eyes so everyone feels heard." (that is a stakeholder round-up of in-scope parties; use `think-parallel-perspectives-review` stakeholder mode. Boundary critique is the different, upstream move - it audits whether the stakeholder set itself is legitimate.)
+- "Walk this proposal through each of our key stakeholders' eyes so everyone feels heard." (that is a stakeholder round-up of in-scope parties; use the stakeholder shift in `think-problem-restatement`. Boundary critique is the different, upstream move - it audits whether the stakeholder set itself is legitimate.)
 - "The problem is still fuzzy and I'm not even sure what the real issue is - help me frame it." (no frame to audit yet; frame first with `think-problem-restatement`, then audit the frame here.)
 - "Summarize what the team shipped this sprint for a status update." (unrelated.)
 

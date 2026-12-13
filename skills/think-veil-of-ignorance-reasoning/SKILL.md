@@ -28,7 +28,7 @@ Most contested allocations quietly tilt toward whoever is deciding. The deciding
 - **Do not present the veiled answer as a neutral verdict.** The device has a measured directional push toward the aggregate-welfare ("greater good") option. If worst-off protection, rights, or commitments are what the situation demands, the veiled answer is an input to deliberation, not the decision.
 - **Do not use it as training or a durability fix.** Cross-dilemma transfer failed in the research (study 7). It is a per-decision device; run it on the decision at hand or not at all. Claim no lasting impartiality from having run it.
 - **Do not use it on an empirical question.** "Which option maximizes retention" needs analysis, not impartiality. The veil applies only when the contested matter is whose interests count.
-- **Do not confuse it with walking each stakeholder's perspective.** That is `think-parallel-perspectives-review` (identity-known, one party's eyes at a time, synthesized after). The veil does the opposite with the same party list: it removes identity knowledge and forces one self-interested choice under equiprobability. The research controls show generic and even utilitarian perspective-taking do not reproduce the effect.
+- **Do not confuse it with walking each stakeholder's perspective.** The closest shipped move is the stakeholder shift in `think-problem-restatement` (identity-known, one party's eyes at a time). The veil does the opposite with the same party list: it removes identity knowledge and forces one self-interested choice under equiprobability. The research controls show generic and even utilitarian perspective-taking do not reproduce the effect.
 
 ## Instructions
 
