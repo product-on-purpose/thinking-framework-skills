@@ -9,7 +9,7 @@ Every framework page uses the same four layers. Read as deep as you need and sto
 
 <Steps>
 
-1. **Quick facts** <Badge text="20 sec" variant="tip" /> - a card at the top: the mechanism in one line, the artifact it produces, its evidence tier, its domain, and when to use it (and when not). Enough to decide whether this is your tool.
+1. **Method label** <Badge text="20 sec" variant="tip" /> - a label at the top with the same five rows on every page: the evidence grade and its tier, what the evidence supports, the artifact it produces, when to use it, and when not to use it. "Do not use when" gets the same weight as "Use when", and when the label shortens that list, it says how many reasons are left and links to them. Enough to decide whether this is your tool.
 
 2. **The core** <Badge text="2 min" /> - the mechanism explained, the numbered procedure, the output format, and an explicit "when NOT to use this". Everything you need to run it.
 
@@ -23,7 +23,7 @@ The four layers build on each other - stop when you have what you need:
 
 ```mermaid
 flowchart TD
-  L1["Quick facts (20 seconds)"] --> L2["Core: the move + procedure + when not to use (2 minutes)"]
+  L1["Method label (20 seconds)"] --> L2["Core: the move + procedure + when not to use (2 minutes)"]
   L2 --> L3["Deep dive: a fully worked example (collapsible)"]
   L3 --> L4["Grounding: evidence tier + dossier (collapsible)"]
   L1 -. "stop anywhere" .-> done(["you have what you need"])
