@@ -48,6 +48,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Role-storming | generate divergent ideas while inhabiting a chosen non-self persona, using the identity as an inhibition-lowering and distancing lens | P | `[shipped]` |
 | Outside-in / Inside-out framing | alternate a market/external view and a capability/internal view, then reconcile | P | `[fold]` -> Parallel Perspectives Review |
 | Disney Creative Strategy | dreamer/realist/critic cycle | A | `[excl]` (branded) |
+| Novice action walkthrough (the cognitive walkthrough, generalized) | step through a procedure as a named first-time actor with a stated goal, and at each step ask whether that actor would try the right action, notice the means, connect it to the goal and see progress | C | `[cand]` |
 
 ## 2. Divergent ideation and idea expansion
 
@@ -106,6 +107,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | E-Prime translation | restate each 'X is Y' conclusion without any form of the verb to be, so that it says who observed what | C | `[fold]` -> Evidence vs Inference Sort |
 | Structured Self-Critique | have the whole team that produced an analysis take a critic's role toward it, work through a fixed set of questions about its uncertainty, assumptions, evidence and gaps, then reassess its confidence before it is finalized | P | `[fold]` -> Red Team / Blue Team |
 | Lateral source check | before relying on an unfamiliar source, leave it and check what independent parties say about who is behind it and whether it is reliable, then keep, discount or replace it | P | `[cand]` |
+| Source-reliability grading (the Admiralty code) | rate each item's source by its track record on one scale and the item's credibility on a separate scale, and carry both ratings into the analysis | C | `[cand]` |
 
 ## 5. Risk, failure, and resilience
 
@@ -207,6 +209,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | Lookahead search with backtracking (Tree of Thoughts) | explore several partial lines of reasoning, score each one, and back up from dead ends instead of committing to the first chain | C | `[cand]` |
 | Split-the-space next test | choose the next test by how evenly it divides the causes still standing | C | `[fold]` -> Issue Trees (preliminary) |
 | Fault-tree reasoning | break a failure into the combinations of causes that produce it | C | `[fold]` -> Issue Trees (preliminary) |
+| Analogical comparison of cases | lay two cases you already have side by side, align them part by part, and state the principle both share, similarities first | P | `[cand]` |
 
 ## 10. Facilitation and group structures
 

@@ -1,6 +1,6 @@
 # Thinking Framework Skills - full catalog
 
-> An evidence-graded library of agent-executable thinking-method skills for Claude Code, Codex, and other AI agents. 66 skills, 4 tools, and 9 recipes; every skill produces a concrete, named artifact, and 3 of these components also run as Claude Code subagents. 162 methods were evaluated and graded, 66 ship as skills.
+> An evidence-graded library of agent-executable thinking-method skills for Claude Code, Codex, and other AI agents. 66 skills, 4 tools, and 9 recipes; every skill produces a concrete, named artifact, and 3 of these components also run as Claude Code subagents. 165 methods were evaluated and graded, 66 ship as skills.
 
 This is the expanded llms.txt: every invokable component inlined with its routing metadata, so an agent can ingest the catalog in a single fetch. The compact index is [llms.txt](https://thinking-framework-skills.productonpurpose.com/llms.txt); the structured forms are [catalog.json](https://thinking-framework-skills.productonpurpose.com/catalog.json) and [evaluated.json](https://thinking-framework-skills.productonpurpose.com/evaluated.json).
 
@@ -881,9 +881,10 @@ This is the expanded llms.txt: every invokable component inlined with its routin
 
 ## Evaluated, not shipped
 
-The 96 methods that were evaluated and graded but do not ship as skills, with the verdict and where each folds. Full reasoning is in the Framework Library.
+The 99 methods that were evaluated and graded but do not ship as skills, with the verdict and where each folds. Full reasoning is in the Framework Library.
 
 - alternate-uses-constraint-insertion-removal (divergent-ideation-and-idea-expansion; tier P; fold/fold, folds into assumption-reversal): loosen functional fixedness; add/strip a constraint https://thinking-framework-skills.productonpurpose.com/library/alternate-uses-constraint-insertion-removal/
+- analogical-case-comparison (synthesis-and-reasoning-clarity; tier P; cand/reject): lay two cases you already have side by side, align them part by part, and state the principle both share, similarities first
 - assumption-based-planning (decision-and-option-evaluation; tier P; fold/fold, folds into what-would-have-to-be-true; preliminary, not yet vetted): find the assumptions a plan rests on, then name a signpost, a shaping action and a hedging action for each
 - belbin-team-roles (self-and-team-awareness; tier C; excl/reject): map a team against nine complementary contribution roles to surface gaps and overlaps https://thinking-framework-skills.productonpurpose.com/library/belbin-team-roles/
 - blue-ocean-tools (strategy-and-opportunity; tier V; flag/reject): strategy canvas / four actions https://thinking-framework-skills.productonpurpose.com/library/blue-ocean-tools/
@@ -939,6 +940,7 @@ The 96 methods that were evaluated and graded but do not ship as skills, with th
 - multi-criteria-decision-analysis (decision-and-option-evaluation; tier P; fold/fold, folds into decision-option-review): weighted scoring across criteria https://thinking-framework-skills.productonpurpose.com/library/multi-criteria-decision-analysis/
 - necessary-condition-analysis (systems-and-consequences; tier C; fold/fold, folds into qualitative-comparative-analysis): test whether a condition is necessary for an outcome, and at what level, by looking for an empty ceiling zone in the data
 - note-and-vote (facilitation-and-group-structures; tier P; excl/reject): individual notes, then a group vote, then a single Decider's weighted supervote https://thinking-framework-skills.productonpurpose.com/library/note-and-vote/
+- novice-action-walkthrough (perspective-shifting-and-multi-lens; tier C; cand/reject): step through a procedure as a named first-time actor with a stated goal, and at each step ask whether that actor would try the right action, notice the means, connect it to the goal and see progress
 - ooda-loop (decision-and-option-evaluation; tier P; excl/reject): observe-orient-decide-act https://thinking-framework-skills.productonpurpose.com/library/ooda-loop/
 - opportunity-solution-tree (strategy-and-opportunity; tier P; pm/reject): outcome -> opportunities -> solutions https://thinking-framework-skills.productonpurpose.com/library/opportunity-solution-tree/
 - outside-in-inside-out-framing (perspective-shifting-and-multi-lens; tier P; fold/fold, folds into parallel-perspectives-review): alternate a market/external view and a capability/internal view, then reconcile https://thinking-framework-skills.productonpurpose.com/library/outside-in-inside-out-framing/
@@ -960,6 +962,7 @@ The 96 methods that were evaluated and graded but do not ship as skills, with th
 - silent-writing-before-discussion (facilitation-and-group-structures; tier M; fold/fold, folds into brainwriting): write independently first to prevent anchoring https://thinking-framework-skills.productonpurpose.com/library/silent-writing-before-discussion/
 - six-thinking-hats (perspective-shifting-and-multi-lens; tier X; flag/reject): branded parallel-thinking ritual https://thinking-framework-skills.productonpurpose.com/library/six-thinking-hats/
 - socratic-self-questioning (meta-thinking-and-reflection; tier P; fold/fold, folds into ladder-of-inference-check): disciplined self-interrogation of a belief via a fixed set of probing question-types https://thinking-framework-skills.productonpurpose.com/library/socratic-self-questioning/
+- source-reliability-grading (assumption-and-belief-challenge; tier C; cand/reject): rate each item's source by its track record on one scale and the item's credibility on a separate scale, and carry both ratings into the analysis
 - split-the-space-next-test (synthesis-and-reasoning-clarity; tier C; fold/fold, folds into issue-tree; preliminary, not yet vetted): choose the next test by how evenly it divides the causes still standing
 - stakeholder-lens-review (perspective-shifting-and-multi-lens; tier P; fold/fold, folds into parallel-perspectives-review): walk a proposal through each affected party's eyes https://thinking-framework-skills.productonpurpose.com/library/stakeholder-lens-review/
 - steelmanning (perspective-shifting-and-multi-lens; tier P; fold/fold, folds into red-team-light): state the strongest version of an opposing view before responding https://thinking-framework-skills.productonpurpose.com/library/steelmanning/
