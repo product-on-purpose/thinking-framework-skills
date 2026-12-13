@@ -246,7 +246,7 @@
         "\"We've already agreed who this is for and how we'll measure success, and everyone's on board - now help us execute.\" (the frame is settled, agreed, and legitimate; auditing the boundary here manufactures doubt and stalls execution.)",
         "\"This is a purely technical config decision with one obvious owner and no one else affected - which option is best?\" (single-party, no excluded affected parties; a boundary audit produces empty \"ought\" columns. Use a decision tool such as `think-decision-option-review`.)",
         "\"We know the boundary is disputed - now just tell us who's right and settle it.\" (boundary critique surfaces and debates the is-vs-ought gap; it does not adjudicate it. Take the surfaced gap to `think-decision-option-review` to choose under it.)",
-        "\"Walk this proposal through each of our key stakeholders' eyes so everyone feels heard.\" (that is a stakeholder round-up of in-scope parties; use `think-parallel-perspectives-review` stakeholder mode. Boundary critique is the different, upstream move - it audits whether the stakeholder set itself is legitimate.)",
+        "\"Walk this proposal through each of our key stakeholders' eyes so everyone feels heard.\" (that is a stakeholder round-up of in-scope parties; use the stakeholder shift in `think-problem-restatement`. Boundary critique is the different, upstream move - it audits whether the stakeholder set itself is legitimate.)",
         "\"The problem is still fuzzy and I'm not even sure what the real issue is - help me frame it.\" (no frame to audit yet; frame first with `think-problem-restatement`, then audit the frame here.)",
         "\"Summarize what the team shipped this sprint for a status update.\" (unrelated.)"
       ],
@@ -254,11 +254,10 @@
         "The frame is genuinely settled and uncontested. If the stakeholder set and the success measure are already agreed and legitimate, auditing the boundary manufactures doubt and stalls execution. This is the same failure as reframing a correct problem. This is the central wall.",
         "The problem is technical or single-party. With one obviously-correct beneficiary and no excluded affected parties, the audit produces empty \"ought\" columns - ritual, not insight.",
         "You expect it to resolve the disputed boundary. Boundary critique *surfaces and debates* the is-vs-ought gap; it does not adjudicate it. It exposes the boundary question and names who is excluded; it does not settle who is right or compel a powerful actor to widen the line. When the gap is real, route the decision onward (e.g. to `think-decision-option-review`) - the audit informs that choice, it is not the choice.",
-        "You only need to hear the stakeholders. If you just want each in-scope party voiced, that is a stakeholder round-up - use `think-parallel-perspectives-review` (stakeholder mode) or `think-problem-restatement` (its stakeholder shift). Boundary critique is the different, upstream move: it takes the stakeholder *set itself* as suspect and audits inclusion-versus-exclusion in is/ought terms. Run it as a round-up and it collapses into the move the library already ships."
+        "You only need to hear the stakeholders. If you just want each in-scope party voiced, that is a stakeholder round-up - use the stakeholder shift in `think-problem-restatement`, which states the problem as each party would. Boundary critique is the different, upstream move: it takes the stakeholder *set itself* as suspect and audits inclusion-versus-exclusion in is/ought terms. Run it as a round-up and it loses the audit that makes it distinct."
       ],
       "overlaps": [
         "think-decision-option-review",
-        "think-parallel-perspectives-review",
         "think-problem-restatement"
       ]
     },
@@ -683,7 +682,7 @@
         "\"We've filled in the ethical matrix - now score each cell, weight the principles, and tell me whether to ship.\" (near-miss: the matrix maps the terrain and does NOT weigh it; it emits no score and no verdict. Schroeder and Palmer, 2003 show it is helpful for fact-finding but \"much less helpful\" for weighing. Produce the trade-off pattern and the contested cells; do not aggregate to a recommendation.)",
         "\"Score these three vendor options against our weighted criteria - cost, security, integration - and recommend the best one.\" (this is option-versus-criteria scoring aggregated to a recommendation, which is `think-decision-option-review`, not a one-proposal impact map across affected parties against impartial principles.)",
         "\"We can't even agree on who counts as a stakeholder here - half the team says the gig workers are affected and half says they aren't. Settle that first.\" (when frame membership is the live dispute, audit the boundary with `think-boundary-critique` first; the matrix takes its row roster as given and evaluates impacts on it.)",
-        "\"What would our small-business customers actually say about this change if we asked them?\" (voicing each included party's perspective is the stakeholder-lens mode of `think-parallel-perspectives-review`; the matrix types the option's impact on each party against fixed principles - including parties that cannot be role-played - rather than voicing perspectives.)",
+        "\"What would our small-business customers actually say about this change if we asked them?\" (stating the problem as each included party would see it is the stakeholder shift in `think-problem-restatement`; the matrix types the option's impact on each party against fixed principles - including parties that cannot be role-played - rather than voicing perspectives.)",
         "\"Just tell me if launching the free tier is the right strategic call.\" (no concrete proposal with a moral trade-off across affected parties to map; if it is a strategic-robustness question use `think-scenario-planning`, and the matrix issues no verdict in any case.)",
         "\"Summarize what the team shipped this quarter for the board update.\" (unrelated.)"
       ],
@@ -1735,10 +1734,10 @@
         "Do not present the veiled answer as a neutral verdict. The device has a measured directional push toward the aggregate-welfare (\"greater good\") option. If worst-off protection, rights, or commitments are what the situation demands, the veiled answer is an input to deliberation, not the decision.",
         "Do not use it as training or a durability fix. Cross-dilemma transfer failed in the research (study 7). It is a per-decision device; run it on the decision at hand or not at all. Claim no lasting impartiality from having run it.",
         "Do not use it on an empirical question. \"Which option maximizes retention\" needs analysis, not impartiality. The veil applies only when the contested matter is whose interests count.",
-        "Do not confuse it with walking each stakeholder's perspective. That is `think-parallel-perspectives-review` (identity-known, one party's eyes at a time, synthesized after). The veil does the opposite with the same party list: it removes identity knowledge and forces one self-interested choice under equiprobability. The research controls show generic and even utilitarian perspective-taking do not reproduce the effect."
+        "Do not confuse it with walking each stakeholder's perspective. The closest shipped move is the stakeholder shift in `think-problem-restatement`, which states the problem as each affected party would, with every party's identity in view. The veil does the opposite with the same party list: it removes identity knowledge and forces one self-interested choice under equiprobability. The research controls show generic and even utilitarian perspective-taking do not reproduce the effect."
       ],
       "overlaps": [
-        "think-parallel-perspectives-review"
+        "think-problem-restatement"
       ]
     },
     {
