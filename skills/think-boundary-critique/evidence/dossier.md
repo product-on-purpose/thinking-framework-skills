@@ -62,7 +62,7 @@ The entire literature is **human practitioners** in policy, evaluation, operatio
 - **The frame is genuinely settled and uncontested.** If the stakeholder set and the success measure are agreed and legitimate, auditing the boundary manufactures doubt and stalls execution - the same failure as reframing a correct problem. This is the central wall.
 - **The problem is technical or single-party.** One obviously-correct beneficiary and no excluded affected parties produces empty "ought" columns - ritual, not insight.
 - **It is mistaken for a method that resolves the disputed boundary.** Boundary critique *surfaces and debates* the is-vs-ought gap; it does not adjudicate it. The systematic review is blunt that CSH "is predicated on reflective debate" and "may be insufficient in uncovering the cause-and-effect relationships" behind a coercive situation. It exposes the boundary question; it does not settle who is right or compel a powerful actor to widen the line. Route a real gap onward to a decision skill.
-- **It is run as a stakeholder round-up.** If it degrades into "list the parties and voice each," it collapses into the move the library already ships (`think-problem-restatement`'s stakeholder shift) and loses its distinct contribution - the is/ought interrogation and the affected-but-excluded.
+- **It is run as a stakeholder round-up.** If it degrades into "list the parties and voice each," it collapses into a plain round-up, which is closest to `think-problem-restatement`'s stakeholder shift, and loses its distinct contribution - the is/ought interrogation and the affected-but-excluded.
 
 ## 6. Output artifact
 
