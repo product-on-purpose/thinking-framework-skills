@@ -28,7 +28,9 @@
 // and a 13th family (ethics-values-deliberation) via the wave-3 external deep-research
 // admissions of 2026-06-11, then to 149 methods via the wave-4 admissions of 2026-10-19
 // (three build candidates, two documentation candidates and nine folds; no new family),
-// then to 150 when wave-4 decision D7 recorded the Structured Self-Critique fold (2026-10-20).
+// then to 150 when wave-4 decision D7 recorded the Structured Self-Critique fold (2026-10-20),
+// then to 162 via the wave-5 admissions of 2026-12-12 (one build candidate, three
+// documentation candidates and eight preliminary folds; no new family).
 // Each entry's `status` field, not this comment, says which are shipped.
 // =============================================================================
 
