@@ -107,6 +107,7 @@
 /learn/think-better-in-30-minutes/index.html
 /learn/using-the-frameworks/index.html
 /library/alternate-uses-constraint-insertion-removal/index.html
+/library/analogical-case-comparison/index.html
 /library/analysis-of-competing-hypotheses/index.html
 /library/belbin-team-roles/index.html
 /library/blue-ocean-tools/index.html
@@ -126,6 +127,7 @@
 /library/dot-voting/index.html
 /library/double-crux/index.html
 /library/draft-blind-verification/index.html
+/library/ecocycle-planning/index.html
 /library/eisenhower-moscow-pareto/index.html
 /library/enneagram/index.html
 /library/estimate-talk-estimate/index.html
@@ -145,6 +147,7 @@
 /library/key-assumptions-check/index.html
 /library/kill-criteria-tripwires/index.html
 /library/kirton-adaption-innovation/index.html
+/library/lateral-source-check/index.html
 /library/learning-styles-inventory/index.html
 /library/leverage-points/index.html
 /library/lotus-blossom/index.html
@@ -153,17 +156,20 @@
 /library/moat-defensibility-lens/index.html
 /library/multi-criteria-decision-analysis/index.html
 /library/note-and-vote/index.html
+/library/novice-action-walkthrough/index.html
 /library/objectives-first-alternative-generation/index.html
 /library/ooda-loop/index.html
 /library/opportunity-solution-tree/index.html
 /library/outside-in-inside-out-framing/index.html
 /library/pestle/index.html
 /library/porters-five-forces/index.html
+/library/positive-deviance/index.html
 /library/pre-commitment-ulysses-contract/index.html
 /library/premortem/index.html
 /library/qualitative-comparative-analysis/index.html
 /library/reflective-equilibrium/index.html
 /library/regret-minimization/index.html
+/library/retrieval-practice/index.html
 /library/retro-formats/index.html
 /library/riasec-interest-fit/index.html
 /library/scaled-participation-formats/index.html
@@ -172,6 +178,7 @@
 /library/silent-writing-before-discussion/index.html
 /library/six-thinking-hats/index.html
 /library/socratic-self-questioning/index.html
+/library/source-reliability-grading/index.html
 /library/stakeholder-lens-review/index.html
 /library/steelmanning/index.html
 /library/strong-interest-inventory/index.html

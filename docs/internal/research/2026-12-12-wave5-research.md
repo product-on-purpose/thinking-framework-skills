@@ -1,6 +1,6 @@
 # Wave-5 research: synthesis and decisions (2026-12-12)
 
-Wave 5 ran on 2026-12-12 inside one maintainer session. Two blind passes of research subagents searched the leads, five survivors were vetted the same day, and the maintainer decided all 24 open items that evening. This file records the run, the first-hand checks, the vetting and the decisions.
+Wave 5 ran on 2026-12-12 inside one maintainer session. Two blind passes of research subagents searched the leads, five survivors were vetted the same day, and the maintainer decided all 24 open items that evening. This file records the run, the first-hand checks, the vetting and the decisions. Three more leads were vetted in a second round, and the maintainer decided them the same day: see "Second vetting round" below.
 
 The brief is [`2026-12-12-wave5-research-brief.md`](2026-12-12-wave5-research-brief.md), merged in PR #278 before any research ran. The verifier reports for the admitted rows are in [`2026-12-12-wave5-verify/`](2026-12-12-wave5-verify/).
 
@@ -12,7 +12,7 @@ The session gave the maintainer a decision walk: one page of 24 items, each with
 |---|---|---|
 | V1 | Lateral source check | Admitted as a build candidate at P. Admission builds no skill |
 | V2 | Retrieval practice | Admitted as document only at C |
-| V3 | Stakeholder power-interest grid | **Open.** Not admitted. See the standalone rule below |
+| V3 | Stakeholder power-interest grid | **Open.** Not admitted. See the standalone rule below. In the second walk the maintainer chose to vet it again under that rule |
 | V4 | Ecocycle planning | Admitted as document only at C |
 | V5 | Positive deviance | Admitted as document only at C |
 | F1 | Paradigm-case line-drawing | Preliminary fold row into `reflective-equilibrium` |
@@ -22,24 +22,24 @@ The session gave the maintainer a decision walk: one page of 24 items, each with
 | F5 | Assumption-Based Planning | Preliminary fold row into `what-would-have-to-be-true` |
 | F6 | Real options reasoning | Preliminary fold row into `one-way-vs-two-way-door` |
 | F7 | Guide-word deviation scan (HAZOP) | Preliminary fold row into `premortem` |
-| D1 | Analogical comparison of cases | Sent to vetting: one engine and verifier pair |
+| D1 | Analogical comparison of cases | Sent to vetting: one engine and verifier pair. Then admitted as document only at P (second walk) |
 | D2 | Split-the-space next test | Preliminary fold row into `issue-tree` |
 | D3 | Moral reframing | Rejected. The method persuades others, where the library's methods improve the reasoner's own judgment. Both proposed target pages decline the move |
 | D4 | Structured diagnostic reflection | Preliminary fold row into `process-tracing`, a target that no research look proposed |
 | D5 | Fault-tree reasoning | Preliminary fold row into `issue-tree` |
 | D6 | Polya's "specialize" | Rejected. The proposed target's own "When NOT to Use" excludes the move, and no study isolates the heuristic. It reopens if a direct test appears |
-| D7 | Source-reliability grading (the Admiralty code) | Sent to vetting: one pair |
-| D8 | Novice action walkthrough | Sent to vetting: one pair |
+| D7 | Source-reliability grading (the Admiralty code) | Sent to vetting: one pair. Then admitted as document only at C (second walk) |
+| D8 | Novice action walkthrough | Sent to vetting: one pair. Then admitted as document only at C (second walk) |
 | H1 | Six leads that only one look reached | Held as named leads in the backlog |
 | H2 | Rejected leads | Recorded in this file only, as wave 4 did. No reject row enters the registry |
 | H3 | New evidence on methods already judged | Each note is a dated backlog item. No shipped dossier is edited |
 | H4 | A run in another vendor's tool | Not run. The rows are admitted on this research, and each carries the single-vendor label |
 
-**What entered the registry.** Twelve rows entered: four vetted rows (one build candidate and three documentation candidates) and eight preliminary fold rows. The registry goes from 150 methods to 162. No skill was edited, and no fold adds an alias to a shipped entry.
+**What entered the registry.** Twelve rows entered: four vetted rows (one build candidate and three documentation candidates) and eight preliminary fold rows. The registry goes from 150 methods to 162. No skill was edited, and no fold adds an alias to a shipped entry. Three more rows entered after the second vetting round, which takes the registry to 165.
 
-**The standalone rule.** The engine judged the stakeholder grid out of scope because the sibling pm-skills library ships it, and the walk recommended a row that defers to pm-skills. The maintainer rejected that ground: this library stands alone, and no verdict may assume that anyone uses pm-skills. The lead's vetted files are not admitted, and its disposition is open. The rule also bears on the registry's five existing `pm` rows, and on the `stakeholder-lens-review` dossier, which routes the grid to pm-skills. Neither was changed here. Both are a dated item in [`../backlog.md`](../backlog.md).
+**The standalone rule.** The engine judged the stakeholder grid out of scope because the sibling pm-skills library ships it, and the walk recommended a row that defers to pm-skills. The maintainer rejected that ground: this library stands alone, and no verdict may assume that anyone uses pm-skills. The lead's vetted files are not admitted, and its disposition is open. In the second walk the maintainer chose to vet the lead again under this rule, and that run's result returns as a new decision. The rule also bears on the registry's five existing `pm` rows, and on the `stakeholder-lens-review` dossier, which routes the grid to pm-skills. Neither was changed here. Both are a dated item in [`../backlog.md`](../backlog.md).
 
-**The three leads sent to vetting.** The pairs started on 2026-12-12 and were told the standalone rule. Their results return to the maintainer as three new decisions, and nothing is admitted from them without one.
+**The three leads sent to vetting.** The pairs started on 2026-12-12 and were told the standalone rule. Their results return to the maintainer as three new decisions, and nothing is admitted from them without one. The results came back the same day, and the maintainer admitted all three as document only: see "Second vetting round" below.
 
 **What would raise confidence.** The maintainer asked this about three rows: Lateral source check, Retrieval practice and Structured diagnostic reflection. Each answer is recorded with that row's backlog item.
 
@@ -226,9 +226,68 @@ The engine for the stakeholder grid reported that `frameworks/stakeholder-lens-r
 | Vetting run A (lateral source check, retrieval practice, stakeholder grid) | 3 engines, 3 verifiers | Opus engines, Sonnet verifiers | 1,393,094 |
 | Vetting run B (ecocycle planning, positive deviance) | 2 engines, 2 verifiers | Opus engines, Sonnet verifiers | 824,277 |
 
-The whole wave used 3,693,748 subagent tokens against a ceiling of 8.5M: 94,188 for the probe, 1,382,189 for research and 2,217,371 for vetting. No agent failed and no retry was needed. These figures end with the walk. The second vetting round, for the three leads the maintainer sent to vetting, started afterward and is recorded separately.
+The whole wave used 3,693,748 subagent tokens against a ceiling of 8.5M: 94,188 for the probe, 1,382,189 for research and 2,217,371 for vetting. No agent failed and no retry was needed. These figures end with the walk. The second vetting round, for the three leads the maintainer sent to vetting, started afterward. Its cost is under "Second vetting round" below.
 
 Every engine and verifier wrote only inside its own `frameworks/_proposed/<slug>/` folder, with one exception. The verifier for Lateral source check (Sonnet) wrote three small scripts to a temporary folder to query OpenAlex and CrossRef. They sent the client name `tfs-verify/1.0`, which carries the project's abbreviation, and no contact details. The engine's contract permits one Bash command, the entry validator. Every engine also ran one or a few read-only commands. The positive-deviance engine ran one search that reached the gitignored wave-4 research folder and returned line numbers only. The stakeholder engine read the sibling pm-skills skill, which is what settled its verdict.
+
+## Second vetting round (2026-12-12)
+
+The walk sent three leads to vetting (items D1, D7 and D8), because the research looks disagreed on each. Each lead got one engine run on Opus and one adversarial verifier on Sonnet, as in the first round. Each pair was told the standalone rule.
+
+**Each verifier agreed with its engine on the verdict and on the tier.** All three leads came back as document only. The session then gave the maintainer a second, shorter walk of four items: these three leads and the stakeholder grid.
+
+| Lead | Engine verdict (Opus) | Tier | Family | Verifier (Sonnet) | Verifier findings | Corrections applied |
+|---|---|---|---|---|---|---|
+| Analogical comparison of cases (`analogical-case-comparison`) | Document only | P (honest split M/P) | synthesis-and-reasoning-clarity | Agrees, with medium to low confidence in the tier; names C as the runner-up | 1 major, 7 minor | 25 |
+| Source-reliability grading (`source-reliability-grading`) | Document only | C | assumption-and-belief-challenge | Agrees | 1 major, 8 minor | 27 |
+| Novice action walkthrough (`novice-action-walkthrough`) | Document only | C | perspective-shifting-and-multi-lens | Agrees; calls a build at C with hard walls a defensible runner-up that the evidence does not support yet | 1 major, 7 minor | 32 |
+
+The verifiers raised 25 findings, 3 major and 22 minor. None asked for a different verdict or tier.
+
+### The maintainer's four decisions
+
+| Item | Lead | Options offered | Decision |
+|---|---|---|---|
+| D1 | Analogical comparison of cases | Admit as document only at P; admit at C, the runner-up both agents named; hold | Admitted as document only at P. The pick of P over C is deliberate, and it makes this the only document-only row graded P |
+| D7 | Source-reliability grading (the Admiralty code) | Admit as document only at C; hold until the closed-access paper is read; no entry | Admitted as document only at C. The grade stays conditional on that paper |
+| D8 | Novice action walkthrough | Admit as document only at C; admit as a build candidate at C with hard walls; hold | Admitted as document only at C |
+| V3 | Stakeholder power-interest grid | Vet it again under the standalone rule; admit as document only at P with the reasoning rewritten by hand; hold | Vet it again. One engine and verifier pair started on 2026-12-12. Its result returns as a new decision and is not in this record |
+
+All four answers matched the recommendation. The three admissions take the registry from 162 methods to 165. No skill was built or edited.
+
+### What the second round found, lead by lead
+
+- **Analogical comparison of cases.** Wave 4 had one build vote at M. Both wave-5 looks proposed a fold into `far-analogy-ideation`, and both called that target weak. The engine chose document only. The learning evidence is large: a meta-analysis of 57 experiments gives d = .50 for comparing cases over other ways of studying them (Alfieri, Nokes-Malach and Schunn 2013). No study tests a reasoner who compares two cases of their own to reach a better judgment. The one study with a decision outcome favours a reference class over a few familiar analogies (Lovallo, Clarke and Camerer 2012). No shipped skill takes two cases as its input, so no fold target passes. The verifier's major finding concerns the one behavioural study, Thompson, Gentner and Loewenstein (2000). The verifier read its full text: the monetary result was nonsignificant, the prompt cued the principle, and the coders were not blind. That weakens one of the three supports for P. The verifier still agrees with P, because the library has capped learning-only evidence at P before.
+- **Source-reliability grading (the Admiralty code).** No wave-4 run reached this lead. Four wave-5 looks gave three answers: reject at X, a fold into `evidence-vs-inference-sort` at C, and document only at C. All four cited one study and read it differently: Kelly, Budescu, Dhami and Mandel (2025). The engine read its full text. It is a decoding study, in which 74 analysts and 175 nonexperts rated items that carried codes only, with no ground truth and no condition without codes. People used both scales. The paper does not test whether people can assign the two ratings independently, so the look that graded the method X overstated it. Older studies do cut against the doctrine: in Samet (1975), most of 37 officers could not treat the two scales independently. No study compares two-scale grading with a single probability estimate, or with no grading, against known truth. The verifier's major finding is that the abstract of Irwin and Mandel (2019) calls its proposed guidelines "supported by empirical evidence". The article is closed access and nobody read its body, so the C grade is conditional on it.
+- **Novice action walkthrough.** Wave 4 split between a provisional build at C and reject. The wave-5 looks split between document only at C and reject. The engine chose document only at C. The interface form has a contested record: evaluators who use the same method on the same interface find markedly different problems (Hertzum and Jacobsen 2001, a review of 11 studies). The general form, on procedures and documents, has no direct test. The agent evidence is two small preprints. One is negative for free role-play and positive for an explicit question on each screen (Zhong, McDonald and Hsieh 2025, arXiv 2512.03568). The other is mixed. The verifier's major finding is about that second preprint, Lubos and colleagues (arXiv 2508.16165). Version 1 reports agreement as kappa, from -0.167 to 0.333. Version 2 replaces the measure with accuracy, from 0.0 to 0.83. The engine had read version 1 and called the result negative.
+
+### First-hand checks in the second round
+
+The session confirmed each major finding before it applied a correction that rests on one. It read the Lubos tables in both versions and the Irwin and Mandel abstract. It could not reach the Thompson full text, so those details rest on the verifier's read, and the dossier says so. The session also checked every DOI cited in the three dossiers against OpenAlex on 2026-12-12: 31 DOIs, and none is marked as retracted.
+
+| Lead | Checked first-hand by the session |
+|---|---|
+| Analogical comparison of cases | Abstracts of Rittle-Johnson, Star and Durkin (2009 and 2012), Alfieri and colleagues (2013), Lovallo and colleagues (2012) and Tullis and Goldstone (2016); the title of the Sen preprint (arXiv 2505.00603), which names GPT-4 |
+| Source-reliability grading | Abstracts of Samet (1975), Mandel and colleagues (2023) and Irwin and Mandel (2019); the pages of Icard (2024, arXiv 2405.19968) that report the Baker figures; the abstract of Hwang and colleagues (2024, arXiv 2410.22954) |
+| Novice action walkthrough | The result tables of both versions of Lubos and colleagues; the affiliations and the per-screen prompt in Zhong and colleagues, and a figure that differs between that paper's text and its table; abstracts of Hertzum and Jacobsen (2001), Jeffries and colleagues (1991), De Jong and Lentz (1996) and Blackmon, Kitajima and Polson (2005) |
+
+Three things rest on one read. The Thompson (2000) full-text details and the tables of the meta-analysis's conference precursor were read by the verifier only. One p value and one range of effect sizes in Kelly and colleagues (2025) were read by the engine only. Each dossier marks them.
+
+### How the second round's corrections were applied
+
+The dossiers and proposed entries carry 84 text replacements, 59 in the dossiers and 25 in the reasoning strings. They were drawn from the 25 findings and from the session's own checks. No verdict or tier was changed. Each verifier report is unedited, so its findings refer to the files as the engine wrote them. The three reports are in [`2026-12-12-wave5-verify/`](2026-12-12-wave5-verify/). All three entries passed `node scripts/check-proposed-entry.mjs`.
+
+Admission made four further wording changes. "The session" became "the vetting session" in 13 places, to match the first round's dossiers. A sentence that said no document-only row is graded P now says no other row is. A phrase that named the working checkout was removed. The maintainer's picks were recorded in two dossiers and in two reasoning strings.
+
+### Cost and scope of the second round
+
+| Stage | Agents | Model | Subagent tokens |
+|---|---|---|---|
+| Vetting run C (analogical comparison of cases, source-reliability grading, novice action walkthrough) | 3 engines, 3 verifiers | Opus engines, Sonnet verifiers | 1,517,820 |
+
+No agent failed and no retry was needed. With the first round, the wave had used 5,211,568 subagent tokens against the ceiling of 8.5M. The stakeholder grid's second vetting is not in these figures.
+
+No engine or verifier changed a repository file outside its own `frameworks/_proposed/<slug>/` folder. The engine's contract permits one Bash command, the entry validator. All three engines ran read-only commands beyond it and reported doing so. The walkthrough engine read every source through a fetch tool that returns a model-written summary, so it labeled each source as a tool summary. The session then read the sources listed above first-hand, and the dossier marks those reads.
 
 ## Fold rows proposed, unvetted
 
@@ -283,6 +342,8 @@ No new family is recommended. Track s1 proposed a "source evaluation" family onl
 ## What this research does not establish
 
 - The searches have gaps. A verifier found a randomized null on the one build candidate that the engine and both looks that searched it had missed.
+- The grade for source-reliability grading is conditional on a closed-access paper that nobody read (Irwin and Mandel 2019).
+- The grade of P for analogical comparison of cases is a pick between two defensible grades. Both agents named C as the runner-up.
 - Every lead is single-vendor. An external run in ChatGPT or Gemini with the same brief would be a further, independent run.
 - The fold rows are unvetted, and their tiers are floors proposed by researchers who read snippets. Reading the target pages changed two of thirteen fold recommendations, so an unread target is a real gap.
 - Absence claims are weak. "No outcome study found" means two or three researchers with about twenty searches each did not find one.
