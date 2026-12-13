@@ -200,7 +200,7 @@ const shipped = lib.components.skills.filter((c) => regBySkill.has(c.name)).map(
   };
 });
 
-// The chooser prints each skill's clause through useWhenParts. Before 2026-12-13 it used its own
+// The chooser prints each skill's clause through useWhenParts. Before 2026-12-12 it used its own
 // pattern, which missed "Use only when", so the 7 contested lenses had no text there at all.
 test("every shipped framework skill has a clause for the chooser, and exactly the contested ones are restricted", () => {
   for (const s of shipped) {
