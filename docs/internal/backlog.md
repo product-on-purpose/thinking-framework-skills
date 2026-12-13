@@ -528,7 +528,7 @@ A brainstorm session on visuals and interactivity scored 30 ideas and built thre
 | D5 (what follows the atlas and the relay?) | The fold lineage panel, then the method label. |
 | D6 (what happens to the findings?) | One small fix PR before any build. |
 
-**Order of the work:** the fix PR (merged as #281), the site-wide tier rule (#282), the atlas (#283), the recipe relay, the fold lineage panel, then the method label. The fit playground waits. This order does not rank the visual work against the bundles in [Priority order](#priority-order-2026-11-29); that ranking is the maintainer's.
+**Order of the work:** the fix PR (merged as #281), the site-wide tier rule (#282), the atlas (#283), the recipe relay (#284), the fold lineage panel, then the method label. The fit playground waits. This order does not rank the visual work against the bundles in [Priority order](#priority-order-2026-11-29); that ranking is the maintainer's.
 
 **The findings, and where each stands:**
 
@@ -553,7 +553,19 @@ A brainstorm session on visuals and interactivity scored 30 ideas and built thre
 - **New finding F9 (the library index calls the five recipe rows "Candidate").** `LIB_STATUS` in `gen-site.mjs` maps the registry status `recipe` to "Candidate", and the index adds "(dossier pending)". Each of the five ships as a recipe chain. The atlas labels them "Ships as a recipe" and links each to its recipe page. The library index is not changed here.
 - **The Mermaid count moves.** The site now has 22 Mermaid diagrams on 22 pages, down from 23 on 22. The Mermaid 12 entry in this file counted the skill map as one of its three checked diagrams, and that diagram no longer exists.
 - **No screen reader has read the page.** The map is a group of 150 labeled links with a skip link ahead of it, and the table holds the same data. The keyboard path was checked with real key presses: Tab shows a mark's tooltip, and Enter opens its detail panel.
-- **Not built yet:** D3 (the recipe relay) and D5 (the fold lineage panel, then the method label).
+- **Not built in that PR:** D3 (the recipe relay, built next in #284) and D5 (the fold lineage panel, then the method label).
+
+**D3 as built on 2026-12-12 (the relay PR, #284):**
+
+- **What each recipe page has now.** A section named "The relay" sits above the flow diagram on all nine recipe pages. It has one station per numbered step, with the skill's title, grade and primary artifact. Under each station is the handoff that the step carries forward, and the composite artifact closes the chain.
+- **Nothing is authored twice.** The handoff text, the roles, the optional adds and the composite artifact are read from the recipe's `_workflows/` file. The title, grade and artifact come from each skill's own files. The relay does not join through the registry, because only five of the nine recipes have a registry row.
+- **The build refuses what it cannot read.** `scripts/lib/relay-lib.mjs` throws on a numbered step line that it cannot parse, on step numbers that do not run in order, on a body whose skills differ from the frontmatter `steps`, and on a missing "Composite artifact:" line. The site build and `npm test` both fail on it. Neither is the required `check` status, so the rule is recorded in the [authoring contract](../reference/authoring-contract.md) row for a recipe.
+- **A step in the world keeps its number.** `pdca-a3` has two steps that no skill runs. Each is a dashed station with the workflow file's own sentence.
+- **A station's ring uses the tier badge rule from D2.** The ring takes the color of the conservative tier, and the badge beside it prints the full grade. Finding F8 applies to the ring as it does to the badge: the A and C colors read as gray. No recipe step is graded A or C today.
+- **Open, small: each recipe page now shows its chain four ways.** The relay, the Mermaid flow, the numbered list under "The chain", and the chain in the recipe's prose with its "Carry forward" lines. D3 decided where the relay lives, not what it replaces, so nothing was removed. Removing the flow diagram or the numbered list is the maintainer's decision.
+- **What was checked.** One Chromium-based browser laid out all nine pages in a 375 px wide frame, in the light theme and the dark theme. No page scrolls sideways, and no relay element passes the right edge. Each page has one relay with the right number of stations, every relay link resolves, and the Mermaid flow still renders as a diagram. Three pages were also looked at on screen: `stress-test-decision` in the light theme, `pdca-a3` in both themes, and `kepner-tregoe` at 375 px. On `first-principles`, Tab moves through the relay links with a visible focus ring. The relay has no script, so it needs none to render.
+- **What was not checked.** No screen reader has read a recipe page. The list is styled without markers, and some screen readers drop list semantics for such a list. The list therefore states `role="list"`, and each step number is text with a hidden "Step" label. The markup is tested, but nobody has heard it. Only one browser engine was used.
+- **Not built yet:** D5 (the fold lineage panel, then the method label).
 
 ## Carried only in session logs until 2026-11-29
 

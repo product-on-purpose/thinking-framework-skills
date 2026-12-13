@@ -25,6 +25,7 @@ The shared library the check and generator scripts in [`../`](../README.md) impo
 - `recipe-agent-lib.mjs` - the pure transform from a `_workflows/<name>.md` recipe to an `agents/<name>.md` reasoning subagent, plus the allowlist of which recipes get one.
 - `recipe-command-lib.mjs` - the pure transform from a `_workflows/<name>.md` recipe to a `commands/<name>.md` slash command.
 - `registry-entry-lib.mjs` - the shared schema validator for a single framework registry entry against `frameworks/registry.schema.json`.
+- `relay-lib.mjs` - the pure transform from a `_workflows/<name>.md` recipe to the relay on its site page: parses the numbered handoff lines and the composite-artifact line, and renders one static HTML block.
 - `research-appendix-lib.mjs` - the pure renderer behind `research-appendix.mjs`: lists every registry method, grouped by family, with its aliases and disposition.
 - `route-parity-lib.mjs` - the comparison between a committed route baseline (`route-manifest.txt`) and a freshly built site: what was removed (a failure) and what was added (allowed).
 - `selection-lib.mjs` - the pure rules behind the skill-selection behavioral eval: builds the installed roster an agent actually sees and resolves a case against it.
