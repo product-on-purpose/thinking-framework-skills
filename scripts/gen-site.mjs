@@ -28,6 +28,7 @@ import { BASE } from './site-base.mjs';
 import { extractReleaseTimeline, transformChangelog } from './lib/changelog-lib.mjs';
 import { conservativeTier } from './lib/tier-lib.mjs';
 import { parseRelay, renderRelay } from './lib/relay-lib.mjs';
+import { foldPanels } from './lib/fold-lineage-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = join(ROOT, 'site', 'src', 'content', 'docs');
@@ -207,6 +208,15 @@ const registryTier = (s) => {
 };
 const tools = skills.filter(isTool);
 const frameworks = skills.filter((s) => !isTool(s));
+// The fold lineage panel for each skill page: the evaluated methods folded into that skill, each
+// linked to its library page. Built from every fold row before any page is written, so a fold row
+// that names no shipped skill, or has no dossier page, fails the build with the row's slug.
+const foldPanelOf = foldPanels(registry.frameworks, {
+  isSkillPage: (name) => frameworks.some((s) => s.name === name),
+  dossierExists: (p) => existsSync(join(ROOT, p)),
+  badge: tierBadge,
+  trademark: trademarkLine,
+});
 
 const recipes = [];
 const wfDir = join(ROOT, '_workflows');
@@ -303,6 +313,8 @@ ${s.concept ? `\n${s.concept}\n` : ''}
 ${s.body.trim()}
 
 ${deepDive}
+
+${foldPanelOf.get(s.name) || ''}
 
 ${grounding}
 `;
