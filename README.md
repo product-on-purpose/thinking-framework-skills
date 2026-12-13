@@ -171,7 +171,7 @@ flowchart TB
     PF --> DI --> PM --> SC --> AB --> RC --> DO --> SO --> EV --> RR --> SY --> MR
 ```
 
-*In text: frame the problem, generate options, see it from other angles, trace consequences, challenge assumptions, clarify the reasoning, decide between options, test strategy against alternative futures, weigh the moral trade-off, anticipate what could go wrong, synthesize, then reflect.* See the full color-coded map (by evidence tier) on the [live site](https://thinking-framework-skills.productonpurpose.com/explore/map/).
+*In text: frame the problem, generate options, see it from other angles, trace consequences, challenge assumptions, clarify the reasoning, decide between options, test strategy against alternative futures, weigh the moral trade-off, anticipate what could go wrong, synthesize, then reflect.* See every evaluated method, mapped by family and evidence tier, on the [live site](https://thinking-framework-skills.productonpurpose.com/explore/map/).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
