@@ -180,6 +180,7 @@
 /library/socratic-self-questioning/index.html
 /library/source-reliability-grading/index.html
 /library/stakeholder-lens-review/index.html
+/library/stakeholder-power-interest-grid/index.html
 /library/steelmanning/index.html
 /library/strong-interest-inventory/index.html
 /library/swot/index.html

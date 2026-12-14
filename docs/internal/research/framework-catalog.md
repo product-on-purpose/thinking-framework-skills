@@ -189,6 +189,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 | SWOT | strengths / weaknesses / opportunities / threats | X | `[shipped]` |
 | Robust Decision Making | start from a candidate strategy, search the space of futures for the conditions under which it fails, then adapt the strategy to those conditions | C | `[fold]` -> Scenario planning |
 | Portfolio lifecycle sort (Ecocycle planning) | place each concurrent activity in a portfolio on a four-phase loop (birth, maturity, creative destruction, renewal) by its current state, then name the activities kept alive past maturity (rigidity trap) and the ones starved before birth (scarcity trap), each with a first action | C | `[cand]` (branded) |
+| Stakeholder power-interest grid | list the parties a change affects or depends on, rate each on its power over the outcome and its interest in it, place them on a two-by-two grid, and choose an engagement posture for each quadrant | C | `[cand]` |
 
 ## 9. Synthesis and reasoning clarity
 

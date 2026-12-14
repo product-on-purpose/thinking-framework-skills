@@ -12,7 +12,7 @@ The session gave the maintainer a decision walk: one page of 24 items, each with
 |---|---|---|
 | V1 | Lateral source check | Admitted as a build candidate at P. Admission builds no skill |
 | V2 | Retrieval practice | Admitted as document only at C |
-| V3 | Stakeholder power-interest grid | **Open.** Not admitted. See the standalone rule below. In the second walk the maintainer chose to vet it again under that rule |
+| V3 | Stakeholder power-interest grid | Not admitted in this walk. See the standalone rule below. In the second walk the maintainer chose to vet it again under that rule. **Admitted 2026-12-13** as document only at C: see "Third vetting round" below |
 | V4 | Ecocycle planning | Admitted as document only at C |
 | V5 | Positive deviance | Admitted as document only at C |
 | F1 | Paradigm-case line-drawing | Preliminary fold row into `reflective-equilibrium` |
@@ -35,9 +35,9 @@ The session gave the maintainer a decision walk: one page of 24 items, each with
 | H3 | New evidence on methods already judged | Each note is a dated backlog item. No shipped dossier is edited |
 | H4 | A run in another vendor's tool | Not run. The rows are admitted on this research, and each carries the single-vendor label |
 
-**What entered the registry.** Twelve rows entered: four vetted rows (one build candidate and three documentation candidates) and eight preliminary fold rows. The registry goes from 150 methods to 162. No skill was edited, and no fold adds an alias to a shipped entry. Three more rows entered after the second vetting round, which takes the registry to 165.
+**What entered the registry.** Twelve rows entered: four vetted rows (one build candidate and three documentation candidates) and eight preliminary fold rows. The registry goes from 150 methods to 162. No skill was edited, and no fold adds an alias to a shipped entry. Three more rows entered after the second vetting round, which takes the registry to 165. One more row, the stakeholder power-interest grid, entered on 2026-12-13 after its second vetting, which takes the registry to 166.
 
-**The standalone rule.** The engine judged the stakeholder grid out of scope because the sibling pm-skills library ships it, and the walk recommended a row that defers to pm-skills. The maintainer rejected that ground: this library stands alone, and no verdict may assume that anyone uses pm-skills. The lead's vetted files are not admitted, and its disposition is open. In the second walk the maintainer chose to vet the lead again under this rule, and that run's result returns as a new decision. The rule also bears on the registry's five existing `pm` rows, and on the `stakeholder-lens-review` dossier, which routes the grid to pm-skills. Neither was changed here. Both are a dated item in [`../backlog.md`](../backlog.md).
+**The standalone rule.** The engine judged the stakeholder grid out of scope because the sibling pm-skills library ships it, and the walk recommended a row that defers to pm-skills. The maintainer rejected that ground: this library stands alone, and no verdict may assume that anyone uses pm-skills. The lead's vetted files are not admitted, and its disposition is open. In the second walk the maintainer chose to vet the lead again under this rule. That run came back as document only at C, and the maintainer admitted the row on 2026-12-13: see "Third vetting round" below. The rule also bears on the registry's five existing `pm` rows, and on the `stakeholder-lens-review` dossier, which routed the grid to pm-skills. Neither was changed on 2026-12-12. Both are a dated item in [`../backlog.md`](../backlog.md). The dossier's sentence was corrected on 2026-12-13, and the five rows are still open.
 
 **The three leads sent to vetting.** The pairs started on 2026-12-12 and were told the standalone rule. Their results return to the maintainer as three new decisions, and nothing is admitted from them without one. The results came back the same day, and the maintainer admitted all three as document only: see "Second vetting round" below.
 
@@ -217,7 +217,7 @@ After the walk was delivered, the session read the sources that had rested on th
 
 ### A date to correct in a committed dossier
 
-The engine for the stakeholder grid reported that `frameworks/stakeholder-lens-review/dossier.md` dates Mendelow's paper to 1991. The session checked the AIS eLibrary record (aisel.aisnet.org/icis1981/20): the paper, "Environmental Scanning: The Impact of the Stakeholder Concept", is filed under 1981. The same dossier credits Mendelow with the four posture labels. Nobody could read the paper, so that credit is unconfirmed. Neither point was edited in the dossier. Both are recorded as a dated item in [`../backlog.md`](../backlog.md).
+The engine for the stakeholder grid reported that `frameworks/stakeholder-lens-review/dossier.md` dates Mendelow's paper to 1991. The session checked the AIS eLibrary record (aisel.aisnet.org/icis1981/20): the paper, "Environmental Scanning: The Impact of the Stakeholder Concept", is filed under 1981. The same dossier credits Mendelow with the four posture labels. Nobody could read the paper, so that credit is unconfirmed. Neither point was edited in the dossier. Both are recorded as a dated item in [`../backlog.md`](../backlog.md). **Corrected 2026-12-13:** the maintainer approved the correction (decision G2, under "Third vetting round" below), and the dossier now carries the 1981 date and a hedge on the labels.
 
 ### Cost and scope
 
@@ -251,7 +251,7 @@ The verifiers raised 25 findings, 3 major and 22 minor. None asked for a differe
 | D1 | Analogical comparison of cases | Admit as document only at P; admit at C, the runner-up both agents named; hold | Admitted as document only at P. The pick of P over C is deliberate, and it makes this the only document-only row graded P |
 | D7 | Source-reliability grading (the Admiralty code) | Admit as document only at C; hold until the closed-access paper is read; no entry | Admitted as document only at C. The grade stays conditional on that paper |
 | D8 | Novice action walkthrough | Admit as document only at C; admit as a build candidate at C with hard walls; hold | Admitted as document only at C |
-| V3 | Stakeholder power-interest grid | Vet it again under the standalone rule; admit as document only at P with the reasoning rewritten by hand; hold | Vet it again. One engine and verifier pair started on 2026-12-12. Its result returns as a new decision and is not in this record |
+| V3 | Stakeholder power-interest grid | Vet it again under the standalone rule; admit as document only at P with the reasoning rewritten by hand; hold | Vet it again. One engine and verifier pair ran on 2026-12-12. Its result returned as a new decision: see "Third vetting round" below |
 
 All four answers matched the recommendation. The three admissions take the registry from 162 methods to 165. No skill was built or edited.
 
@@ -285,9 +285,85 @@ Admission made four further wording changes. "The session" became "the vetting s
 |---|---|---|---|
 | Vetting run C (analogical comparison of cases, source-reliability grading, novice action walkthrough) | 3 engines, 3 verifiers | Opus engines, Sonnet verifiers | 1,517,820 |
 
-No agent failed and no retry was needed. With the first round, the wave had used 5,211,568 subagent tokens against the ceiling of 8.5M. The stakeholder grid's second vetting is not in these figures.
+No agent failed and no retry was needed. With the first round, the wave had used 5,211,568 subagent tokens against the ceiling of 8.5M. The stakeholder grid's second vetting is not in these figures. Its cost is under "Third vetting round" below.
 
 No engine or verifier changed a repository file outside its own `frameworks/_proposed/<slug>/` folder. The engine's contract permits one Bash command, the entry validator. All three engines ran read-only commands beyond it and reported doing so. The walkthrough engine read every source through a fetch tool that returns a model-written summary, so it labeled each source as a tool summary. The session then read the sources listed above first-hand, and the dossier marks those reads.
+
+## Third vetting round: the stakeholder grid under the standalone rule (run 2026-12-12, decided 2026-12-13)
+
+The second walk sent the stakeholder power-interest grid back to vetting (item V3). The first run's verdict was void, because it rested on another library shipping the grid. The lead got one new engine run on Opus and one adversarial verifier on Sonnet. Both were told the standalone rule, and the engine's prompt named its allowed commands exactly.
+
+**The verifier agreed with the engine on the verdict and on the tier, at medium-low confidence.** It also said the runner-up is a live alternative that the maintainer should be offered as a real choice.
+
+| Lead | Engine verdict (Opus) | Tier | Family | Verifier (Sonnet) | Verifier findings | Corrections applied |
+|---|---|---|---|---|---|---|
+| Stakeholder power-interest grid (`stakeholder-power-interest-grid`) | Document only | C (honest split P/C) | strategy-and-opportunity | Agrees at medium-low confidence; calls a caveat-first contested lens on explicit request a live alternative; says P is not a weak runner-up to C | 2 major, 4 minor, and 3 notes (tier, searches, standalone rule) | 43 |
+
+### What the third round found
+
+- **The move.** Rate many parties on their power over an outcome and their interest in it, in order to ration engagement effort. No shipped skill rates parties on power, so the lead is not a fold. No chain of shipped skills produces the rating, so it is not a recipe.
+- **The evidence.** No study tests whether using the grid improves an outcome. No study tests whether two people place the same parties in the same cells. Bryson (2004, page 47), an advocate of stakeholder techniques, concedes that critics could argue, with justification, that no strong body of evidence yet shows that stakeholder analyses help produce desirable outcomes. The one randomized test is adjacent and null: Ayoola, Kuutila, Wehbe and Ralph (2024, arXiv 2412.10672) gave 79 students a researcher-made stakeholder map, not a grid, and found no significant effect. The one language-model study measured only whether repeated runs agree (Ma et al. 2024, arXiv 2405.20195 v2).
+- **The tier.** The practice reads P, because the grid is widely taught and has case applications. The form one reasoner runs in one session reads C, because the practiced form is a facilitated group that negotiates each placement. C governs, as it did for `positive-deviance`.
+- **The attribution.** The grid is commonly credited to Mendelow (1981). The abstract of that paper relates environmental scanning to stakeholder power and to the dynamism of the environment, and it does not mention interest. Ackermann, Eden and McKiernan (2024) say his grid crossed power and interest. Nobody read the paper, so the conflict is open. Bryson (2004) credits the grid and its labels to Eden and Ackermann (1998).
+
+### The verifier's two major findings
+
+The session confirmed both first-hand, and both changed the grounds of the verdict.
+
+- **The overlap count was inconsistent.** The engine put `think-eisenhower-moscow-pareto` at two-fifths overlap for the quadrant-and-posture shape, and two other skills with the same shape at under a tenth. The registry's own rows treat that shape as a prompt and not a move (the eisenhower row), and count it at about a fifth (the `ecocycle-planning` row, vetted the same day). So the ground "above the overlap ceiling" was withdrawn. The verifier also showed that how often a method is requested is not part of the selection bar in `docs/contributing.md`.
+- **The language-model study was framed too strongly.** The engine said the stakeholder map was the least stable of three tools. The map was scored by the distance between plotted centroids, and the other two tools by text similarity, so the figures are not like for like. The authors read all three results as stable. The study is now a caution and not a ground.
+
+After the corrections, the engine's three grounds against a build are two, and the dossier calls the verdict a close call. Document only rests on one judgment about risk: the residual move is the part with no reliability test, so a skill would give an untested rating a confident format. That is a judgment and not a finding.
+
+### The maintainer's two decisions (2026-12-13)
+
+| Item | Subject | Options offered | Decision |
+|---|---|---|---|
+| G1 | Stakeholder power-interest grid | Admit as document only at C; admit as document only at P, the runner-up grade; make it a build candidate as a caveat-first contested lens at C; hold | Admitted as document only at C |
+| G2 | Stale statements in the `stakeholder-lens-review` dossier | Correct the statements in the same change, add a pointer to the new row, and record a dated backlog item; record the backlog item only | Corrected in the same change |
+
+Both answers matched the recommendation, which the session gave at medium-low confidence. The admission takes the registry from 165 methods to 166. No skill was built or edited.
+
+The corrections for G2 are in `frameworks/stakeholder-lens-review/dossier.md`, under a dated correction note. That dossier no longer names another library as the home of the grid. It dates Mendelow's paper to 1981 and hedges the credit for the four posture labels. One difference between the two entries is stated there and left standing: the older entry says the grid layer "is not the thinking move", and the new entry finds a residual move that no shipped skill makes.
+
+### First-hand checks in the third round
+
+| Source | Checked first-hand by the session |
+|---|---|
+| Ma et al. (2024) | The table values (0.7658, 0.7842, 0.9410, 0.9372), the model, the 30 runs, the scoring method, the axes and the authors' reading, in the HTML full text of version 2 |
+| Ayoola et al. (2024) | The two coefficients (0.3124 with p = 0.183, and -0.2059 with p = 0.5135) and the sample of 79 against a target of 104 |
+| Bryson (2004) | Pages 30, 31, 47, 48 and 49, in a course-hosted scan that the verifier saved |
+| Mendelow (1981) | The OpenAlex record, which gives 1981 and the abstract, and the verifier's saved copy of the AIS eLibrary record, which files the paper under the 1981 conference |
+| Franco-Trigo et al. (2020); Ackermann and Eden (2011) | The abstracts |
+| The repository | The registry rows the verifier compared, and the selection bar in `docs/contributing.md` |
+
+The session also checked the 14 DOIs the dossier cites against OpenAlex on 2026-12-12, and none is marked as retracted.
+
+Three things rest on the verifier's read alone: the wording of Table 1 in Ackermann, Eden and McKiernan (2024), Bryson's reference to the sixth edition of Johnson and Scholes, and a search result that suggests a separate 1991 item by Mendelow. The dossier marks each. Nobody read the full text of Mendelow (1981), because the AIS eLibrary and CORE refused the download. Nobody read *Making Strategy* (1998), any edition of *Exploring Corporate Strategy*, or the full text of Ackermann and Eden (2011).
+
+### How blind the third round was
+
+The engine was blind to the void first verdict. Its transcript shows that, of the wave's files, it opened the brief and the five lead files its prompt allowed. It opened no file of the first run, and neither the backlog nor this record. It did read the `stakeholder-lens-review` dossier, which then named another library as the home of the grid, and it reported that sentence as stale. Its three shell commands were inside its rule: two fetch scripts and the entry validator.
+
+The verifier was not blind. It read the backlog lines and the lines of this record that describe the first run. No finding argues from the void verdict: the verifier cited those files for the selection bar and for the `lateral-source-check` precedent. A later second vetting should name the backlog and the research record as off limits to both agents.
+
+### How the third round's corrections were applied
+
+The dossier and the proposed entry carry 43 text replacements: 30 in the dossier, 12 in the reasoning string and 1 in the attribution. They were drawn from the verifier's findings and from the session's own checks. The verdict and the tier did not change, and the grounds for the verdict did. The verifier report is unedited, so its findings refer to the files as the engine wrote them. It is in [`2026-12-12-wave5-verify/`](2026-12-12-wave5-verify/). The entry passed `node scripts/check-proposed-entry.mjs`.
+
+Admission made four further changes. The maintainer's two picks were recorded in the dossier, and in one sentence of the reasoning string. One read-depth note gained the second record of Mendelow's abstract.
+
+### Cost and scope of the third round
+
+| Stage | Agents | Model | Subagent tokens |
+|---|---|---|---|
+| Vetting run D (stakeholder power-interest grid, second vetting) | 1 engine, 1 verifier | Opus engine, Sonnet verifier | 680,079 |
+
+The session had quoted about 0.5M for this run. No agent failed and no retry was needed. The whole wave used 5,891,647 subagent tokens against the ceiling of 8.5M, across the 27 agents the maintainer approved.
+
+The engine stayed inside the commands its prompt named. The verifier did not. It ran read-only commands beyond the two kinds it was allowed: two inline scripts that printed registry rows and parts of four skill files, several chained commands, and one pipe. It used web search about six times, which its prompt did not list. It wrote five scripts to the session's scratch folder and overwrote the engine's fetch script there. It saved two open PDFs, one image and three text pages for reading. Its scripts sent the client name `doi-check/1.0` and no contact details. It changed no repository file except its own report.
+
+While the verifier ran, the session moved its checkout to a newer commit of the main branch. The only files that differed were the four files of #291, which belong to the eval harness.
 
 ## Fold rows proposed, unvetted
 
@@ -344,6 +420,8 @@ No new family is recommended. Track s1 proposed a "source evaluation" family onl
 - The searches have gaps. A verifier found a randomized null on the one build candidate that the engine and both looks that searched it had missed.
 - The grade for source-reliability grading is conditional on a closed-access paper that nobody read (Irwin and Mandel 2019).
 - The grade of P for analogical comparison of cases is a pick between two defensible grades. Both agents named C as the runner-up.
+- The stakeholder grid's verdict rests on one judgment about risk and not on a finding. Two of the engine's three grounds against a build were withdrawn after verification, and the verifier agreed at medium-low confidence.
+- Nobody read Mendelow's 1981 paper. Its abstract names power and dynamism, a 2024 paper says his grid crossed power and interest, and the conflict is open.
 - Every lead is single-vendor. An external run in ChatGPT or Gemini with the same brief would be a further, independent run.
 - The fold rows are unvetted, and their tiers are floors proposed by researchers who read snippets. Reading the target pages changed two of thirteen fold recommendations, so an unread target is a real gap.
 - Absence claims are weak. "No outcome study found" means two or three researchers with about twenty searches each did not find one.
