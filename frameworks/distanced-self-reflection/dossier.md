@@ -83,7 +83,7 @@ Neither paper carries weight in the tier.
 
 `parallel-perspectives-review` stays the best home, because the pre-pass is optional, scoped in the skill to personal and interpersonal problems, and already built.
 
-**What a fold should add to the target.** The target's Evidence line cites the 2014 paper and Murdoch et al., but not the 2021 diary study, which is the only blind-coded test. The target also does not say that the tested benefit comes from the person whose problem it is doing the restating, so an agent should offer the restatement to the user rather than treat its own third-person summary as the distancing step.
+**What a fold should add to the target.** When this dossier was written, the target's Evidence line cited the 2014 paper and Murdoch et al., but not the 2021 diary study. The stale-statement fixes of 2026-12-12 (#275) corrected that line. It now cites the 2021 study and Kross and Grossmann (2012), and it calls both blind-coded. This paragraph first called the 2021 study the only blind-coded test, which contradicted this dossier's own reading of the 2012 paper. Corrected 2026-12-14. The target still does not say that the tested benefit comes from the person whose problem it is doing the restating, so an agent should offer the restatement to the user rather than treat its own third-person summary as the distancing step.
 
 **A finding for the maintainer, not an edit.** The target's Evidence line grades the pre-pass "M, narrow". If the proposed tier P is admitted, that line will disagree with the fold row. The line also gives Murdoch et al. (2023) as one of the two tested scopes. That source tests reflection on past stressors, with outcomes this run could not verify, so it is not a reasoning study.
 

@@ -17,7 +17,9 @@
 //               the built objects without touching disk.
 // why:          every emitted URL is validated against scripts/route-manifest.txt (the live-
 //               route set), so a renamed or missing page fails the generator at build time
-//               rather than shipping a dead link to an agent that trusts the catalog.
+//               rather than shipping a dead link to an agent that trusts the catalog. The
+//               reverse gap fails too: a Framework Library page that is built but missing
+//               from the manifest would be published with no link at all (url: null).
 // used-by:      scripts/check.mjs (--check); npm run gen:catalog; tests/gen-catalog.test.mjs
 //               (imports catalog / evaluated / llmsTxt)
 //
@@ -28,6 +30,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import registry from '../frameworks/registry.mjs';
+import { missingLibraryRoutes } from './lib/route-parity-lib.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -241,6 +244,20 @@ if (skills.length !== expectedShipped) {
 
 if (deadUrls.length) {
   throw new Error('gen-catalog: these surfaces have no live route (regenerate route-manifest.txt or fix the slug):\n  ' + deadUrls.join('\n  '));
+}
+
+// The reverse gap. gen-site.mjs builds a library/<slug>/ page for every registry row whose dossier
+// is on disk, but liveUrl() links a row only when the manifest lists that page. The manifest is
+// edited by hand and the route-parity check allows new routes, so a page added without its
+// manifest line used to ship with url: null and no link in llms-full.txt, with the gate green.
+const unlistedLibraryPages = missingLibraryRoutes(registry.frameworks, [...manifest], (p) => existsSync(join(ROOT, p)));
+if (unlistedLibraryPages.length) {
+  throw new Error(
+    'gen-catalog: these registry rows have a Framework Library page that scripts/route-manifest.txt does not list, '
+    + 'so evaluated.json would give them url: null and llms-full.txt no link. '
+    + 'Add each line below to scripts/route-manifest.txt (the file is sorted), then run gen-catalog again:\n  '
+    + unlistedLibraryPages.join('\n  '),
+  );
 }
 
 // A registered subagent that annotated nothing would vanish from discovery silently. Today every

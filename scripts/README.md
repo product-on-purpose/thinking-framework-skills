@@ -33,7 +33,7 @@ The portable Node tooling behind this plugin's conformance gate, generators, and
 - `gen-site.mjs` - builds the Astro Starlight site's content collection from `library.json` plus each skill's `SKILL.md` / `evidence/dossier.md` / `references/`.
 - `lib/` - the shared, mostly pure library these check and generator scripts import. See [`lib/README.md`](./lib/README.md).
 - `research-appendix.mjs` - a maintainer tool (not a gate layer): writes the dedup appendix for an external research wave to the gitignored `_local/`.
-- `route-manifest.txt` - the committed route baseline `check-route-parity.mjs` compares a freshly built site against.
+- `route-manifest.txt` - the committed route baseline `check-route-parity.mjs` compares a freshly built site against. It is also the set of live routes `gen-catalog.mjs` links to. A registry row with a dossier on disk needs its `/library/<slug>/index.html` line here, added by hand in the change that adds the dossier, and `gen-catalog.mjs` fails without it.
 - `setup-toolkit.mjs` - the first-run setup step that puts the conformance validators on disk at exactly the commit CI grades against, so `npm run check` works on a fresh clone.
 - `site-base.mjs` - the single exported `BASE` constant naming the site's deployed base path; `astro.config` and the link guards import it rather than redeclaring the literal.
 - `site-redirects.mjs` - the single source for the site's redirect map (clause 14.7): old published URL to its current destination.

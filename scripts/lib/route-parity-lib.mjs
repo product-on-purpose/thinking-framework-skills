@@ -9,7 +9,11 @@
 //               update on every new page would train people to regenerate it reflexively, which
 //               is exactly how a removal slips through. Extracting it means that asymmetry has a
 //               test instead of living only in a script nobody runs against a dirty tree.
-// used-by:      scripts/check-route-parity.mjs; tests/route-parity-lib.test.mjs
+//               A second, narrower rule lives here too: every Framework Library page that is
+//               built must be IN the baseline, because the discovery files link a registry row
+//               only through it (see missingLibraryRoutes).
+// used-by:      scripts/check-route-parity.mjs; scripts/gen-catalog.mjs; scripts/gen-site.mjs;
+//               tests/route-parity-lib.test.mjs
 // =============================================================================
 
 /**
@@ -55,4 +59,42 @@ export function compareRoutes(baseline, current) {
  */
 export function isEmptyBuild(current) {
   return (current || []).length === 0;
+}
+
+/** The route of a registry row's Framework Library page, as the baseline spells it. */
+export function libraryRoute(slug) {
+  return `/library/${slug}/index.html`;
+}
+
+/**
+ * Does this registry row get a Framework Library page?
+ *
+ * This is the one test gen-site.mjs applies before it emits library/<slug>/: a dossier path that is
+ * set, is not the placeholder 'pending', and names a file that exists. gen-site.mjs and the guard
+ * below both call it, so the page rule and the link rule cannot drift apart. `exists` is injected
+ * (repo-relative path in, boolean out) to keep this lib free of filesystem access.
+ */
+export function hasLibraryPage(entry, exists) {
+  const p = entry && entry.dossierPath;
+  return Boolean(p) && p !== 'pending' && Boolean(exists(p));
+}
+
+/**
+ * Library pages that are built but that the baseline does not list.
+ *
+ * The parity check above lets a new route through on purpose. The discovery files are stricter:
+ * gen-catalog.mjs links a registry row only when the baseline lists its page. A dossier page that
+ * is added without its baseline line is therefore published with `url: null` in evaluated.json and
+ * no link in llms-full.txt, and nothing else notices. Twelve pages sat in that state until
+ * 2026-12-14. This check is one-directional: a baseline route with no registry row (a redirect
+ * such as /library/cynefin/) is not its business.
+ *
+ * @returns {string[]} the missing baseline lines, in registry order.
+ */
+export function missingLibraryRoutes(frameworks, baseline, exists) {
+  const listed = new Set(baseline || []);
+  return (frameworks || [])
+    .filter((e) => hasLibraryPage(e, exists))
+    .map((e) => libraryRoute(e.slug))
+    .filter((r) => !listed.has(r));
 }

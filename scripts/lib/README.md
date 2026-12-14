@@ -29,7 +29,7 @@ The shared library the check and generator scripts in [`../`](../README.md) impo
 - `registry-entry-lib.mjs` - the shared schema validator for a single framework registry entry against `frameworks/registry.schema.json`.
 - `relay-lib.mjs` - the pure transform from a `_workflows/<name>.md` recipe to the relay on its site page: parses the numbered handoff lines and the composite-artifact line, and renders one static HTML block.
 - `research-appendix-lib.mjs` - the pure renderer behind `research-appendix.mjs`: lists every registry method, grouped by family, with its aliases and disposition.
-- `route-parity-lib.mjs` - the comparison between a committed route baseline (`route-manifest.txt`) and a freshly built site: what was removed (a failure) and what was added (allowed).
+- `route-parity-lib.mjs` - the comparison between a committed route baseline (`route-manifest.txt`) and a freshly built site: what was removed (a failure) and what was added (allowed). It also holds the test for whether a registry row gets a Framework Library page (`hasLibraryPage`, shared by `gen-site.mjs` and `gen-catalog.mjs`), and the rule that every such page is listed in the baseline (`missingLibraryRoutes`).
 - `selection-lib.mjs` - the pure rules behind the skill-selection behavioral eval: builds the installed roster an agent actually sees and resolves a case against it.
 - `skill-files-lib.mjs` - checks that every skill directory has `references/TEMPLATE.md`, `references/EXAMPLE.md` and `evidence/dossier.md`, with `think-research-framework` exempt.
 - `tier-claim-lib.mjs` - keeps the published conformance tier, medal, and declared Standard version honest against `library.json` everywhere they are asserted in prose.

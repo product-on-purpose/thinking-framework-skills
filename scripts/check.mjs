@@ -41,7 +41,8 @@
 //   8. the example-coverage ratchet (scripts/check-example-coverage.mjs): every shipped skill
 //      has a worked example (a Showcase appearance or a sample) or is grandfathered in
 //      scripts/example-coverage-baseline.txt, so a new skill cannot ship without an example.
-//   9. the catalog + llms.txt drift check (scripts/gen-catalog.mjs --check): the generated
+//   9. the catalog + llms.txt drift check (scripts/gen-catalog.mjs --check; it also fails when a
+//      built Framework Library page has no line in scripts/route-manifest.txt): the generated
 //      site/public/{catalog.json,evaluated.json,llms.txt} stay in sync with the registry,
 //      the skills, and the recipes, so the machine-readable catalog cannot silently go stale, and
 //  10. the contested-lens caveat-first contract check (scripts/check-contested.mjs, v0.11.0):

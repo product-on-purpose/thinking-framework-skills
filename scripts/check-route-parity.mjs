@@ -18,7 +18,13 @@
 // *.html under site/dist/) against a committed baseline (scripts/route-manifest.txt). FAILS if any
 // baseline route is missing from the current build: a removed or renamed URL is a "Site not found"
 // for any existing external link or bookmark. ADDED routes are allowed (new pages are expected),
-// so the baseline only needs updating when a route is intentionally removed.
+// so THIS check needs the baseline updated only when a route is intentionally removed.
+//
+// One kind of new page does need its baseline line at once: a Framework Library dossier page.
+// gen-catalog.mjs links a registry row only through the baseline, and it fails when a built
+// library/<slug>/ page is not listed (missingLibraryRoutes in lib/route-parity-lib.mjs). Add the
+// line by hand in the change that adds the dossier; the page is built in the same change, so
+// this check still passes.
 //
 // When you intentionally remove a route: add a redirect for it (Astro renders the redirect source
 // as a page, so the route stays present and this check still passes), OR update
