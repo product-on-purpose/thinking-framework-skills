@@ -14,7 +14,7 @@
 // why:          the research subagent proposes entries but never writes frameworks/registry.mjs
 //               itself (a human pastes it in); this lets the subagent catch a malformed
 //               proposal itself, before it is ever shown to the human who has to review it.
-// used-by:      agents/think-research-framework.md (the research subagent's one allowed bash
+// used-by:      agents/think-research-framework.md (the research subagent's one standing bash
 //               command, run against a scratch JSON file)
 //
 // Usage:

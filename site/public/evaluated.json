@@ -419,7 +419,7 @@
       "fold_into": "morphological-analysis",
       "preliminary": false,
       "mechanism": "rate how each possible development raises or lowers the likelihood of each other one, then read which combinations hang together",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/cross-impact-analysis/"
     },
     {
       "slug": "decision-brief-pr-faq",
@@ -527,7 +527,7 @@
       "fold_into": "parallel-perspectives-review",
       "preliminary": false,
       "mechanism": "reason about a problem that involves you as an outside observer would, describing your own situation in the third person",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/distanced-self-reflection/"
     },
     {
       "slug": "dot-voting",
@@ -575,7 +575,7 @@
       "fold_into": "evidence-vs-inference-sort",
       "preliminary": false,
       "mechanism": "restate each 'X is Y' conclusion without any form of the verb to be, so that it says who observed what",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/e-prime-translation/"
     },
     {
       "slug": "ecocycle-planning",
@@ -815,7 +815,7 @@
       "fold_into": null,
       "preliminary": false,
       "mechanism": "map an improvement goal, the behaviors that work against it, the hidden commitments those behaviors serve and the big assumption behind them, then design a small, safe test of that assumption",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/hidden-competing-commitments-map/"
     },
     {
       "slug": "how-might-we",
@@ -1091,7 +1091,7 @@
       "fold_into": "belief-update-routine",
       "preliminary": false,
       "mechanism": "record a judgment from the task-relevant evidence before any biasing context is revealed, then reveal the context in a fixed order and allow a change only for a named reason",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/linear-sequential-unmasking/"
     },
     {
       "slug": "lookahead-search-with-backtracking",
@@ -1103,7 +1103,7 @@
       "fold_into": null,
       "preliminary": false,
       "mechanism": "explore several partial lines of reasoning, score each one, and back up from dead ends instead of committing to the first chain",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/lookahead-search-with-backtracking/"
     },
     {
       "slug": "lotus-blossom",
@@ -1175,7 +1175,7 @@
       "fold_into": "ethical-matrix",
       "preliminary": false,
       "mechanism": "add moral-foundations columns to a values analysis, so that each party's moral concerns are named rather than assumed",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/moral-foundations-deliberation/"
     },
     {
       "slug": "morphological-analysis",
@@ -1223,7 +1223,7 @@
       "fold_into": "qualitative-comparative-analysis",
       "preliminary": false,
       "mechanism": "test whether a condition is necessary for an outcome, and at what level, by looking for an empty ceiling zone in the data",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/necessary-condition-analysis/"
     },
     {
       "slug": "note-and-vote",
@@ -1583,7 +1583,7 @@
       "fold_into": "scenario-planning",
       "preliminary": false,
       "mechanism": "start from a candidate strategy, search the space of futures for the conditions under which it fails, then adapt the strategy to those conditions",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/robust-decision-making/"
     },
     {
       "slug": "role-storming",
@@ -1811,7 +1811,7 @@
       "fold_into": "red-team-light",
       "preliminary": false,
       "mechanism": "have the whole team that produced an analysis take a critic's role toward it, work through a fixed set of questions about its uncertainty, assumptions, evidence and gaps, then reassess its confidence before it is finalized",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/structured-self-critique/"
     },
     {
       "slug": "swot",
@@ -1847,7 +1847,7 @@
       "fold_into": "reference-class-forecasting",
       "preliminary": false,
       "mechanism": "before forecasting how an outcome will feel, read accounts from people who experienced it, chosen to target the specific forecasting error rather than to be representative",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/targeted-experience-narratives/"
     },
     {
       "slug": "tetralemma",
@@ -1859,7 +1859,7 @@
       "fold_into": "contradiction-tension-mapping",
       "preliminary": false,
       "mechanism": "before treating a choice as either-or, place it among four positions (this, that, both, neither) and ask whether none of the framings fits",
-      "url": null
+      "url": "https://thinking-framework-skills.productonpurpose.com/library/tetralemma/"
     },
     {
       "slug": "theory-of-constraints",

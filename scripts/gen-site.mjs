@@ -30,6 +30,7 @@ import { conservativeTier } from './lib/tier-lib.mjs';
 import { parseRelay, renderRelay } from './lib/relay-lib.mjs';
 import { foldPanels } from './lib/fold-lineage-lib.mjs';
 import { buildLabel, renderLabel, useWhenParts } from './lib/method-label-lib.mjs';
+import { hasLibraryPage } from './lib/route-parity-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = join(ROOT, 'site', 'src', 'content', 'docs');
@@ -810,6 +811,8 @@ writeFileSync(join(GENERATED, 'site-meta.json'), JSON.stringify({
 // --- SP4: Framework Library (per-method dossiers + index, registry-driven) ----
 // A library/<slug>/ page is emitted ONLY for an entry whose dossier source exists
 // (dossierPath set + on disk). pending/absent entries appear in the index as plain text.
+// The test is hasLibraryPage (route-parity-lib.mjs), shared with gen-catalog.mjs, which fails
+// when a page emitted here has no line in scripts/route-manifest.txt.
 // The status block is generated from the registry and spliced between the dossier's
 // STATUS:GENERATED markers, so the committed dossier source never carries a status line.
 const libFamName = new Map(registry.families.map((f) => [f.slug, f.name]));
@@ -836,7 +839,7 @@ function spliceStatus(body, block) {
 }
 const libAuthored = new Set();
 for (const e of registry.frameworks) {
-  if (!e.dossierPath || e.dossierPath === 'pending' || !existsSync(join(ROOT, e.dossierPath))) continue;
+  if (!hasLibraryPage(e, (p) => existsSync(join(ROOT, p)))) continue;
   const raw = readFileSync(join(ROOT, e.dossierPath), 'utf8');
   // Fail loudly on a malformed dossier (e.g. leaked authoring preamble) rather than rendering
   // garbage to a public page: bodyOf only strips frontmatter when the file STARTS with ---.
