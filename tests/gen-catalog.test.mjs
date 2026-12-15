@@ -1,10 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import registry from "../frameworks/registry.mjs";
 import { catalog, evaluated, llmsTxt } from "../scripts/gen-catalog.mjs";
+import { hasLibraryPage } from "../scripts/lib/route-parity-lib.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const lib = JSON.parse(readFileSync(path.join(ROOT, "library.json"), "utf8"));
@@ -101,6 +102,25 @@ test("evaluated.json shipped methods link to their live skill page (no null urls
   assert.ok(p.url && p.url.endsWith("/frameworks/think-premortem/"), `premortem url: ${p.url}`);
   const nullShipped = evaluated.methods.filter((m) => m.status === "shipped" && !m.url);
   assert.equal(nullShipped.length, 0, `every shipped method must have a live url; null: ${nullShipped.map((m) => m.slug).join(", ")}`);
+});
+
+test("evaluated.json methods that ship as a recipe link to their recipe page (no null urls)", () => {
+  const k = evaluated.methods.find((m) => m.slug === "kepner-tregoe");
+  assert.ok(k && k.status === "recipe", "kepner-tregoe ships as a recipe");
+  assert.ok(k.url && k.url.endsWith("/recipes/kepner-tregoe/"), `kepner-tregoe url: ${k.url}`);
+  const nullRecipes = evaluated.methods.filter((m) => m.status === "recipe" && !m.url);
+  assert.equal(nullRecipes.length, 0, `every method that ships as a recipe has a live recipe page; null: ${nullRecipes.map((m) => m.slug).join(", ")}`);
+});
+
+test("a null url means the method has no page of any kind", () => {
+  // Shipped methods have a skill page, recipes a recipe page, and every row with a dossier on
+  // disk a Framework Library page. What is left is a row with nothing to link to.
+  const bySlug = new Map(registry.frameworks.map((e) => [e.slug, e]));
+  const onDisk = (p) => existsSync(path.join(ROOT, p));
+  const wrong = evaluated.methods
+    .filter((m) => !m.url)
+    .filter((m) => m.status === "shipped" || m.status === "recipe" || hasLibraryPage(bySlug.get(m.slug), onDisk));
+  assert.deepEqual(wrong.map((m) => m.slug), [], "these methods have a live page and no link");
 });
 
 test("llms.txt has the convention shape and links the data files", () => {
