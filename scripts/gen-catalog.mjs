@@ -290,15 +290,18 @@ const methods = registry.frameworks.map((e) => ({
   // true while a research-wave admission waits for the research engine to vet it
   preliminary: e.preliminary === true,
   mechanism: e.oneLine,
-  // shipped methods link to their live skill page; everything else to its Framework Library
-  // dossier (or null if neither route exists).
+  // shipped methods link to their live skill page, and methods that ship as a recipe to their
+  // recipe page (the same choice the evidence atlas makes in gen-site.mjs). Everything else
+  // links to its Framework Library dossier, or carries null when it has no page of any kind.
   url: e.status === 'shipped'
     ? (liveUrl(`/frameworks/think-${e.slug}/`) || liveUrl(`/library/${e.slug}/`))
-    : liveUrl(`/library/${e.slug}/`),
+    : e.status === 'recipe'
+      ? (liveUrl(`/recipes/${e.slug}/`) || liveUrl(`/library/${e.slug}/`))
+      : liveUrl(`/library/${e.slug}/`),
 })).sort((a, b) => a.slug.localeCompare(b.slug));
 const shipped = methods.filter((m) => m.status === 'shipped').length;
 export const evaluated = {
-  $note: NOTE + ' Each method url is the absolute URL of its live page (the shipped skill page, or the Framework Library dossier), or null if neither exists.',
+  $note: NOTE + ' Each method url is the absolute URL of its live page (the shipped skill page, the recipe page of a method that ships as a recipe, or the Framework Library dossier), or null if the method has no page.',
   generated_from: 'frameworks/registry.mjs',
   counts: { total: methods.length, shipped, not_shipped: methods.length - shipped },
   families: registry.families,
