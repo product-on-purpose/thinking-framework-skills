@@ -68,7 +68,7 @@ Situation, the metric, what he already tried, the constraints, and the dynamic h
 - **Honest scope:** a structured argument about why the queue behaves this way from the loop structure, not a forecast of time-to-merge values or dates. Another engineer might sign or include loops differently (CLD reliability is a known limit); the value here is the explicit, inspectable structure that shows the fix and the failure share the same variable - Reviewers assigned.
 
 ```mermaid
-flowchart LR
+flowchart TB
   Queue[Open PRs in queue]
   Reviewers[Reviewers assigned]
   Completion[Review completion rate]

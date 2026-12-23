@@ -21,7 +21,7 @@ The flagship is [stress test decision](../../recipes/stress-test-decision/), whi
 Each handoff passes forward only the compressed artifact - named, so you know what crosses the boundary:
 
 ```mermaid
-flowchart LR
+flowchart TB
   A["decision-option-review"] -->|"recommended option"| B["what-would-have-to-be-true"]
   B -->|"killer conditions"| C["premortem"]
   C -->|"risk register"| D["reference-class-forecasting"]
