@@ -57,6 +57,11 @@ export default defineConfig({
       theme: 'default',
       autoTheme: true,
       mermaidConfig: {
+        // Draw each chart at its own size, so its text is not shrunk to fit a narrow page.
+        // custom.css decides when a wide chart may shrink and when it scrolls (finding F13).
+        flowchart: { useMaxWidth: false },
+        // Mermaid's defaults (150 and 50) make a five-party chart 1,156 px wide.
+        sequence: { useMaxWidth: false, width: 110, actorMargin: 20 },
         themeVariables: {
           lineColor: '#5C7CFA',
           fontFamily:

@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import registry from '../frameworks/registry.mjs';
 import { BASE } from './site-base.mjs';
-import { extractReleaseTimeline, transformChangelog } from './lib/changelog-lib.mjs';
+import { extractReleaseList, transformChangelog } from './lib/changelog-lib.mjs';
 import { conservativeTier } from './lib/tier-lib.mjs';
 import { parseRelay, renderRelay } from './lib/relay-lib.mjs';
 import { foldPanels } from './lib/fold-lineage-lib.mjs';
@@ -261,7 +261,7 @@ editUrl: false
 ${BANNER('from RELEASE-NOTES.md')}
 ${src('RELEASE-NOTES.md')}## Release history
 
-${extractReleaseTimeline(rn)}
+${extractReleaseList(rn)}
 
 ${transformChangelog(rn, { selfLinks, repoBlobBase: blob })}`, 'utf8');
   writeFileSync(join(OUT.changelog, 'full.md'),

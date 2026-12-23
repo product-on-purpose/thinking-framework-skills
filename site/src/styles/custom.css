@@ -48,6 +48,20 @@
    its color, so it needs no "!important". */
 :root[data-theme='dark'] .mermaid .edgeLabel p { color: #e6e6e6; }
 
+/* A wide diagram scrolls sideways on a small screen instead of shrinking until its text cannot be
+   read (finding F13, 2026-12-22). astro.config.mjs turns off Mermaid's own shrink-to-fit, and
+   astro-mermaid already gives the box "overflow: auto". The auto margins center a chart that fits,
+   and they fall to zero on one that does not, so its left edge stays reachable. From 80rem a
+   chart may shrink to fit the page, as before: the widest flowchart then keeps its text at 11 px or
+   more. A lower breakpoint does not work, because Starlight's right-hand column appears at 72rem and
+   narrows the page to 504 px. The selectors carry one class more than astro-mermaid's, whose styles
+   load after this file. */
+.sl-markdown-content pre.mermaid { justify-content: flex-start; }
+.sl-markdown-content pre.mermaid svg { flex: none; margin-inline: auto; max-width: none; }
+@media (min-width: 80rem) {
+  .sl-markdown-content pre.mermaid svg { max-width: 100%; }
+}
+
 /* Evidence-tier badge (used in generated method labels and indexes).
    Wrap a tier letter in <span class="tier tier-S">S</span>. */
 .tier {
