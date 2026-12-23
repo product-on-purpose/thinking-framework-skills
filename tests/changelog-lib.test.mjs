@@ -1,7 +1,7 @@
 // tests/changelog-lib.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rewriteLinks, extractReleaseTimeline, transformChangelog } from '../scripts/lib/changelog-lib.mjs';
+import { rewriteLinks, extractReleaseList, transformChangelog } from '../scripts/lib/changelog-lib.mjs';
 
 const OPTS = {
   selfLinks: { whatsNew: '/changelog/whats-new/', full: '/changelog/full/' },
@@ -42,29 +42,38 @@ test('rewrites a repo-relative reference definition but preserves external ones'
   assert.equal(rewriteLinks('[0.11.0]: https://github.com/x/compare/a...b', OPTS), '[0.11.0]: https://github.com/x/compare/a...b');
 });
 
-test('extractReleaseTimeline builds a mermaid timeline from versions + themes', () => {
+test('extractReleaseList links each release to its heading and gives its theme whole', () => {
   const md = ['# Release notes', '', '## v0.11.0', '', '**Contested lenses: shipped honestly.** body', '', '## v0.10.0', '', '**Learn by example.** body'].join('\n');
-  const out = extractReleaseTimeline(md);
-  assert.match(out, /^```mermaid\ntimeline\n {4}title Release history\n/);
-  assert.match(out, /v0\.11\.0 : Contested lenses - shipped honestly\./);
-  assert.match(out, /v0\.10\.0 : Learn by example\./);
-  assert.ok(out.trim().endsWith('```'));
+  assert.equal(extractReleaseList(md), [
+    '- [v0.11.0](#v0110): Contested lenses: shipped honestly.',
+    '- [v0.10.0](#v0100): Learn by example.',
+  ].join('\n'));
 });
 
-test('extractReleaseTimeline accepts the bracket heading form', () => {
+test('extractReleaseList draws no diagram, so its text cannot shrink as releases are added', () => {
+  const md = Array.from({ length: 60 }, (_, i) => `## v1.${i}.0\n\n**Theme ${i}.** body\n`).join('\n');
+  const out = extractReleaseList(md);
+  assert.equal(out.split('\n').length, 60);
+  assert.ok(!out.includes('```'), 'no fenced block');
+});
+
+test('extractReleaseList accepts the bracket heading form and uses its own anchor', () => {
   const md = '## [0.11.0]\n\n**Contested lenses.** body';
-  assert.match(extractReleaseTimeline(md), /v0\.11\.0 : Contested lenses\./);
+  assert.equal(extractReleaseList(md), '- [v0.11.0](#0110): Contested lenses.');
 });
 
-test('extractReleaseTimeline returns empty string when no versions parse', () => {
-  assert.equal(extractReleaseTimeline('# Release notes\n\nnothing here'), '');
+test('extractReleaseList returns empty string when no versions parse', () => {
+  assert.equal(extractReleaseList('# Release notes\n\nnothing here'), '');
 });
 
-test('extractReleaseTimeline truncates a long theme without a trailing space or mid-word cut', () => {
-  const md = '## v9.9.9\n\n**one two three four five six seven eight nine ten eleven twelve thirteen.** body';
-  const label = extractReleaseTimeline(md).split('\n').find((l) => l.includes('v9.9.9')).split(' : ')[1];
-  assert.ok(label.length <= 60, 'label within 60 chars');
-  assert.equal(label, label.trimEnd(), 'no trailing space');
+test('extractReleaseList does not cut a long theme', () => {
+  const theme = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen.';
+  assert.equal(extractReleaseList(`## v9.9.9\n\n**${theme}** body`), `- [v9.9.9](#v999): ${theme}`);
+});
+
+test('extractReleaseList lists a release that has no theme line, and never borrows the next one', () => {
+  const md = '## v0.2.0\n\nplain text\n\n## v0.1.0\n\n**First.** body';
+  assert.equal(extractReleaseList(md), '- [v0.2.0](#v020)\n- [v0.1.0](#v010): First.');
 });
 
 test('transformChangelog strips the leading H1 and rewrites links', () => {
@@ -73,10 +82,10 @@ test('transformChangelog strips the leading H1 and rewrites links', () => {
   assert.match(out, /blob\/main\/docs\/x\.md/);
 });
 
-// Negative test (changelog-lib hardening): malformed open bracket heading does NOT produce a timeline row
-test('extractReleaseTimeline does not match a malformed open-bracket heading (no close bracket)', () => {
+// Negative test (changelog-lib hardening): malformed open bracket heading does NOT produce a list row
+test('extractReleaseList does not match a malformed open-bracket heading (no close bracket)', () => {
   const md = '## [0.11.0\n\n**Theme.** body';
-  assert.equal(extractReleaseTimeline(md), '');
+  assert.equal(extractReleaseList(md), '');
 });
 
 // Negative test (changelog-lib hardening): 4-space-indented reference definition is NOT rewritten (CommonMark code indent)
