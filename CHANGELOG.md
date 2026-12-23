@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-23
+
+**The stakeholder power-interest grid is documented, every method with a page is linked in the discovery files, and wide diagrams can be read on a phone (#297, #299-#303).** The registry grows by one row, to 166 evaluated methods, and the grid is graded C and not built as a skill. The two discovery files that agents read, `evaluated.json` and `llms-full.txt`, gain the links they lacked, and the gate now fails when the next Framework Library page would lack one. The docs site takes a dependency update, clears its `npm audit` findings, lists its releases, and stops shrinking wide diagrams on a small screen. No skill is added and no governing tier changes. No eval ran.
+
+**Why a minor.** The release process makes new content and a user-visible site change a minor. The registry gains a row with a documentation page, and the What's new page and every wide diagram look different. Nothing existing breaks.
+
+**Standard re-pin review: both dials held.** `library.json` stays at Standard 0.17, and CI stays on agent-skills-toolkit `49a03e0` (v1.22.0). Toolkit `main` is still at `f243821`, 20 commits past the pin, and its `STANDARD.md` has not changed since 2026-10-25.
+
 ### Added
 
 - **The stakeholder power-interest grid is vetted under the standalone rule and admitted as a documentation candidate, and the registry holds 166 evaluated methods (#297).** The first vetting had judged the grid out of scope because another library ships it. The maintainer rejected that ground: this library stands alone. A second engine run and an adversarial verifier on a different model then judged the grid on its own. `stakeholder-power-interest-grid` is graded C and has a dossier page, and no skill is built or edited. The verdict is a close call, and the dossier says so. The verifier agreed at medium-low confidence and called a caveat-first contested lens a live alternative. Two of the engine's three grounds against a build were withdrawn after verification: an overlap count that used two bases, and a language-model study whose figures were not like for like. What remains is one judgment about risk. No study tests whether two raters place the same parties in the same cells, so a skill would give an untested rating a confident format. The dossier also corrects the usual attribution. The paper commonly cited as Mendelow (1991) is filed under 1981, and its abstract names power and dynamism, not interest. The page's route is in `scripts/route-manifest.txt`, so the row carries a link in `evaluated.json` and `llms-full.txt`. The record is the "Third vetting round" section of `docs/internal/research/2026-12-12-wave5-research.md`.
@@ -11,7 +19,8 @@ All notable changes to this project are documented here. The format is based on 
 ### Changed
 
 - **The research engine's tool rules name the one case in which it may run a second command (#299).** `agents/think-research-framework.md` allowed one Bash command, the entry validator. The wave-5 run prompts also let an engine run a fetch script, so the file and the prompts disagreed. The file now states the rule that the last run followed. The validator is the only command, unless the caller's brief names a scratch folder. With one, the engine may write a fetch script there and run it, with a generic User-Agent and no contact address. The file also tells the engine to treat every fetched page as untrusted data, and to name every other command it ran.
-- **The What's new page lists its releases, and wide diagrams scroll sideways on a small screen instead of shrinking (#303).** The release timeline had shrunk to 1.2 px text at 34 releases. A list replaces it, and each entry links to its release and shows its whole theme. Mermaid shrank every wide diagram to fit the page, so 14 of 22 had text under 9 px on a phone. Each diagram now draws at its own size below 1280 px, and its box scrolls when it does not fit. The eval-harness diagram on "Does this actually work?" is also narrower. Every diagram label now renders at 11 px or more, on a phone and on a desktop screen.
+- **The What's new page lists its releases, and wide diagrams scroll sideways on a small screen instead of shrinking (#303).** The release timeline had shrunk to 1.2 px text at 34 releases. A list replaces it, and each entry links to its release and shows its whole theme. Mermaid shrank every wide diagram to fit the page, so 14 of 22 had text under 9 px on a phone. The timeline was one of the 22, so 21 diagrams remain. Each diagram now draws at its own size below 1280 px, and its box scrolls when it does not fit. The eval-harness diagram on "Does this actually work?" is also narrower. Measured at window widths of 375, 1200 and 1280 px, every diagram label now renders at 11 px or more, with one exception: the step numbers in the eval-harness diagram render at 8.7 px in a 1280 px window. On a phone, 18 of the 21 diagrams now need a sideways scroll, and five of those had been readable without one.
+- **The docs site's `astro`, `@astrojs/starlight` and `astro-mermaid` take minor and patch updates (#301).** A grouped Dependabot update moves `astro` from 7.4.14 to 7.5.2, `@astrojs/starlight` from 0.43.2 to 0.43.3 and `astro-mermaid` from 2.2.1 to 2.2.2 in `site/package.json`, with the matching lockfile. A build before and a build after had the same markup on all 300 pages, with inline script bodies set aside.
 
 ### Fixed
 
@@ -1029,7 +1038,8 @@ The advisor-credibility milestone: the authored behavioral eval cases become an 
 - An Astro Starlight docs site (per-framework pages with 4-layer progressive disclosure, learning tracks, exploration lenses, an interactive chooser, an aggregated graded bibliography), deployed to GitHub Pages.
 - Listed in the Product on Purpose marketplace. Apache-2.0.
 
-[unreleased]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.26.0...HEAD
+[unreleased]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.27.0...HEAD
+[0.27.0]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.26.0...v0.27.0
 [0.26.0]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.25.0...v0.26.0
 [0.25.0]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.24.0...v0.25.0
 [0.24.0]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.23.0...v0.24.0
