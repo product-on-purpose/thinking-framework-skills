@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Added
+
+- **A test keeps the library self-contained.** `tests/standalone-library.test.mjs` fails if a skill, library page, worked example, recipe, published data file or engine file names pm-skills. Past release notes, dated records and the README author line may still name it.
+
+### Changed
+
+- **The trust page says that the catalog changed after the 2026-12-07 run.** The entries for five skills changed some of their "when not to use", anti-trigger or overlap lines in v0.26.0 and v0.27.1. No skill's description changed, and no eval ran.
+
 ## [0.27.1] - 2026-12-24
 
 **The library is self-contained: no skill, library page, worked example or engine instruction sends a user to another library (#305-#309).** Three framework skills and nine Showcase examples handed part of the work to pm-skills, a separate library that a user may not have. Each now finishes inside this library, or says plainly that a job is outside it. Nine evaluated methods had used pm-skills as a reason for not shipping. Each verdict was checked again without that reason, and all nine hold. No skill is added, no grade changes, and the registry stays at 166 evaluated methods. No eval ran.
