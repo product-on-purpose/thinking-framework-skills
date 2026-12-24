@@ -51,7 +51,7 @@ Three companies take one feature each from a raw idea to a launch decision. Foll
 
 - [Reframe the build request](./storevine-restate-campaigns/) - the request becomes a problem statement.
 - [Build vs buy vs partner](./storevine-build-vs-buy/) - three options, weighted, and a decision to record.
-- [Red-team the launch](./storevine-red-team-launch/) - the strongest objections become the plan's risks.
+- [Red-team the launch](./storevine-red-team-launch/) - the planning group overrules the matrix, and Dana tests that choice.
 
 ### Brainshelf - a morning digest (casual prompts)
 

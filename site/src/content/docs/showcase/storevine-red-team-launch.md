@@ -11,7 +11,7 @@ This is a complete run, prompt to artifact. Framework: [Red Team Light](../../fr
 
 ## The situation
 
-The option is chosen. Storevine restated the problem (owned reach, not an email tool), then ran a weighted option matrix that picked a native build over an ESP integration or a partner. Now Dana has to ask her Q3 planning group for a full quarter of the Growth pod - herself, three engineers, and a designer - on Campaigns. The room agrees. That easy agreement is exactly what makes her want to hear the strongest case against it before the commitment is signed, not after. So she points the red team at her own decision.
+Storevine restated the problem (owned reach, not an email tool), then ran a weighted option matrix. The matrix recommended an ESP integration this quarter and held the native build back until there is a deliverability hire. The Q3 planning group chose differently. It wants the long-run margin and the data control that the native build scores best on, and it wants them now. The decision would take a full quarter of the Growth pod: Dana, three engineers, and a designer. The room agrees easily, although the matrix did not. That gap is exactly what makes Dana want to hear the strongest case against a native build before the commitment is signed, not after. So she points the red team at the group's decision.
 
 ## The prompt
 
@@ -55,7 +55,7 @@ It named the **decision** ("build Campaigns natively this quarter"), named the f
 
 ## What the team carries forward
 
-The ranked objections become the risks section of the plan that Sam's pod writes before the build starts. The plan carries the commitment: a native Campaigns build and one quarter of the Growth pod. It carries the constraints that survived the critique: infra must scope deliverability, a post-launch operating owner must be named, and a compliance gate is a launch floor, not a follow-up. It also carries the two decisive risks with their cheap tests, the deliverability scope and the exporter-churn cohort read. The pod starts with a risk list that already says which objections are fatal and which are survivable.
+The ranked objections become the risks section of the plan that Sam's pod writes before the build starts. The plan states the proposed commitment: a native Campaigns build and one quarter of the Growth pod. It carries the constraints that survived the critique: infra must scope deliverability, a post-launch operating owner must be named, and a compliance gate is a launch floor, not a follow-up. It also carries the two decisive risks with their cheap tests, the deliverability scope and the exporter-churn cohort read. If infra cannot scope deliverability inside the quarter, the matrix's pick, the ESP integration, is still on the table. The pod starts with a risk list that already says which objections are fatal and which are survivable.
 
 ## Next in the thread
 
