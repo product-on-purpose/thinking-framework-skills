@@ -40,4 +40,4 @@ No em-dashes (U+2014) or en-dashes (U+2013) anywhere. Use " - " (space hyphen sp
 
 ## When adding a new skill
 
-If a new skill ships, it should ship at least one Showcase appearance or a sample so the example layer does not fall behind the catalog (the drift that produced the stale "31 frameworks" getting-started bug). Track-B (the pm-skills company threads) is the next wave; see the aggregated content plan in `_local/content-plan/`.
+If a new skill ships, it should ship at least one Showcase appearance or a sample so the example layer does not fall behind the catalog (the drift that produced the stale "31 frameworks" getting-started bug). The Track B company threads have shipped. Every example ends inside this library, with what the team carries into its own plan.

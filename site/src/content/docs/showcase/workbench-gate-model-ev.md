@@ -95,9 +95,9 @@ Choice nodes are squares (Priyanka's pod controls them); chance nodes are circle
 
 It named the **decision** (which gate model), listed the **three real options**, and pointed at the **one genuine uncertainty** - whether governance demand lands high or low - that should drive the chance nodes. That was enough for the framework to do its job: lay out the tree, force the disputed segment question into a single named probability, roll the arithmetic back to an EV per option, and run the what-flips-it step. The room's argument ("the regulated segment matters more" vs "most customers want speed") became a disagreement about p(high) = 0.45 and a 350 engine premium, both of which can be pressure-tested. Priyanka did not have to know decision theory; she had to know her options and her uncertainty.
 
-## The handoff to pm-skills
+## What the team carries forward
 
-The chosen model (configurable per-workspace), its EV rationale, and the two flip thresholds cross the boundary into pm-skills' `develop-adr`. The decision layer hands the delivery layer a real architecture decision record input: the option selected, the alternatives considered and why they lost (Strict's -200 low-demand tail, Lightweight's left-on-the-table regulated upside), the load-bearing assumption (p(high) = 0.45) that the ADR should record as a revisit trigger, and the constraint that the configurable engine must stay correct under least-privilege rules below a ~495 cost ceiling or the calculus flips. The reasoning is the why; the ADR makes it the durable record.
+Priyanka records the chosen model (configurable per-workspace) with its EV rationale and the two flip thresholds. The record names the alternatives and why they lost: Strict's -200 low-demand tail, and Lightweight's left-on-the-table regulated upside. It lists the load-bearing assumption, p(high) = 0.45, as a revisit trigger. It also states the constraint that the configurable engine must stay correct under least-privilege rules below a ~495 cost ceiling, or the calculus flips. [`think-decision-journal`](../../frameworks/think-decision-journal/) keeps that forecast where it can be scored later.
 
 ## Next in the thread
 

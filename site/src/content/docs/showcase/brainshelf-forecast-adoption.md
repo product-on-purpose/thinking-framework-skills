@@ -57,9 +57,9 @@ That is the whole prompt. Casual, first person, the decision and the thing he re
 
 It named the **decision** (set a goal for Resurface), the **quantity** (what share of 22K open a daily digest), and - critically - the **constraint** ("i don't want to make up a number"). That last clause is what the framework is built for: it forced the outside view instead of an inside-view guess. With no internal data to anchor on, the method did the honest thing - reached for a published reference class, flagged the base rates as external proxies rather than Brainshelf's own, and returned a defensible range with its ceiling and uncertainty named. Theo did not have to supply a methodology or a spreadsheet; he had to supply the one thing he had, which was a refusal to fabricate.
 
-## The handoff to pm-skills
+## What the team carries forward
 
-The realistic range crosses into pm-skills' `foundation-okr-writer`. What hands off is a target grounded in a base rate rather than optimism: the key result becomes "10% of monthly actives open Resurface weekly by day 60" anchored on the 5% to 12% class, with the 8% notification ceiling carried over as a known constraint and the mute / opt-out and D30 retention guardrails carried over as the risks the target must not trade away. The decision layer says how ambitious is honest; the delivery layer writes the objective and key results around that, so the OKR is set against evidence instead of hope.
+Theo sets the target from the base rate, not from optimism. The key result becomes "10% of monthly actives open Resurface weekly by day 60," anchored on the 5% to 12% class. The 8% notification ceiling stays beside it as a known constraint. The mute / opt-out and D30 retention guardrails stay beside it as the risks the target must not trade away. The forecast says how ambitious is honest, and the objective is written around that.
 
 ## Next in the thread
 

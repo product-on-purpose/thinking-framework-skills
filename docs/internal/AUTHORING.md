@@ -33,7 +33,7 @@ skills/think-<method>/
   skill.meta.yml           # rich sidecar (scaffolds at status: draft; promote on ship, see step 7)
 ```
 
-**Shared example scenario (for cross-skill coherence):** use **Northwind**, a B2B SaaS weighing a self-serve free-tier launch, as the recurring scenario across `EXAMPLE.md` files where it fits, so the library reads as one product (a lightweight version of pm-skills' "threads").
+**Shared example scenario (for cross-skill coherence):** use **Northwind**, a B2B SaaS weighing a self-serve free-tier launch, as the recurring scenario across `EXAMPLE.md` files where it fits, so the library reads as one product.
 
 ---
 

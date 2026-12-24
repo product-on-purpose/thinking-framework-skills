@@ -1,6 +1,6 @@
 ---
 title: Showcase
-description: Watch the frameworks used on real decisions, prompt to artifact. Three people work hard problems end to end, and three companies carry a decision across to pm-skills, so you can see the quality bar before you run anything.
+description: Watch the frameworks used on real decisions, prompt to artifact. Three people work hard problems end to end, and three companies each take one feature from a raw idea to a launch decision, so you can see the quality bar before you run anything.
 sidebar:
   label: Showcase
   order: 0
@@ -43,27 +43,27 @@ Decisions with ethical dimensions and public accountability, often worked on pap
 - [Record a decision before a public commitment](./priya-decision-journal/) - a journal entry built for later calibration.
 - [Work a contested docket](./priya-ipa-recipe/) - the issue-position-argument recipe across many conflicting comments.
 
-## Browse by company (cross-library: tfs decides, pm-skills delivers)
+## Browse by company
 
-Three companies take one feature each from a raw idea to a launch decision, then hand off to the delivery work in pm-skills. Follow a company down its thread to see the whole arc.
+Three companies take one feature each from a raw idea to a launch decision. Follow a company down its thread to see the whole arc. Each page ends with what the team carries into its own plan.
 
 ### Storevine - a native Campaigns feature (organized prompts)
 
-- [Reframe the build request](./storevine-restate-campaigns/) -> pm-skills define-problem-statement
-- [Build vs buy vs partner](./storevine-build-vs-buy/) -> pm-skills develop-adr
-- [Red-team the launch](./storevine-red-team-launch/) -> the risks in pm-skills deliver-prd
+- [Reframe the build request](./storevine-restate-campaigns/) - the request becomes a problem statement.
+- [Build vs buy vs partner](./storevine-build-vs-buy/) - three options, weighted, and a decision to record.
+- [Red-team the launch](./storevine-red-team-launch/) - the strongest objections become the plan's risks.
 
 ### Brainshelf - a morning digest (casual prompts)
 
-- [Draw the boundary](./brainshelf-boundary-resurface/) -> pm-skills define-problem-statement
-- [Forecast adoption from the outside](./brainshelf-forecast-adoption/) -> pm-skills foundation-okr-writer
-- [Premortem the launch](./brainshelf-premortem-digest/) -> pm-skills deliver-launch-checklist
+- [Draw the boundary](./brainshelf-boundary-resurface/) - a check on whether a digest is the right problem.
+- [Forecast adoption from the outside](./brainshelf-forecast-adoption/) - a target set from a base rate.
+- [Premortem the launch](./brainshelf-premortem-digest/) - tripwires become launch gates.
 
 ### Workbench - approval gates (enterprise prompts)
 
-- [Map stakeholders against values](./workbench-stakeholder-matrix/) -> pm-skills deliver-acceptance-criteria
-- [Structure the adoption question](./workbench-issue-tree-adoption/) -> pm-skills discover-competitive-analysis
-- [Price the gate model](./workbench-gate-model-ev/) -> pm-skills develop-adr
+- [Map stakeholders against values](./workbench-stakeholder-matrix/) - contested cells become design constraints.
+- [Structure the adoption question](./workbench-issue-tree-adoption/) - one big question becomes owned discovery questions.
+- [Price the gate model](./workbench-gate-model-ev/) - an expected-value tree with its flip points.
 
 ## Browse by what you want to produce
 

@@ -62,7 +62,7 @@ Three things make it different from a list of mental models:
 | **Composable** - skills chain into recipes, passing a compressed artifact at each step | A pile of unrelated one-offs |
 | **Honest about misuse** - every skill names where it misleads ("when NOT to use this") | A cargo-cult checklist |
 
-**Relationship to [`pm-skills`](https://github.com/product-on-purpose/pm-skills):** sibling library, no technical coupling. `thinking-framework-skills` helps decide *what* to work on and *why* it is sound; `pm-skills` helps execute *how*. They compose; neither depends on the other.
+**Self-contained:** this library needs no other plugin or skill library, and no skill sends you to one.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -403,7 +403,7 @@ Browse them on the [live site](https://thinking-framework-skills.productonpurpos
 | If you want to... | Start here |
 |---|---|
 | Get unstuck or decide, now | The [**Framework Advisor**](https://thinking-framework-skills.productonpurpose.com/tools/think-framework-advisor/) - describe your situation, get a plan |
-| See real decisions worked prompt-to-artifact (incl. the cross-library tfs -> pm-skills handoff) | The [**Showcase**](https://thinking-framework-skills.productonpurpose.com/showcase/) |
+| See real decisions worked prompt-to-artifact | The [**Showcase**](https://thinking-framework-skills.productonpurpose.com/showcase/) |
 | See one quick worked example of every framework | The [**Samples**](https://thinking-framework-skills.productonpurpose.com/samples/) shelf |
 | Browse by the job you need done | [Explore by job](https://thinking-framework-skills.productonpurpose.com/explore/by-job/) |
 | See only the strong-evidence methods | [Explore by evidence](https://thinking-framework-skills.productonpurpose.com/explore/by-evidence/) |
@@ -584,7 +584,7 @@ Contributions, ideas, and framework proposals are welcome. The bar is deliberate
 3. Mirror an existing skill's 5-file structure (`SKILL.md`, `evidence/dossier.md`, `references/`, `eval/cases.md`, `skill.meta.yml`).
 4. Run the conformance gate locally (`node scripts/check.mjs`) before opening a PR; CI runs the same gate.
 
-Diagrams follow the pm-skills `utility-mermaid-diagrams` house style. Commit with [Conventional Commits](https://www.conventionalcommits.org/).
+Diagrams follow the house style in [`docs/contributing.md`](docs/contributing.md). Commit with [Conventional Commits](https://www.conventionalcommits.org/).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -604,7 +604,7 @@ Distributed under the **[Apache License 2.0](LICENSE)**. In short: you may use t
 
 <a href="https://github.com/jprisant"><img src="https://img.shields.io/badge/Maintained_by-Jonathan_Prisant-blue?style=for-the-badge&logo=github" alt="Maintained by Jonathan Prisant"></a>
 
-Built and maintained by **Jonathan Prisant** ([@jprisant](https://github.com/jprisant)), a product leader who thinks in systems and gets unreasonably excited about understanding and solving problems. `thinking-framework-skills` is the reasoning sibling to [`pm-skills`](https://github.com/product-on-purpose/pm-skills): one helps you decide *what* to work on and *why* it is sound, the other helps you execute *how*.
+Built and maintained by **Jonathan Prisant** ([@jprisant](https://github.com/jprisant)), a product leader who thinks in systems and gets unreasonably excited about understanding and solving problems. Also the maintainer of [`pm-skills`](https://github.com/product-on-purpose/pm-skills), a separate library that this one does not need.
 
 *If this library has sharpened a decision, or saved you from a bad one, consider starring the repo and sharing it with your team.*
 

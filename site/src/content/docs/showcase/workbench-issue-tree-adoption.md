@@ -126,9 +126,9 @@ Will enterprises adopt Blueprints with approval gates?
 
 It named the **root question**, supplied the **candidate dimensions** Priyanka already suspected (demand, compliance fit, migration cost, parity), and stated the **downstream use** ("so we know what discovery to run"). That was enough for the framework to do its real job: enforce MECE so the four dimensions did not overlap, drive each branch down to leaves that name a concrete owner and data source, and flag the two leaves (1A regulated requirement, 2A control fit) most likely to carry the decision. The detailed, role-naming style paid off directly - because Priyanka named accountability in the prompt's spirit, the tree could assign Elena Voss the compliance leaves, Marcus Hale the author-friction leaf, and Priyanka the demand and competitive leaves, turning a vague "will they adopt?" into a discovery plan with owners.
 
-## The handoff to pm-skills
+## What the team carries forward
 
-Each branch of the tree becomes a discovery question, which is exactly the input pm-skills' `discover-competitive-analysis` needs to be structured rather than ad hoc. What crosses the boundary is the decomposition itself: the four conditions (regulated demand, compliance-regime fit, migration cost, competitive parity), the high-priority leaves Workbench must validate first (the regulated segment's requirement and the audit-control mapping), and the named owners for each. The decision layer hands the delivery layer a question already broken into what must be true, so the competitive analysis is organized around the conditions that gate adoption instead of a generic feature comparison.
+Each branch of the tree becomes a discovery question with a named owner. The four conditions (regulated demand, compliance-regime fit, migration cost, competitive parity) organize the discovery work, including the competitive analysis. The high-priority leaves say what Workbench must validate first: the regulated segment's requirement and the audit-control mapping. The team studies the conditions that gate adoption instead of running a generic feature comparison.
 
 ## Next in the thread
 

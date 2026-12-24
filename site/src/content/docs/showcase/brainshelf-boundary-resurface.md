@@ -67,9 +67,9 @@ The move the rest of the library does not have. List the parties with a real sta
 
 Theo did not over-specify. He named the **proposal** ("morning digest"), named the **doubt** ("not sure that's the real problem"), and named the **observed evidence** ("people say they forget what they saved"). That triple - a frame, a suspicion the frame is wrong, and the raw complaint the frame was built on - is exactly what boundary critique needs to take the frame itself as the suspect object. The framework did the rest: it separated the user's actual goal (re-use saved value) from the frame's beneficiary (the retention metric), audited each boundary judgment in is and ought modes, and surfaced the parties a normal stakeholder walk-through of the product trio could never reach - the notifications-off majority and the in-context forgetter, both outside the line the digest frame had already drawn.
 
-## The handoff to pm-skills
+## What the team carries forward
 
-The bounded problem crosses into pm-skills' `define-problem-statement` and `define-hypothesis`. What the decision layer hands over is not "build a digest" but the audited frame: the actual goal (users re-use saved value at the moment it helps), the boundary gaps that a digest-shaped statement would paper over (push reaches only ~8%; the real forgetting may be in-context, not morning), and the affected-but-excluded parties the eventual problem statement and hypothesis must not silently exclude. The delivery layer writes the canonical problem statement and the testable hypothesis against the wider frame, not the tidy one.
+Theo does not leave with "build a digest." He leaves with an audited frame, and he writes the problem statement and a testable hypothesis against it. The frame names the actual goal: users re-use saved value at the moment it helps. It names the boundary gaps that a digest-shaped statement would paper over: push reaches only ~8%, and the real forgetting may be in-context, not morning. It also names the affected-but-excluded parties that the problem statement must not silently leave out.
 
 ## Next in the thread
 
