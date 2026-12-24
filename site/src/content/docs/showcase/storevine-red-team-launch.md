@@ -53,9 +53,9 @@ Organized: the decision stated plainly, the four risk surfaces named, and one in
 
 It named the **decision** ("build Campaigns natively this quarter"), named the four **risk surfaces** Dana already half-feared (deliverability, support load, margin, churn), and gave the one instruction the framework needs - **rank by damage, not by ease**. That was enough for the red team to do its job: state the thesis fairly, build steelmanned objections beyond the four she named (it added the compliance-light path), order them by how much each hurts if true, and flag that the two decisive objections deserve a real dissenter, not just constructed dissent. Dana did not have to script the adversary; she had to name what she was committing to and trust the framework to argue the other side honestly.
 
-## The handoff to pm-skills
+## What the team carries forward
 
-The ranked objections do not stay in the decision layer. They become the risks section of pm-skills' `deliver-prd`, the delivery doc Sam's pod writes before the build starts. What crosses the boundary is the commitment (a native Campaigns build, one quarter of the Growth pod), the constraints that survived the critique (deliverability must be scoped by infra, a post-launch operating owner must be named, a compliance gate is a launch floor not a follow-up), and the two decisive risks with their cheap tests - the deliverability scope and the exporter-churn cohort read - so the delivery team inherits a risk register that already knows which objections are fatal and which are survivable.
+The ranked objections become the risks section of the plan that Sam's pod writes before the build starts. The plan carries the commitment: a native Campaigns build and one quarter of the Growth pod. It carries the constraints that survived the critique: infra must scope deliverability, a post-launch operating owner must be named, and a compliance gate is a launch floor, not a follow-up. It also carries the two decisive risks with their cheap tests, the deliverability scope and the exporter-churn cohort read. The pod starts with a risk list that already says which objections are fatal and which are survivable.
 
 ## Next in the thread
 

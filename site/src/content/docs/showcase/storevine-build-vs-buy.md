@@ -77,9 +77,9 @@ Score scale 1-5; 5 = best on that criterion. **Flagged soft scores:** A's delive
 
 It named the **decision**, listed the **three real, distinct options**, and - the part most teams skip - it named the **five criteria that actually matter and asked which weights the pick is sensitive to.** That was enough for the framework to do its job: assign honest weights with a reason each, score every option on a stated scale, flag the soft scores instead of laundering them into a clean total, and say out loud what each leading option gives up. Dana did not get a number that "decided" for her. She got a defensible comparison that showed the close call turning on a single soft input, which is exactly the thing to go verify before spending a quarter.
 
-## The handoff to pm-skills
+## What the team carries forward
 
-The chosen option and its rationale cross the boundary into the delivery layer. The recommendation - integrate an ESP this quarter, gate the native build on a deliverability hire, reject the white-label - feeds pm-skills' `develop-adr`, where the decision, the options considered, and the flip conditions become a durable architecture decision record, and `develop-solution-brief`, where the constraints (deliverability as a hard requirement, the per-message margin watch, mid-market data control) and the flagged risks (sender reputation, unverified ESP API) become the scope and the open questions the build has to answer. The decision layer hands over a defended choice with its assumptions exposed; the delivery layer turns that choice into a buildable plan.
+The matrix already holds what a durable decision record needs. The choice is to integrate an ESP this quarter, gate the native build on a deliverability hire, and reject the white-label. Dana records that choice with the options considered and the conditions that would flip it, and [`think-decision-journal`](../../frameworks/think-decision-journal/) gives the entry a review date. The constraints (deliverability as a hard requirement, the per-message margin watch, mid-market data control) set the scope of the build. The flagged risks (sender reputation, an unverified ESP API) become its open questions.
 
 ## Next in the thread
 

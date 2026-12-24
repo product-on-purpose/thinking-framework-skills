@@ -65,9 +65,9 @@ Organized and complete: the situation, the proposal, the constraints, and what h
 
 Dana front-loaded the four things the framework needs to do real work: the **situation** (the export behavior), the **proposed solution** (build Campaigns natively), the **constraints** (team size, one quarter, deliverability), and **what had already been considered** (build vs integrate). That let the framework separate the goal from the named implementation, state the problem from the infra and margin viewpoints she had left out, and bound the scope with an explicit is/is-not, rather than reword "build Campaigns" into a synonym. The organized style did not produce a better artifact than a casual prompt would have; it just meant fewer assumptions had to be guessed.
 
-## The handoff to pm-skills
+## What the team carries forward
 
-The chosen working frame is the input the delivery layer needs. It feeds pm-skills' `define-problem-statement`, where Dana's team turns the framed problem into the canonical, one-page problem statement that anchors the rest of the build. What crosses the boundary is the decision (solve for owned reach and attribution, not for "a native ESP"), the constraints that must survive scoping (one quarter of the Growth pod, deliverability as a hard requirement, the mid-market data-control concern), and the open risk the inversion surfaced (merchants may not actually switch off Mailchimp). tfs framed the problem; pm-skills writes it down and carries it forward.
+Dana's team writes the chosen frame down as a one-page problem statement, and the rest of the build answers to it. The page holds three things. The first is the decision: solve for owned reach and attribution, not for "a native ESP." The second is the set of constraints that must survive scoping: one quarter of the Growth pod, deliverability as a hard requirement, and the mid-market data-control concern. The third is the open risk the inversion surfaced: merchants may not actually switch off Mailchimp.
 
 ## Next in the thread
 

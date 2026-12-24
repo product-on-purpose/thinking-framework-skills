@@ -51,9 +51,9 @@ That is the whole prompt. Casual, one situation, the two worries on his mind. Th
 
 It named the **decision** ("shipping Resurface in a month"), a **horizon was implied** by "in a month," and it surfaced the **two real worries** (notification spam, the app feeling naggy). That was enough for the framework to do its job: declare the failure in the past tense, generate causes beyond the two Theo named (stale content, the team burning the month on plumbing, a flat D30, a timing bug), and force each into a tripwire and a kill criterion. No structure or polish was required of Theo, and the casual one-liner lost nothing for it.
 
-## The handoff to pm-skills
+## What the team carries forward
 
-The ranked register is where the decision layer ends and delivery begins. Theo carries it into pm-skills' `deliver-launch-checklist`, where each tripwire becomes a launch gate: the opt-out-rate threshold, the open-through floor, the timezone-test green light, and the staged-rollout step all move from "things we worried about" to "checks that must pass before and during launch." What crosses the boundary is the decision (ship Resurface in a month), the constraints (a 3-person trio, ~8% notifications on, D30 as the metric that matters), and the risks with their pre-decided kill criteria - so the checklist is built around the failure modes the premortem found, not a generic launch template.
+Theo turns the ranked register into his launch checklist, and each tripwire becomes a launch gate. The opt-out-rate threshold, the open-through floor, the timezone-test green light, and the staged-rollout step all move from "things we worried about" to "checks that must pass before and during launch." The checklist keeps the decision (ship Resurface in a month), the constraints (a 3-person trio, ~8% notifications on, D30 as the metric that matters), and the risks with their pre-decided kill criteria. It is built around the failure modes the premortem found, not a generic launch template.
 
 ## Next in the thread
 

@@ -1,11 +1,11 @@
 # Scenario profiles (the recurring cast)
 
-The recurring cast for the Showcase, the Prompt Gallery, and worked examples. One source of truth so the same people and situations recur across the docs (the analog of pm-skills' `THREAD_PROFILES.md`). When you author a worked example, pull the protagonist's facts and voice from here.
+The recurring cast for the Showcase, the Prompt Gallery, and worked examples. One source of truth so the same people and situations recur across the docs. When you author a worked example, pull the protagonist's facts and voice from here.
 
 Two tracks, by reader entry point:
 
 - **Track A - invented thinkers** (primary, non-PM breadth): Mira, Daniel, Priya. For the reader who has a hard problem and found the library.
-- **Track B - reused pm-skills companies** (cross-library, deferred to a later wave): Storevine, Brainshelf, Workbench. For the reader who uses pm-skills and wants to see what tfs adds upstream. Mirrored from pm-skills' `library/skill-output-samples/THREAD_PROFILES.md`; content reuse only, no technical coupling.
+- **Track B - three companies**: Storevine, Brainshelf, Workbench. For the reader who wants to follow one product decision through several frameworks.
 
 Plus **Northwind** (B2B SaaS weighing a free-tier launch), the neutral worked-example anchor already baked into every framework page's deep-dive. Do not disturb it.
 
@@ -34,15 +34,13 @@ Plus **Northwind** (B2B SaaS weighing a free-tier launch), the neutral worked-ex
 - **Family bias:** ethics-values-deliberation, perspective-and-multi-lens, problem-framing, synthesis, reasoning-clarity.
 - **Voice:** deliberate, fair-minded, careful to name whose interests are at stake. Demonstrates the "you do not need an agent" promise.
 
-## Track B (mirrored from pm-skills; deferred wave)
+## Track B
 
-Mirrored on 2026-06-12 from pm-skills `THREAD_PROFILES.md`. tfs adds the *decision layer* upstream of each company's pm-skills delivery work; each handoff is a narrative reference, never a build-validated link.
+Each company takes one feature from a raw idea to a launch decision. Every example ends inside this library: its last section says what the team carries into its own plan, and it never names another library's skill (maintainer decision, 2026-12-24). The three company profiles were first written for pm-skills and were copied here on 2026-06-12.
 
 - **Storevine** - B2B ecommerce, Series A, 70 staff, 15K merchants, building "Campaigns" (native email/SMS). **Organized** style.
 - **Brainshelf** - consumer PKM, post-seed, 20 staff, 22K MAU, building "Resurface" (morning digest). **Casual** style.
 - **Workbench** - enterprise collaboration, Series B, 200 staff, 500 customers, building "Blueprints" (templates + approval gates). **Enterprise** style.
-
-The tfs -> pm-skills handoff map (which reasoning artifact feeds which delivery artifact) lives in `_local/content-plan/2026-06-12_content-plans_aggregated.md`, section 3.5.
 
 ## The three prompt styles (teach once, reuse everywhere)
 

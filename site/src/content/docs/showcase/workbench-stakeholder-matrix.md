@@ -87,9 +87,9 @@ Read the grid as a pattern, not a sum. This is the payoff.
 
 It named one concrete **option** (gating publication on reviewer approval), gave an explicit **stakeholder roster** including the parties who consume but do not author, and named the **values in tension** - which mapped cleanly onto principle columns, with control-and-auditability earning its own adapted axis. Critically, Priyanka asked for the grid **before** writing acceptance criteria, which is the right order: the matrix is a terrain map, not a verdict, so its job is to make the trade-offs visible while the design is still open. Naming the values up front let the framework do the thing it does best - hold both axes at once so the author-versus-compliance trade-off could not slide out of view.
 
-## The handoff to pm-skills
+## What the team carries forward
 
-The filled grid feeds pm-skills' `discover-stakeholder-summary` - the decision layer hands the delivery layer a stakeholder picture that already names who gains and who pays, not just who exists. And the matrix's contested cells become explicit constraints in pm-skills' `deliver-acceptance-criteria`: the author-autonomy burden and the regulated-segment-versus-everyone fairness tension cross the boundary as design constraints the criteria must honor (for example, that a low-risk template should not pay the strictest segment's process cost), so the trade-offs the matrix surfaced get encoded deliberately rather than discovered late.
+The filled grid already names who gains and who pays, not just who exists. Priyanka's team writes the acceptance criteria from its contested cells. The author-autonomy burden and the regulated-segment-versus-everyone fairness tension become design constraints that the criteria must honor. For example, a low-risk template should not pay the strictest segment's process cost. The trade-offs the matrix surfaced get encoded deliberately rather than discovered late.
 
 ## Next in the thread
 

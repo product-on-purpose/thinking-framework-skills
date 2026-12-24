@@ -150,7 +150,7 @@ Candidates come from external research waves, and two maintainer tools prepare a
 
 ## The hand-authored learning layer
 
-The only hand-written content is the connective tissue the sources cannot generate: the learning layer under `site/src/content/docs/{start,learn,showcase,samples,about,explore}` (getting-started, the evidence model, how-to-read-a-page, the learning tracks, philosophy, FAQ, the interactive chooser, the Showcase of decisions worked end to end - including the cross-library tfs -> pm-skills threads - and the per-framework Samples shelf) and the per-family intros in `site/intros/families/`, which `gen-site.mjs` weaves into each domain page. The split is deliberate: generated content is reference, hand-authored content is teaching.
+The only hand-written content is the connective tissue the sources cannot generate: the learning layer under `site/src/content/docs/{start,learn,showcase,samples,about,explore}` (getting-started, the evidence model, how-to-read-a-page, the learning tracks, philosophy, FAQ, the interactive chooser, the Showcase of decisions worked end to end, and the per-framework Samples shelf) and the per-family intros in `site/intros/families/`, which `gen-site.mjs` weaves into each domain page. The split is deliberate: generated content is reference, hand-authored content is teaching.
 
 ## Where this `docs/` folder fits
 

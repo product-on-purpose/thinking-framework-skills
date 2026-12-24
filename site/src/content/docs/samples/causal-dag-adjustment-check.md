@@ -39,7 +39,7 @@ Need: what the comparison must and must not adjust for, and whether the claim ho
 - **Target:** The total effect of adopting the tooling on Sev-1 incidents.
 - **Controlled for in the comparison:** change failure rate over the same two quarters (CFR).
 - **Filters on the sample:** only services on the quarterly reliability review list (R).
-- **Scope check:** Observational, no feedback loop claimed, and the question spans many services. The tool applies, and a team-level rollout experiment is noted as a handoff.
+- **Scope check:** Observational, no feedback loop claimed, and the question spans many services. The tool applies, and a team-level rollout experiment is recommended, not designed.
 
 ## Summary
 

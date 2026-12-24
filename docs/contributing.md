@@ -63,5 +63,5 @@ Every generator also takes `--check`, which regenerates in memory and byte-compa
 ## Conventions
 
 - Install name and directory are `think-<method>`; the canonical id is `thinking-framework-skills.<method>`. Use the bare, descriptive, kebab-case method name.
-- Any diagrams follow the pm-skills utility-mermaid-diagrams house style: a mermaid block with a `%%{init: {'theme':'base',...}}%%` header and colored `classDef` nodes.
+- Any diagrams follow one house style: a mermaid block with a `%%{init: {'theme':'base',...}}%%` header and colored `classDef` nodes.
 - The docs site is a generated view; the skill files under `../skills/` are the source of truth. Do not edit generated pages by hand.
