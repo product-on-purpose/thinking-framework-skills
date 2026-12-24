@@ -37,7 +37,7 @@ Evidence is from human strategy practice, not AI-augmented use. Transferred, not
 **Fails or misleads when (poor-fit / anti-patterns):**
 - Used to produce a long unprioritized factor dump (the documented failure mode).
 - Treated as a substitute for rigorous decomposition (use `think-issue-tree`) or divergent external futures (use `think-scenario-planning`).
-- Product strategy specifically (the pm-skills opportunity-solution tree fits better).
+- Product strategy specifically (use `think-issue-tree` with the desired outcome as its root).
 
 ## 6. Output artifact
 

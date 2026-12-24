@@ -86,7 +86,7 @@ Two gaps, both of which the skill must state:
 - **Over-stacking** (the signature failure): recommending five frameworks "to be thorough." The stakes calibrator exists to prevent exactly this; a Thinking Plan that ignores it has failed.
 - **Inventing a skill name.** Naming a framework not in `references/recommendable.json` is a critical defect. Plain-language fallback is mandatory when no listed component fits.
 - **Tier inflation.** Presenting a P-tier framework as settled science, or claiming S for the routing. The split grade in section 3 forbids this.
-- **A thin-family situation** (most of strategy -> `pm-skills`; group facilitation -> human-social) forced into a poor-fit `think-` recommendation instead of an honest "this library serves that poorly."
+- **A thin-family situation** (most of strategy -> outside this library; group facilitation -> human-social) forced into a poor-fit `think-` recommendation instead of an honest "this library serves that poorly."
 
 ## 6. Output artifact
 

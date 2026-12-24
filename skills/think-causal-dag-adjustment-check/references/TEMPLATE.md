@@ -70,7 +70,7 @@ One of three about the comparison as made, with the reasons. If the corrected co
 
 - **Likely biased as made:** [each error and the path it comes from]
 - **Adequate under the stated graph:** [conditional on every arrow, never a certification. A partial set never earns this verdict, and neither does a set that fails the overlap check unless the target is restricted to the eligible strata.]
-- **No sufficient back-door adjustment set among the measured variables:** [the back-door path that no eligible measured set blocks, and what would resolve it: measuring the confounder, or a full blocking set, before the exposure, or an experiment (a handoff to pm-skills, not designed here). A proxy can narrow the bias but does not resolve it. This verdict says only that the back-door search failed; other identification strategies, such as the front-door criterion, are outside this skill.]
+- **No sufficient back-door adjustment set among the measured variables:** [the back-door path that no eligible measured set blocks, and what would resolve it: measuring the confounder, or a full blocking set, before the exposure, or an experiment (recommended, not designed here). A proxy can narrow the bias but does not resolve it. This verdict says only that the back-door search failed; other identification strategies, such as the front-door criterion, are outside this skill.]
 
 **Column notes:**
 - **Basis:** user-stated means the user said it, quoted or marked as paraphrased; cited means the user named a source; assumed means a guess the user accepts as an assumption. There is no fourth tag. The skill never supplies an arrow on its own authority.

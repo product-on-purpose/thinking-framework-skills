@@ -34,7 +34,7 @@ So a four-box list is not a deliverable. If you run SWOT here, the value is not 
 - As a substitute for real analysis, or to produce a long unprioritized factor dump (the documented failure mode; the bare grid "did not constitute analysis").
 - When the job is rigorous situation decomposition: use `think-issue-tree`.
 - When the job is exploring divergent external futures: use `think-scenario-planning`.
-- For product strategy specifically: the pm-skills opportunity-solution tree fits better.
+- For product strategy specifically: use `think-issue-tree` with the desired outcome as its root.
 
 ## Instructions
 

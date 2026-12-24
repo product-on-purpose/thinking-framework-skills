@@ -27,7 +27,7 @@ classification:
     - derive both what the comparison must adjust for and what it must not (descendants of the exposure such as mediators, and any control or sample filter that opens a collider path)
     - report any plausible alternative graph that changes the adjustment set
   poor_fit_cases:
-    - a randomized experiment (random assignment answers the back-door question; hand off to pm-skills)
+    - a randomized experiment (random assignment answers the back-door question; designing it is a separate job)
     - a situation that feeds back on itself (a DAG cannot contain a loop; that is causal-loop-diagrams)
     - a single case with rival explanations (that is process-tracing)
     - estimating an effect, a probability or a counterfactual (statistical work this skill refuses)
