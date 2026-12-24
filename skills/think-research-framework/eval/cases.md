@@ -14,7 +14,7 @@
 - "Run a premortem on our launch." (the user wants a framework executed, not researched and graded; route to `think-premortem`)
 - "Which thinking framework should I use for this stuck decision?" (routing an unframed situation is the advisor's job; route to `think-framework-advisor`)
 - "Write the SKILL.md for a method we already decided to build." (authoring, not vetting; use the skill-authoring flow)
-- "What is our Q3 revenue forecast?" (a product or domain question, not a thinking-method evaluation; defer to pm-skills)
+- "What is our Q3 revenue forecast?" (a product or domain question, not a thinking-method evaluation; outside this library)
 
 ## Output checks (a good research run must)
 

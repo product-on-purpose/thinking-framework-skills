@@ -56,7 +56,7 @@ Classify the situation by the *thinking move it needs*, by evidence from the inp
 - `think-stress-test-decision` - a decision **already chosen among compared options**, to pressure-test before committing. (If options are not yet compared, do not recommend this recipe; borrow its `think-premortem` step instead.)
 - `think-audit-reasoning` - checking whether an argument actually holds.
 
-**Thin families (be honest):** most of strategy/business-domain framing belongs in `pm-skills`, and group-facilitation value is human-social. If the situation lands there, say so and point outward rather than forcing a poor-fit recommendation.
+**Thin families (be honest):** most strategy and business-domain framing is outside this library, and group-facilitation value is human-social. If the situation lands there, say so plainly and name the kind of help that would fit (a market analysis, a facilitator) rather than forcing a poor-fit recommendation. Never assume that the user has another skill library installed.
 
 ## Engine 2 - calibrate the heft (stakes x reversibility)
 
