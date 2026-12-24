@@ -79,8 +79,8 @@ It named the **decision**, listed the **three real, distinct options**, and - th
 
 ## What the team carries forward
 
-The matrix already holds what a durable decision record needs. The choice is to integrate an ESP this quarter, gate the native build on a deliverability hire, and reject the white-label. Dana records that choice with the options considered and the conditions that would flip it, and [`think-decision-journal`](../../frameworks/think-decision-journal/) gives the entry a review date. The constraints (deliverability as a hard requirement, the per-message margin watch, mid-market data control) set the scope of the build. The flagged risks (sender reputation, an unverified ESP API) become its open questions.
+The matrix already holds what a durable decision record needs. It recommends integrating an ESP this quarter, gating the native build on a deliverability hire, and rejecting the white-label. Dana records that recommendation with the options considered and the conditions that would flip it, and [`think-decision-journal`](../../frameworks/think-decision-journal/) gives the entry a review date. The constraints (deliverability as a hard requirement, the per-message margin watch, mid-market data control) set the scope of the build. The flagged risks (sender reputation, an unverified ESP API) become its open questions.
 
 ## Next in the thread
 
-Before committing the quarter to the chosen option, Dana stress-tests it: next in her thread, she [red-teams the Campaigns launch](../storevine-red-team-launch/).
+The Q3 planning group prefers to build natively now, against the matrix's recommendation. Before the pod is committed to that, Dana asks for the strongest case against it: next in her thread, she [red-teams the Campaigns launch](../storevine-red-team-launch/).
