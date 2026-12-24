@@ -22,7 +22,7 @@ This meta-skill is the entry point to the framework-research engine. It is not a
 ## When NOT to use
 
 - You already know the verdict and just want to author the skill. Go straight to the skill-authoring flow.
-- The request is a product or domain question rather than a thinking-method evaluation. That belongs in the sibling pm-skills library.
+- The request is a product or domain question rather than a thinking-method evaluation. This library does not answer it, so say so and stop.
 - You want a framework executed on your own problem. That is what the individual `think-` skills (and the advisor's plan) are for.
 
 ## What it does

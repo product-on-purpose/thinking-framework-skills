@@ -102,7 +102,7 @@ It misleads or wastes effort in these cases, which are the skill's "When NOT to 
 
 **The hard wall against the nearest skill.** Abstraction Laddering moves one problem along one vertical axis and selects one rung. Objectives-first alternative generation enumerates many objectives, challenges the set for completeness, sorts means from ends with one question each, and generates alternatives from each end. It never selects an altitude, and the ladder never generates alternatives.
 
-**Not a pm-skills method.** Decision analysis is cross-domain. The evidence spans personal decisions (Bond, Carlson and Keeney; Siebert and Keeney), a corporate strategy case (Bond, Carlson and Keeney 2008), public planning (Haag, Zürcher and Lienert 2019) and environmental risk (Arvai, Gregory and McDaniels 2001). Nothing ties it to product work, so it stays in this library.
+**Not out of scope.** Decision analysis is cross-domain. The evidence spans personal decisions (Bond, Carlson and Keeney; Siebert and Keeney), a corporate strategy case (Bond, Carlson and Keeney 2008), public planning (Haag, Zürcher and Lienert 2019) and environmental risk (Arvai, Gregory and McDaniels 2001). Nothing ties it to product work, so it stays in this library.
 
 **Proposed artifact and walls.** The artifact is the objectives-to-alternatives sheet described above. The "When NOT to use" walls are the nine listed in the section on when it misleads. Two of them carry the evidence: the skill makes no claim of better decisions, and an agent's objectives never replace the decision maker's.
 

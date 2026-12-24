@@ -96,7 +96,7 @@ The form one reasoner can run in one session is narrower. The reasoner names an 
 
 **Appreciative Inquiry does not already cover it.** The registry has no row for Appreciative Inquiry. The brief records it only in the table of methods one researcher screened in the fourth search, as "appreciative reframing (Appreciative Inquiry)", folded into Problem Restatement. That table says each call there is one researcher's judgment, not a library disposition, and no second researcher checked it. The shipped `think-problem-restatement` has no appreciative or strengths-based step. Appreciative reframing restates a problem around what already works in one system. Positive deviance contrasts outlier units with their peers under shared constraints. The two share an orientation toward success, not a mechanism.
 
-**Scope.** The method works across domains and is not product management, so it is not out of scope for pm-skills. Its community form is a group process, which this library does not ship, but the analytic core is something one reasoner can perform.
+**Scope.** The method works across domains and is not product management, so it is not out of scope. Its community form is a group process, which this library does not ship, but the analytic core is something one reasoner can perform.
 
 **Family.** `systems-and-consequences`, beside the library's other cross-case causal lenses (`qualitative-comparative-analysis`, `necessary-condition-analysis`, `causal-dag-adjustment-check`). The wave-5 look that proposed document only suggested `strategy-and-opportunity` as the nearest fit. That family would also serve, but the hazards and the handoffs sit in systems-and-consequences.
 
