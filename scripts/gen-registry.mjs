@@ -99,8 +99,8 @@ const WHYNOT_GROUPS = [
   },
   {
     status: 'pm',
-    heading: 'Out of scope (a sibling library)',
-    desc: 'Sound PM and business-domain methods whose home is pm-skills, not a cross-domain cognitive library.',
+    heading: 'Out of scope (product and business methods)',
+    desc: 'Useful product and business-domain methods. The general thinking move inside each one is judged against the skills that already ship, and what is left is domain content, which a cross-domain thinking library does not ship.',
   },
 ];
 

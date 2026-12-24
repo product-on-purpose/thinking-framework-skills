@@ -13,7 +13,7 @@ A library that grades honestly has to be willing to say no. Most "thinking tools
 
 The durable cognitive move already ships inside another skill, named descriptively. A second card would add a name, not a capability, so we ship the move and fold the ritual in.
 
-- **Stakeholder Lens Review** - walk a proposal through each affected party's eyes. Folds into [Parallel Perspectives Review](../../frameworks/think-parallel-perspectives-review/).
+- **Stakeholder Lens Review** - walk a proposal through each affected party's eyes. Folds into [Problem Restatement](../../frameworks/think-problem-restatement/).
 - **Steelmanning** - state the strongest version of an opposing view before responding. Folds into [Red Team / Blue Team](../../frameworks/think-red-team-light/).
 - **Outside-in / Inside-out framing** - alternate a market/external view and a capability/internal view, then reconcile. Folds into [Parallel Perspectives Review](../../frameworks/think-parallel-perspectives-review/).
 - **Worst possible idea / reverse brainstorming** - generate the worst/most-absurd ideas, then flip their bad-making attributes into candidate solutions. Folds into [Assumption Reversal](../../frameworks/think-assumption-reversal/).
@@ -104,9 +104,9 @@ Weak or contradictory evidence, or redundant with a shipped skill. Excluded afte
 - **Enneagram of Personality** - map a person to one of nine interconnected types with wings and stress / growth arrows.
 - **Learning-styles inventories** - match instruction to a learner's preferred modality (visual, auditory, kinesthetic, and so on). (Branded: VARK (Neil Fleming / VARK Learn Limited); Kolb Learning Style Inventory (Hay Group / Korn Ferry); HBDI and Herrmann Brain Dominance Instrument (Herrmann Global / Herrmann International).)
 
-## Out of scope (a sibling library)
+## Out of scope (product and business methods)
 
-Sound PM and business-domain methods whose home is pm-skills, not a cross-domain cognitive library.
+Useful product and business-domain methods. The general thinking move inside each one is judged against the skills that already ship, and what is left is domain content, which a cross-domain thinking library does not ship.
 
 - **Decision Brief / PR-FAQ** - force a decision into a short structured memo.
 - **Opportunity-Solution Tree** - outcome -> opportunities -> solutions.
