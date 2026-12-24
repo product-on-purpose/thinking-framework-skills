@@ -25,7 +25,7 @@ const href = (m) => (m.u ? `${base}${m.u}` : null);
 // frameworks/registry.schema.json through atlas.json, so they quote the registry.
 const STATUS_LABEL = {
   shipped: 'Shipped', fold: 'Folded', recipe: 'Ships as a recipe', cand: 'Candidate',
-  next: 'Next to build', flag: 'Flagged', pm: 'Deferred to pm-skills', excl: 'Excluded',
+  next: 'Next to build', flag: 'Flagged', pm: 'Out of scope', excl: 'Excluded',
 };
 const STATUS_ORDER = Object.keys(STATUS_LABEL).filter((k) => M.some((m) => m.st === k));
 for (const m of M) {
@@ -279,7 +279,7 @@ const strata = [[`All ${M.length} evaluated methods`, M], [`The ${SHIPPED.length
     const $$ = (sel) => Array.from(root.querySelectorAll(sel));
     const STATUS_LABEL = {
       shipped: 'Shipped', fold: 'Folded', recipe: 'Ships as a recipe', cand: 'Candidate',
-      next: 'Next to build', flag: 'Flagged', pm: 'Deferred to pm-skills', excl: 'Excluded',
+      next: 'Next to build', flag: 'Flagged', pm: 'Out of scope', excl: 'Excluded',
     };
     const POSTURE = {
       run_caveat_first: 'run-caveat-first: the deficiency leads, then it still produces the artifact',

@@ -11,7 +11,7 @@ A single, simplified, complete, and prioritized list of every thinking framework
   - `[cand]` - candidate (clears the bar but lower priority / P-tier coverage).
   - `[fold]` - subsumed: ship as a mode/sub-skill of an existing skill, not standalone.
   - `[flag]` - include only with explicit "when not to use" / trademark / false-precision caveats.
-  - `[pm]` - defer to `pm-skills` (PM/domain-specific, not cross-domain cognitive).
+  - `[pm]` - out of scope: a product or business-domain method, not a general thinking move.
   - `[excl]` - exclude or workshop-reference only (weak evidence, social-only, or redundant).
 
 The honest core (from the meta-analyses): the field is a small **empirical core** surrounded by a large **practitioner ring** and a weak **outer ring**. The catalog labels which is which rather than flattening them.
@@ -42,7 +42,7 @@ The empirical core (the evidence anchor): premortem, brainwriting/NGT, reference
 |---|---|---|---|
 | Parallel Perspectives Review | examine a decision through separated lenses (facts/upside/risk/intuition/alternatives/process) | P | `[shipped]` |
 | Red Team / Blue Team | construct the strongest adversarial case against a thesis | M | `[shipped]` |
-| Stakeholder Lens Review | walk a proposal through each affected party's eyes | P | `[fold]` -> Parallel Perspectives Review |
+| Stakeholder Lens Review | walk a proposal through each affected party's eyes | P | `[fold]` -> Problem Restatement |
 | Steelmanning | state the strongest version of an opposing view before responding | P | `[fold]` -> Red Team / Blue Team |
 | Six Thinking Hats | branded parallel-thinking ritual | X | `[flag]` (branded) |
 | Role-storming | generate divergent ideas while inhabiting a chosen non-self persona, using the identity as an inhibition-lowering and distancing lens | P | `[shipped]` |
@@ -290,7 +290,7 @@ Documented so the absence is a decision, not an oversight:
 - **Generic 2x2 strategy matrices** - low distinctiveness, false rigor.
 - **Most Liberating Structures rituals** (1-2-4-All, Open Space, Lean Coffee, World Cafe) - value is social; AI cannot reproduce it; workshop-reference track only.
 - **OODA Loop as a user skill** - more useful as the agent's own loop architecture.
-- **Opportunity-Solution Tree, JTBD, Value-Prop tools, Porter** - PM/business-domain; belong in `pm-skills` per the sibling split.
+- **Opportunity-Solution Tree, JTBD, Value-Prop tools, Porter** - PM/business-domain; outside this library's scope.
 
 ---
 

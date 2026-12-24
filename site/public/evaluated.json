@@ -1736,7 +1736,7 @@
       "tier": "P",
       "status": "fold",
       "verdict": "fold",
-      "fold_into": "parallel-perspectives-review",
+      "fold_into": "problem-restatement",
       "preliminary": false,
       "mechanism": "walk a proposal through each affected party's eyes",
       "url": "https://thinking-framework-skills.productonpurpose.com/library/stakeholder-lens-review/"

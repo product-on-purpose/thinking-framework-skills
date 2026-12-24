@@ -76,7 +76,7 @@
         "status": {
           "type": "string",
           "enum": ["shipped", "next", "recipe", "cand", "fold", "flag", "pm", "excl"],
-          "description": "shipped (a built skill) / next (strongest unbuilt) / recipe (ships as a _workflows chain, not a standalone skill) / cand (clears the bar, lower priority) / fold (subsumed by a shipped skill) / flag (include only with caveats) / pm (defer to pm-skills) / excl (excluded on the merits)."
+          "description": "shipped (a built skill) / next (strongest unbuilt) / recipe (ships as a _workflows chain, not a standalone skill) / cand (clears the bar, lower priority) / fold (subsumed by a shipped skill) / flag (include only with caveats) / pm (out of scope: a product or business-domain method, not a general thinking move) / excl (excluded on the merits)."
         },
         "verdict": {
           "type": "string",
