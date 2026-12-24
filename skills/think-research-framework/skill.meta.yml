@@ -27,7 +27,7 @@ classification:
   poor_fit_cases:
     - the verdict is already known and the user just wants the skill authored
     - the user wants a framework executed on their own problem (use that skill, or the advisor)
-    - a product or domain question rather than a thinking-method evaluation (defer to pm-skills)
+    - a product or domain question rather than a thinking-method evaluation (outside this library's scope)
 
 interface:
   required_inputs:
