@@ -2,6 +2,33 @@
 
 Curated, user-facing highlights per release. For the full technical history, see [`CHANGELOG.md`](CHANGELOG.md). For everything in the library, browse the [live docs site](https://thinking-framework-skills.productonpurpose.com/).
 
+## v0.27.1
+
+**The library now stands on its own: nothing in it sends you to another library.** This plugin gives an AI agent thinking methods as skills, which are step-by-step procedures it can run. Each skill carries a grade for how strong its evidence is, from S (strong research) down to C (plausible but untested) and X (evidence against). Until this release, three skills handed part of your question to pm-skills, a separate library for product managers. If you did not have pm-skills, that advice led nowhere. This is a small corrective release. No skill is added, and no grade changes. There are still 59 evidence-graded core skills plus 7 contested lenses, which are well-known methods whose evidence is weak or contradictory. A contested lens states that weakness before it runs.
+
+Nothing breaks. Update if you use one of the three skills named below; otherwise there is no hurry. The website already shows the new text. To update, run these two commands in a terminal, and then restart Claude Code:
+
+```
+claude plugin marketplace update product-on-purpose
+claude plugin update thinking-framework-skills@product-on-purpose
+```
+
+To check that it worked, run `claude plugin list`. The `Version` line under `thinking-framework-skills` should say `0.27.1`. If you installed the plugin for one project only, run the commands from that project's folder. Earlier release notes gave only `/plugin marketplace update product-on-purpose`. Claude Code's documentation says that this command refreshes the marketplace's listing, so run the second command above as well. If a skill does not appear after an update, the [troubleshooting page](https://thinking-framework-skills.productonpurpose.com/start/troubleshooting/) covers install and invocation problems.
+
+### For everyone
+
+- **Three skills finish the job or say plainly that it is outside the library.** `think-causal-dag-adjustment-check`, which checks whether a comparison can support a cause-and-effect claim, now recommends an experiment when one is cheap and says that designing it is a separate job. `think-swot` now sends product strategy to `think-issue-tree`, a skill in this library. `think-framework-advisor`, the skill that picks a method for you, now says when a question is outside the library and names the kind of help that would fit, such as a market analysis or a facilitator.
+- **The worked examples end here.** Nine company examples in the [Showcase](https://thinking-framework-skills.productonpurpose.com/showcase/) closed with a hand-off to pm-skills. Each now closes with what the team carries into its own plan, such as a problem statement, a decision record or a launch checklist. The prompts, the numbers and the artifacts that the skills produced are the same.
+- **The Storevine examples no longer contradict each other.** Storevine is one of the example companies. One of its examples recommends an outside email provider over building email in-house. The example after it said that the same comparison had picked the in-house build. That later example now says that the planning group chose the in-house build anyway, and the example tests that choice.
+- **Nine "not shipped" verdicts give reasons that stand on their own.** The [Framework Library](https://thinking-framework-skills.productonpurpose.com/library/) covers every method that was evaluated, shipped or not. Nine of its pages, such as the ones for Jobs to Be Done and Porter's Five Forces, gave pm-skills as one reason for not shipping the method. Each verdict was checked again without that reason, and all nine hold. No source was read again. The closest call is `value-proposition-contrast`, and its page says so.
+- **The stakeholder lens points to a better home.** The stakeholder lens is a method that looks at a problem through each affected party's eyes. It is documented and not shipped. Its library page now sends you to `think-problem-restatement`, which can restate a problem as each affected party would see it. The page says that the fit is loose, because that skill does not collect each party's reaction to a proposal.
+
+### For builders and contributors
+
+- **The research engine may no longer rest a verdict on another library.** The research engine is the agent that evaluates a method and drafts its evidence page. It first sets aside the parts of a method that shipped skills already cover. It now calls the method out of scope only when the rest is product or business content.
+- **`evaluated.json` changes in one value.** This file at the root of the site lists every evaluated method, for software agents to read. The `stakeholder-lens-review` row now folds into `problem-restatement`, which means that the named skill covers it. The status value `pm` in that file is unchanged. The site now explains it as "out of scope: a product or business-domain method".
+- **The published accuracy figures describe slightly older text.** Those figures measure how well an agent picks the right skill for a situation. The ones on ["Does this actually work?"](https://thinking-framework-skills.productonpurpose.com/start/does-this-work/) come from the 2026-12-07 run. Two releases have changed some of the text that guides that choice since then. v0.26.0 was the first. This release is the second, and it changes three lines of the list that `think-framework-advisor` reads. No skill's description changed, and the test was not run again, so the effect is not measured.
+
 ## v0.27.0
 
 **The library documents the stakeholder power-interest grid, links every method that has a page in the files agents read, and keeps wide diagrams readable on a phone.** This plugin gives an AI agent thinking methods as skills, which are step-by-step procedures it can run. Each skill carries a grade for how strong its evidence is, from S (strong research) down to C (plausible but untested) and X (evidence against). This is a small release. One more researched method joins the Framework Library, which is the part of the docs site that covers every method the library has evaluated, shipped or not. That makes 166 evaluated methods. No skill is added, no skill's instructions change, and no skill's evidence grade changes. The catalog stays 59 evidence-graded core skills plus 7 contested lenses, which are well-known methods whose evidence is weak or contradictory, shipped with the caveat first. No eval ran for this release. An eval is a test run that measures how well the skills are picked and used, so this release brings no new measurement of that.
