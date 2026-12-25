@@ -2,6 +2,31 @@
 
 Curated, user-facing highlights per release. For the full technical history, see [`CHANGELOG.md`](CHANGELOG.md). For everything in the library, browse the [live docs site](https://thinking-framework-skills.productonpurpose.com/).
 
+## v0.27.2
+
+**The plugin no longer carries a "Gold" label, and every skill works as before.** This plugin gives an AI agent thinking methods as skills, which are step-by-step procedures it can run. A separate tool, agent-skills-toolkit, checks how the plugin is built. That tool used to sort plugins into Bronze, Silver and Gold levels, and it is retiring those levels. This release takes the label off and says which checks run instead. No skill is added, and no skill's instructions change. The evidence grades from S down to X, which say how strong the research behind each method is, are a different thing and stay as they are.
+
+Nothing breaks, and there is no hurry to update. To update, run these two commands in a terminal, and then restart Claude Code:
+
+```
+claude plugin marketplace update product-on-purpose
+claude plugin update thinking-framework-skills@product-on-purpose
+```
+
+To check that it worked, run `claude plugin list`. The `Version` line under `thinking-framework-skills` should say `0.27.2`.
+
+### For everyone
+
+- **What was removed.** The Gold badge is gone from the README, and the pages that named the level no longer do.
+- **What is still checked.** Every change must pass the toolkit's 13 core rules with 0 errors before it is merged. These rules cover things like broken links, skills that a manifest leaves out, and version numbers that disagree.
+- **The trust page is more precise.** ["Does this actually work?"](https://thinking-framework-skills.productonpurpose.com/start/does-this-work/) now says that some of the text that guides skill choice changed after the 2026-12-07 test run.
+
+### For builders and contributors
+
+- **The plugin names its extra rules.** The new `askit.config.json` switches on seven house rules besides the core rules: S1, S3, S4, S5, S6, S7 and G4. It also keeps U4 as an error, so a skill whose name differs from its folder still fails the check. [How this plugin is checked](https://github.com/product-on-purpose/thinking-framework-skills/blob/main/docs/conformance.md) explains each one.
+- **Some rules no longer run.** They covered the toolkit's own house style, such as a README in every folder, headers on docs pages and scripts, and a score for skill descriptions. That score produced the seven warnings that the check used to report, so the count is now 0.
+- **The `tier` field is gone** from `library.json` and `manifest.generated.json`. A script that reads it needs to stop doing so. `library.json` now declares Standard 0.18, the edition that makes the field optional.
+
 ## v0.27.1
 
 **The library now stands on its own: nothing in it sends you to another library.** This plugin gives an AI agent thinking methods as skills, which are step-by-step procedures it can run. Each skill carries a grade for how strong its evidence is, from S (strong research) down to C (plausible but untested) and X (evidence against). Until this release, three skills handed part of your question to pm-skills, a separate library for product managers. If you did not have pm-skills, that advice led nowhere. This is a small corrective release. No skill is added, and no grade changes. There are still 59 evidence-graded core skills plus 7 contested lenses, which are well-known methods whose evidence is weak or contradictory. A contested lens states that weakness before it runs.

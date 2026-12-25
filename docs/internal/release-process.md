@@ -38,7 +38,7 @@ Because the conformance claim names a Standard version, the pin is a thing to lo
 2. Is anything in the gap **gating** rather than warning? A check that graduates from `warn` to `error` at a future version is a scheduled cliff, not a surprise.
 3. Decide: hold the pin, or re-pin and budget the debt. **Record the decision** in the release's CHANGELOG entry either way, so the next cutter inherits a reason rather than a mystery.
 
-**Current posture (2026-12-25, with the change that dropped the quality tier):** `library.json` declares Standard 0.18 and no tier, and `askit.config.json` names the house rules this plugin keeps. CI is pinned at toolkit `b703d79`, which is agent-skills-toolkit v1.24.0 and the first release that knows edition 0.18. The earlier pin, `49a03e0` (agent-skills-toolkit v1.22.0), also reports 0 errors and 0 warnings here. Its `gen-manifest`, however, writes `"tier": null` into `manifest.generated.json`, and the drift step in the `check` job rejects that. Both were measured on 2026-12-25.
+**Current posture (reviewed 2026-12-25, for the v0.27.2 cut):** both dials moved. `library.json` declares Standard 0.18 and no tier, and `askit.config.json` names the house rules this plugin keeps. CI is pinned at toolkit `b703d79`, which is agent-skills-toolkit v1.24.0 and the first release that knows edition 0.18. The earlier pin, `49a03e0` (agent-skills-toolkit v1.22.0), also reports 0 errors and 0 warnings here. Its `gen-manifest`, however, writes `"tier": null` into `manifest.generated.json`, and the drift step in the `check` job rejects that. Both were measured on 2026-12-25.
 
 The next revisit is whichever comes first: a toolkit fix this repo actually needs that sits past the pin, or a new Standard edition with a rule worth adopting.
 
