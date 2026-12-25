@@ -1,8 +1,7 @@
 {
   "name": "thinking-framework-skills",
   "version": "0.27.1",
-  "tier": "advanced",
-  "standard": "0.17",
+  "standard": "0.18",
   "skills": [
     {
       "name": "think-abstraction-laddering",

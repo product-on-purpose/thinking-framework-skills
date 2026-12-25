@@ -2,8 +2,8 @@
 // manifest-roster-lib.mjs - the local, semantic half of the manifest.generated.json drift guard.
 //
 // what-it-is:   the rule that the committed manifest.generated.json still describes the tree:
-//               library.json's name / version / tier / standard, and every on-disk skill and
-//               command with its path, its description and (for a command) its maps-to.
+//               library.json's name / version / standard, no quality tier, and every on-disk skill
+//               and command with its path, its description and (for a command) its maps-to.
 // what-it-does: given the parsed manifest and the roster expected from disk, returns problem
 //               strings that name the stale entry and the regenerate command.
 // why:          manifest.generated.json was the one committed generated file with no guard
@@ -42,8 +42,10 @@ export function plainScalar(fm, key) {
 
 /**
  * Compare a parsed manifest.generated.json against the expected roster.
- * expected = { spine: {name, version, tier, standard}, skills: [{name, ...fields}], commands: [...] }.
+ * expected = { spine: {name, version, standard}, skills: [{name, ...fields}], commands: [...] }.
  * A field whose expected value is undefined is not compared (see plainScalar).
+ * A `tier` key is a problem whatever its value: this plugin declares none, and a toolkit from before
+ * the tier became optional writes `"tier": null`, which CI's byte diff would then reject.
  */
 export function checkManifestRoster(manifest, expected) {
   const problems = [];
@@ -52,6 +54,9 @@ export function checkManifestRoster(manifest, expected) {
     if ((manifest?.[k] ?? null) !== (want ?? null)) {
       stale(`"${k}" is ${JSON.stringify(manifest?.[k] ?? null)} but library.json says ${JSON.stringify(want ?? null)}`);
     }
+  }
+  if (manifest && Object.hasOwn(manifest, 'tier')) {
+    stale(`a "tier" (${JSON.stringify(manifest.tier)}) is listed, although this plugin declares none,`);
   }
   for (const kind of ['skills', 'commands']) {
     const have = new Map((manifest?.[kind] ?? []).map((e) => [e?.name, e]));

@@ -29,7 +29,7 @@ npm run check
 
 ## 3. Read the result
 
-The run ends with a line of exactly `N error(s), M warning(s).`. **Errors gate; warnings do not.** A nonzero error count fails the exit code and CI. A warning count above zero is expected and is not a failure by itself - see [Conformance](../conformance.md) for what the current warnings are and why they are held at `warn` rather than `error`.
+The first layer ends with a line of exactly `N error(s), M warning(s).`. A nonzero error count fails the exit code and CI. A warning is not an error, but a warning count that differs from the committed one fails too, so a new warning cannot slip in unnoticed. See [Conformance](../conformance.md) for the current count and how it is recorded.
 
 If the headline total or the per-requirement breakdown disagrees with what `docs/conformance.md` currently states, `scripts/check.mjs` fails on that disagreement too (the counts layer) - the published prose is asserted against a live run, not re-typed, so a change that moves the number without updating the prose is caught here rather than in review.
 

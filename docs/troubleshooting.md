@@ -69,9 +69,15 @@ node scripts/check.mjs
 
 `.agent-skills-toolkit/` is gitignored. If you skip `npm ci` you will get `Cannot find package 'yaml'` instead.
 
-### The gate reports more than a hundred warnings
+### `check: warning-count drift - the run reports N warning(s)`
 
-Expected, and not a failure. **Errors gate; warnings do not.** The pinned toolkit is deliberately newer than the Standard version this library declares (`library.json` `"standard"`), so findings from rules introduced after that version are held at `warn` by a version ceiling. See [`conformance.md`](conformance.md) for the current count, the breakdown by rule, and the provenance of both. The exact figure moves whenever a doc page ships, which is why it is stated in one place rather than repeated here.
+The toolkit reported a warning that nobody has recorded. **A toolkit warning is not an error, but a changed count fails the gate**, so that every new warning gets a decision. Fix the cause of the `[warn]` line near the top of the output. If the warning is deliberate, update `docs/internal/gate-warning-count.txt`, `docs/internal/gate-composition.json` and the sentences that state the count, and explain it in [`conformance.md`](conformance.md).
+
+If the number surprises you, check which toolkit you ran. A checkout that is not at the ref CI pins can report rules that the pinned run does not.
+
+### `tier claim: ...` or `Standard edition: ...`
+
+A current page claims one of the toolkit's retired quality tiers, or names a Standard edition other than the one in `library.json`. The message gives the page, the line and the words. Say what is checked instead. If the sentence is a dated record, add it to `DATED` in `scripts/lib/tier-claim-lib.mjs`, so that the exemption is visible in review.
 
 If you see **errors**, read on.
 

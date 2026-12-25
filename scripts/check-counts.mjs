@@ -9,8 +9,9 @@
 //               count + per-family), _workflows/ (recipes), and the META_SKILLS set (tools);
 //               validates every shipped skill's metadata.family against the 12 canonical
 //               skill-family slugs; checks the gate's own published warning count against
-//               docs/internal/gate-warning-count.txt; and checks every published conformance
-//               tier, medal and declared-Standard claim against library.json.
+//               docs/internal/gate-warning-count.txt; and checks that no current page claims a
+//               quality tier or names a Standard edition other than library.json's, and that each
+//               conformance sentence agrees with library.json and askit.config.json.
 // why:          the README is the last hand-authored denormalization of data that otherwise
 //               lives in the registry, so without this check catalog-count drift slips through
 //               to a human/Codex catch three steps later instead of failing the gate outright.
@@ -35,12 +36,11 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkCountSurface } from './lib/count-surface-lib.mjs';
-import {
-  WARNING_SURFACES, COUNT_FILE,
-  POST_08_SURFACES, ERRORS_AT_013_SURFACES, COMPOSITION_FILE, postStandard08,
-} from './lib/warning-count-lib.mjs';
+import { WARNING_SURFACES, COUNT_FILE, COMPOSITION_FILE } from './lib/warning-count-lib.mjs';
 import { isWorkflowFile } from './lib/workflow-mirror-lib.mjs';
-import { CLAIM_SURFACES, checkClaimSurface } from './lib/tier-claim-lib.mjs';
+import {
+  CLAIM_SURFACES, checkClaimSurface, findEditionProblems, findTierClaims, listCurrentPages, readDeclared,
+} from './lib/tier-claim-lib.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -164,11 +164,12 @@ for (const [rel, checks] of EXTRA_DOC_CHECKS) {
 // proves that file still matches a live evaluator run, so together the two comparisons
 // mean the published number cannot be wrong without the gate saying so.
 const countPath = join(ROOT, ...COUNT_FILE.split('/'));
+let canonicalWarnings = NaN;
 if (!existsSync(countPath)) {
   problems.push(`${COUNT_FILE} is missing - it is the canonical gate warning count`);
 } else {
   const raw = readFileSync(countPath, 'utf8').trim();
-  const canonicalWarnings = Number(raw);
+  canonicalWarnings = Number(raw);
   if (!Number.isInteger(canonicalWarnings)) {
     problems.push(`${COUNT_FILE} must hold a single integer, found ${JSON.stringify(raw)}`);
   } else {
@@ -179,62 +180,43 @@ if (!existsSync(countPath)) {
   }
 }
 
-// ---- the figures published BESIDE the total --------------------------------
-// The third fix (PR #122) asserted only the headline warning count. The post-0.8 subtotal, the
-// per-requirement breakdown and the Standard-0.13 counterfactual were published in six further
-// live places and asserted in none - so the G9 docblock sweep would have left six freshly false
-// sentences sitting behind a green gate. Same drift class, same remedy.
+// ---- the breakdown behind the total ----------------------------------------
+// The committed breakdown must add up to the committed total. check.mjs proves both against a live
+// run; this keeps the two files from disagreeing with each other when no toolkit is on disk.
 const compositionPath = join(ROOT, ...COMPOSITION_FILE.split('/'));
 if (!existsSync(compositionPath)) {
-  problems.push(`${COMPOSITION_FILE} is missing - it is the canonical warning breakdown and 0.13 counterfactual`);
+  problems.push(`${COMPOSITION_FILE} is missing - it is the canonical warning breakdown`);
 } else {
-  let composition = null;
   try {
-    composition = JSON.parse(readFileSync(compositionPath, 'utf8'));
+    const byReq = JSON.parse(readFileSync(compositionPath, 'utf8')).byRequirement;
+    if (!byReq || typeof byReq !== 'object' || Array.isArray(byReq)) {
+      problems.push(`${COMPOSITION_FILE}: byRequirement must be an object mapping requirement id -> count (an empty one means no warnings)`);
+    } else {
+      const sum = Object.values(byReq).reduce((n, v) => n + v, 0);
+      if (sum !== canonicalWarnings) problems.push(`${COMPOSITION_FILE}: byRequirement sums to ${sum}, but ${COUNT_FILE} says ${canonicalWarnings}`);
+    }
   } catch (err) {
     problems.push(`${COMPOSITION_FILE} is not valid JSON (${err.message})`);
   }
-
-  if (composition) {
-    const byReq = composition.byRequirement;
-    if (!byReq || typeof byReq !== 'object' || !Object.keys(byReq).length) {
-      problems.push(`${COMPOSITION_FILE}: byRequirement must be a non-empty object mapping requirement id -> count`);
-    } else {
-      const canonicalPost08 = postStandard08(byReq);
-      for (const s of POST_08_SURFACES) {
-        const text = readFileSync(join(ROOT, ...s.where.split('/')), 'utf8');
-        problems.push(...checkCountSurface({ text, label: s.label, pattern: s.pattern, want: canonicalPost08, where: s.where }));
-      }
-    }
-
-    const errs013 = composition.errorsAtStandard013;
-    if (!Number.isInteger(errs013)) {
-      problems.push(`${COMPOSITION_FILE}: errorsAtStandard013 must be an integer (re-measure it at the cut; do not derive it from the warning count)`);
-    } else {
-      for (const s of ERRORS_AT_013_SURFACES) {
-        const text = readFileSync(join(ROOT, ...s.where.split('/')), 'utf8');
-        problems.push(...checkCountSurface({ text, label: s.label, pattern: s.pattern, want: errs013, where: s.where }));
-      }
-    }
-  }
 }
 
-// ---- the published tier, medal and declared Standard -------------------------
-// The words half of the conformance claim. The numbers half is asserted above; this asserts that
-// every sentence naming the tier, its medal or the Standard version agrees with library.json. The
-// evaluator grades at library.json's tier, so the gate's 0-error exit certifies that tier
-// (tier-claim-lib.mjs explains why the run's `Tier:` line is not compared).
+// ---- the words of the conformance claim --------------------------------------
+// The numbers half is asserted above. This half scans every current page for a tier claim or a
+// stale Standard edition, and checks that each conformance sentence is still there and agrees with
+// library.json and askit.config.json. tier-claim-lib.mjs holds the rules.
 let declared = null;
 try {
-  declared = JSON.parse(readFileSync(join(ROOT, 'library.json'), 'utf8'));
+  declared = readDeclared(ROOT);
 } catch (err) {
-  problems.push(`library.json is not readable JSON (${err.message}); the tier-claim check did not run`);
+  problems.push(`library.json or askit.config.json is not readable JSON (${err.message}); the conformance-wording check did not run`);
 }
 if (declared) {
-  for (const s of CLAIM_SURFACES) {
-    const text = readFileSync(join(ROOT, ...s.where.split('/')), 'utf8');
-    problems.push(...checkClaimSurface({ text, surface: s, declared }));
+  const textOf = (rel) => readFileSync(join(ROOT, ...rel.split('/')), 'utf8');
+  for (const page of listCurrentPages(ROOT)) {
+    const text = textOf(page);
+    problems.push(...findTierClaims({ page, text }), ...findEditionProblems({ page, text, declared }));
   }
+  for (const s of CLAIM_SURFACES) problems.push(...checkClaimSurface({ text: textOf(s.where), surface: s, declared }));
 }
 
 // ---- report -----------------------------------------------------------------

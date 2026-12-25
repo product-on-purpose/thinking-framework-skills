@@ -2,8 +2,7 @@
   "name": "thinking-framework-skills",
   "version": "0.27.1",
   "description": "An evidence-graded library of agent-executable thinking-method skills (premortem, problem restatement, and more). Each skill is reduced to its working mechanism, graded honestly on how strong its evidence actually is, and produces a concrete artifact rather than prose. Use to reframe a problem, challenge assumptions, generate options, stress-test a decision, or audit reasoning.",
-  "standard": "0.17",
-  "tier": "advanced",
+  "standard": "0.18",
   "prefix": "think-",
   "agent-targets": [
     "claude",
@@ -31,490 +30,420 @@
         "name": "think-premortem",
         "path": "skills/think-premortem/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-problem-restatement",
         "path": "skills/think-problem-restatement/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-evidence-vs-inference-sort",
         "path": "skills/think-evidence-vs-inference-sort/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-what-would-have-to-be-true",
         "path": "skills/think-what-would-have-to-be-true/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-scamper",
         "path": "skills/think-scamper/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-ladder-of-inference-check",
         "path": "skills/think-ladder-of-inference-check/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-parallel-perspectives-review",
         "path": "skills/think-parallel-perspectives-review/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-question-burst",
         "path": "skills/think-question-burst/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-futures-wheel",
         "path": "skills/think-futures-wheel/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-decision-option-review",
         "path": "skills/think-decision-option-review/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-assumption-reversal",
         "path": "skills/think-assumption-reversal/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-red-team-light",
         "path": "skills/think-red-team-light/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-brainwriting",
         "path": "skills/think-brainwriting/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-reference-class-forecasting",
         "path": "skills/think-reference-class-forecasting/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-argument-mapping",
         "path": "skills/think-argument-mapping/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-woop",
         "path": "skills/think-woop/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-authentic-dissent",
         "path": "skills/think-authentic-dissent/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-after-action-review",
         "path": "skills/think-after-action-review/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-far-analogy-ideation",
         "path": "skills/think-far-analogy-ideation/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-natural-frequency-bayesian",
         "path": "skills/think-natural-frequency-bayesian/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-issue-tree",
         "path": "skills/think-issue-tree/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-affinity-mapping",
         "path": "skills/think-affinity-mapping/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-pyramid-principle",
         "path": "skills/think-pyramid-principle/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-abstraction-laddering",
         "path": "skills/think-abstraction-laddering/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-one-way-vs-two-way-door",
         "path": "skills/think-one-way-vs-two-way-door/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-decision-journal",
         "path": "skills/think-decision-journal/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-iceberg-model",
         "path": "skills/think-iceberg-model/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-backcasting",
         "path": "skills/think-backcasting/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-stocks-and-flows-reasoning",
         "path": "skills/think-stocks-and-flows-reasoning/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-causal-loop-diagrams",
         "path": "skills/think-causal-loop-diagrams/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-concept-mapping",
         "path": "skills/think-concept-mapping/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-fermi-estimation",
         "path": "skills/think-fermi-estimation/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-linear-model-aggregation",
         "path": "skills/think-linear-model-aggregation/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-belief-update-routine",
         "path": "skills/think-belief-update-routine/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-contradiction-resolution",
         "path": "skills/think-contradiction-resolution/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-boundary-critique",
         "path": "skills/think-boundary-critique/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-frame-creation",
         "path": "skills/think-frame-creation/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-theory-of-constraints",
         "path": "skills/think-theory-of-constraints/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-expected-value-decision-tree",
         "path": "skills/think-expected-value-decision-tree/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-scenario-planning",
         "path": "skills/think-scenario-planning/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-role-storming",
         "path": "skills/think-role-storming/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-morphological-analysis",
         "path": "skills/think-morphological-analysis/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-pairwise-comparison",
         "path": "skills/think-pairwise-comparison/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-minimax-regret",
         "path": "skills/think-minimax-regret/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-three-horizons",
         "path": "skills/think-three-horizons/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-causal-layered-analysis",
         "path": "skills/think-causal-layered-analysis/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-contradiction-tension-mapping",
         "path": "skills/think-contradiction-tension-mapping/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-framework-advisor",
         "path": "skills/think-framework-advisor/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-research-framework",
         "path": "skills/think-research-framework/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-top3",
         "path": "skills/think-top3/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-random-frameworks",
         "path": "skills/think-random-frameworks/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-veil-of-ignorance-reasoning",
         "path": "skills/think-veil-of-ignorance-reasoning/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-ethical-matrix",
         "path": "skills/think-ethical-matrix/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-speculative-harms-anti-goals",
         "path": "skills/think-speculative-harms-anti-goals/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-walton-argumentation-schemes",
         "path": "skills/think-walton-argumentation-schemes/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-dialectical-bootstrapping",
         "path": "skills/think-dialectical-bootstrapping/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-interval-calibration-check",
         "path": "skills/think-interval-calibration-check/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-consider-the-unknowns",
         "path": "skills/think-consider-the-unknowns/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-process-tracing",
         "path": "skills/think-process-tracing/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-interest-based-negotiation",
         "path": "skills/think-interest-based-negotiation/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-swot",
         "path": "skills/think-swot/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-analysis-of-competing-hypotheses",
         "path": "skills/think-analysis-of-competing-hypotheses/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-five-whys",
         "path": "skills/think-five-whys/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-eisenhower-moscow-pareto",
         "path": "skills/think-eisenhower-moscow-pareto/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-complexity-domain-sort",
         "path": "skills/think-complexity-domain-sort/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-reflective-equilibrium",
         "path": "skills/think-reflective-equilibrium/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-qualitative-comparative-analysis",
         "path": "skills/think-qualitative-comparative-analysis/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-causal-dag-adjustment-check",
         "path": "skills/think-causal-dag-adjustment-check/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-objectives-first-alternative-generation",
         "path": "skills/think-objectives-first-alternative-generation/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       },
       {
         "name": "think-draft-blind-verification",
         "path": "skills/think-draft-blind-verification/SKILL.md",
         "version": "0.1.0",
-        "tier": "universal",
         "status": "active"
       }
     ],
@@ -523,63 +452,54 @@
         "name": "think-audit-reasoning",
         "path": "_workflows/think-audit-reasoning.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-expand-options",
         "path": "_workflows/think-expand-options.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-first-principles",
         "path": "_workflows/think-first-principles.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-idea-quality-audit",
         "path": "_workflows/think-idea-quality-audit.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-issue-position-argument-mapping",
         "path": "_workflows/think-issue-position-argument-mapping.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-kepner-tregoe",
         "path": "_workflows/think-kepner-tregoe.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-pdca-a3",
         "path": "_workflows/think-pdca-a3.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-reframe-problem",
         "path": "_workflows/think-reframe-problem.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-stress-test-decision",
         "path": "_workflows/think-stress-test-decision.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       }
     ],
@@ -588,21 +508,18 @@
         "name": "think-research-framework",
         "path": "agents/think-research-framework.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-audit-reasoning",
         "path": "agents/think-audit-reasoning.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-stress-test-decision",
         "path": "agents/think-stress-test-decision.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       }
     ],
@@ -611,70 +528,60 @@
         "name": "think-audit-reasoning",
         "path": "commands/think-audit-reasoning.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-expand-options",
         "path": "commands/think-expand-options.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-first-principles",
         "path": "commands/think-first-principles.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-idea-quality-audit",
         "path": "commands/think-idea-quality-audit.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-issue-position-argument-mapping",
         "path": "commands/think-issue-position-argument-mapping.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-kepner-tregoe",
         "path": "commands/think-kepner-tregoe.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-pdca-a3",
         "path": "commands/think-pdca-a3.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-reframe-problem",
         "path": "commands/think-reframe-problem.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-stress-test-decision",
         "path": "commands/think-stress-test-decision.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       },
       {
         "name": "think-research-framework",
         "path": "commands/think-research-framework.md",
         "version": "0.1.0",
-        "tier": "convergent",
         "status": "active"
       }
     ]

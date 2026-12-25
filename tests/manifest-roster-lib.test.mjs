@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkManifestRoster, plainScalar, REGENERATE } from '../scripts/lib/manifest-roster-lib.mjs';
 
-const SPINE = { name: 'thinking-framework-skills', version: '0.17.0', tier: 'advanced', standard: '0.8' };
+const SPINE = { name: 'thinking-framework-skills', version: '0.17.0', standard: '0.18' };
 const skill = (name, description = `${name} does a thing.`) =>
   ({ name, path: `skills/${name}/SKILL.md`, description });
 const command = (name, mapsTo = name) =>
@@ -58,6 +58,15 @@ test('a version bump without regeneration is caught on the spine', () => {
   const problems = checkManifestRoster(manifest, expected);
   assert.equal(problems.length, 1);
   assert.match(problems[0], /"version" is "0.17.0" but library.json says "0.18.0"/);
+});
+
+test('a tier in the manifest is caught, whatever its value', () => {
+  const expected = fresh();
+  for (const tier of ['advanced', null]) {
+    const problems = checkManifestRoster({ ...manifestOf(expected), tier }, expected);
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /a "tier" \((?:"advanced"|null)\) is listed, although this plugin declares none/);
+  }
 });
 
 test('a fresh manifest passes', () => {

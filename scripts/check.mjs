@@ -81,7 +81,7 @@
 import { spawnSync, execSync } from 'node:child_process';
 import {
   parseEvaluatorTotals, COUNT_FILE,
-  parseEvaluatorComposition, diffComposition, COMPOSITION_FILE,
+  parseEvaluatorComposition, compositionProblems, COMPOSITION_FILE,
 } from './lib/warning-count-lib.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -149,33 +149,25 @@ if (!liveTotals) {
       '(check-counts.mjs names them).';
   }
 }
-// The same run also carries the BREAKDOWN, and the breakdown is published beside the total in
-// six places. Asserting only the total let the G9 sweep take `39 G9` to zero while every page
-// went on naming 39 source-docblock warnings - so the per-requirement tally is asserted too,
-// in both directions: a family appearing is drift, and a family DISAPPEARING is drift as well.
+// The same run also carries the BREAKDOWN. Asserting only the total let the G9 sweep take `39 G9`
+// to zero while every page went on naming 39 source-docblock warnings - so the per-requirement
+// tally is asserted too, in both directions: a family appearing is drift, and a family DISAPPEARING
+// is drift as well. An empty tally is accepted only when the totals line says 0 warnings.
+const liveComposition = parseEvaluatorComposition(structural.stdout || '');
 const compositionPath = resolve(ROOT, ...COMPOSITION_FILE.split('/'));
 if (!warningCountProblem) {
-  const live = parseEvaluatorComposition(structural.stdout || '');
-  if (!Object.keys(live).length) {
-    warningCountProblem = 'could not parse any `[warn] <REQ>:` lines from the run; the composition assertion did not run';
-  } else if (!existsSync(compositionPath)) {
+  if (!existsSync(compositionPath)) {
     warningCountProblem = `${COMPOSITION_FILE} is missing (canonical warning breakdown)`;
   } else {
-    let committedComposition = null;
+    let committed = null;
     try {
-      committedComposition = JSON.parse(readFileSync(compositionPath, 'utf8')).byRequirement;
+      committed = JSON.parse(readFileSync(compositionPath, 'utf8')).byRequirement;
+      if (!committed) warningCountProblem = `${COMPOSITION_FILE} has no byRequirement object`;
     } catch (err) {
       warningCountProblem = `${COMPOSITION_FILE} is not valid JSON (${err.message})`;
     }
-    if (committedComposition) {
-      const drift = diffComposition(live, committedComposition);
-      const liveSum = Object.values(live).reduce((n, v) => n + v, 0);
-      if (liveSum !== liveTotals.warnings) {
-        // A mismatch here means the evaluator's own output is internally inconsistent, or the
-        // warn-line parser has fallen behind its format. Either way the composition figure
-        // cannot be trusted, and saying so beats publishing it.
-        drift.push(`the per-requirement tally sums to ${liveSum} but the totals line says ${liveTotals.warnings} warning(s) - the warn-line parser may no longer match the evaluator's format`);
-      }
+    if (committed) {
+      const drift = compositionProblems({ live: liveComposition, warnings: liveTotals.warnings, committed });
       if (drift.length) {
         warningCountProblem =
           `the warning breakdown does not match ${COMPOSITION_FILE}:\n    - ${drift.join('\n    - ')}\n` +
@@ -189,8 +181,7 @@ if (warningCountProblem) {
   console.error(`
 check: warning-count drift - ${warningCountProblem}`);
 } else {
-  const live = parseEvaluatorComposition(structural.stdout || '');
-  const shape = Object.entries(live).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${v} ${k}`).join(', ');
+  const shape = Object.entries(liveComposition).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${v} ${k}`).join(', ') || 'no warnings';
   console.log(`
 check: warning count ${liveTotals.warnings} matches ${COUNT_FILE}, and its composition (${shape}) matches ${COMPOSITION_FILE}.`);
 }

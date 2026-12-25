@@ -11,8 +11,8 @@ a checked box that was not actually run is not.
 Paste the real output, not a claim that it passed. "Evidence before assertions" is the house rule
 the gate exists to enforce, and it applies to PR descriptions too.
 
-- [ ] `node scripts/check.mjs` - the 15-layer conformance gate, **0 errors** (non-gating warnings
-      are expected; `docs/conformance.md` carries the current count, and the gate now asserts it)
+- [ ] `node scripts/check.mjs` - the 15-layer conformance gate, **0 errors**, and the
+      warning count that `docs/conformance.md` states (the gate asserts both)
 - [ ] `npm test` - the guard and pure-lib unit suites
 - [ ] Site-affecting change: `npm --prefix site run build`, then
       `node scripts/check-rendered-links.mjs site/dist` and

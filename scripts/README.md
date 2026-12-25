@@ -11,7 +11,7 @@ The portable Node tooling behind this plugin's conformance gate, generators, and
 - `check-canonical-links.mjs` - check.mjs layer 12: fails any committed page whose internal link targets a redirect source rather than the canonical destination.
 - `check-changelog.mjs` - check.mjs layer 14: CHANGELOG.md parses to at least one released version and stays shape-consistent with the declared release version (D4).
 - `check-contested.mjs` - check.mjs layer 10: the caveat-first conformance layer for contested lenses (DS-01) - every `caveatFirst: true` framework must lead with its deficiency.
-- `check-counts.mjs` - check.mjs layer 7: verifies the hand-authored README.md count surfaces (badges, lifecycle map, catalog totals) against the machine-readable sources.
+- `check-counts.mjs` - check.mjs layer 7: verifies the hand-authored README.md count surfaces (badges, lifecycle map, catalog totals) against the machine-readable sources, and the wording of the conformance claim on every current page.
 - `check-eval-results.mjs` - gate layer 15: walks `docs/internal/eval-results/` and asserts every scorecard is a paired, well-formed `.md`/`.json` that does not overclaim what the sidecars record.
 - `check-example-coverage.mjs` - the example-coverage ratchet (check.mjs layer 8): fails if any newly shipped skill has no worked example referencing its slug.
 - `check-mermaid.mjs` - check.mjs layer 11: structurally validates every fenced ` ```mermaid ` block in the given files or directories.
