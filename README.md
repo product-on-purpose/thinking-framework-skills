@@ -11,7 +11,7 @@ Every method is reduced to its working mechanism, graded honestly on how strong 
 <p>
   <img src="https://img.shields.io/badge/status-active-success?style=flat-square" alt="Status: Active">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License: Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/version-0.27.1-blue?style=flat-square" alt="Version 0.27.1">
+  <img src="https://img.shields.io/badge/version-0.27.2-blue?style=flat-square" alt="Version 0.27.2">
   <a href="#-conformance-how-this-plugin-is-checked"><img src="https://img.shields.io/badge/checked%20by-agent--skills--toolkit-6b4fa8?style=flat-square" alt="Checked in CI by agent-skills-toolkit"></a>
   <a href="#-the-catalog"><img src="https://img.shields.io/badge/frameworks-66-brightgreen?style=flat-square" alt="Frameworks: 66"></a>
   <a href="#-tools-meta-skills"><img src="https://img.shields.io/badge/tools-4-brightgreen?style=flat-square" alt="Tools: 4"></a>
@@ -450,13 +450,13 @@ What stands behind the result:
 
 ## 📊 Project status
 
-`v0.27.1` - **public and growing.** The library grows additively, and evidence grades are refreshed as the research does. User-facing highlights live in [`RELEASE-NOTES.md`](RELEASE-NOTES.md); the full technical history is in [`CHANGELOG.md`](CHANGELOG.md).
+`v0.27.2` - **public and growing.** The library grows additively, and evidence grades are refreshed as the research does. User-facing highlights live in [`RELEASE-NOTES.md`](RELEASE-NOTES.md); the full technical history is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ### At a glance
 
 |  |  |
 |---|---|
-| **Current version** | [v0.27.1](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.27.1) |
+| **Current version** | [v0.27.2](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.27.2) |
 | **Frameworks** | 66, across 12 cognitive-operation families (59 core + 7 contested lenses) |
 | **Tools** | 4 meta-skills (a router, two applicators, the research engine) |
 | **Recipes** | 9 (skill chains shipped as workflow components), each runnable as a slash command |
@@ -511,6 +511,7 @@ Full detail in [`CHANGELOG.md`](CHANGELOG.md); curated highlights in [`RELEASE-N
 
 | Version | Highlights |
 |---|---|
+| [**0.27.2**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.27.2) | Patch. The plugin no longer carries a quality level from agent-skills-toolkit, because that toolkit is retiring its levels. CI still checks every change, against Standard 0.18. Every skill behaves as before. No eval ran. No evidence grade changes; catalog stays 59 core + 7 contested. |
 | [**0.27.1**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.27.1) | Patch. The library is self-contained: no skill, library page, worked example or engine instruction sends a user to another library. Three skills and nine Showcase examples changed, and nine "not shipped" verdicts were checked again without pm-skills as a reason and hold. No eval ran. No governing-tier changes; catalog stays 59 core + 7 contested. |
 | [**0.27.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.27.0) | Minor. The stakeholder power-interest grid is documented at C and not built, which brings the library to 166 evaluated methods. Every method with a page is linked in `evaluated.json` and `llms-full.txt`, and the gate fails if a new Framework Library page would lack its link. On the docs site, wide diagrams scroll on a small screen instead of shrinking, and the What's new page lists its releases. No eval ran. No governing-tier changes; catalog stays 59 core + 7 contested. |
 | [**0.26.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.26.0) | Minor. The docs site shows what the library evaluated: the map is an evidence atlas of all 165 evaluated methods, every framework page opens with a method label that gives "Do not use when" equal weight, 29 skill pages list the methods folded into them, and each recipe page shows its chain as a relay. Wave 5 adds fifteen registry rows and no skill. No eval ran. No governing-tier changes; catalog stays 59 core + 7 contested. |

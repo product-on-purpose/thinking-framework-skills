@@ -4,15 +4,23 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [0.27.2] - 2026-12-25
+
+**The plugin no longer declares a quality tier, and CI still checks it (#312).** agent-skills-toolkit, which checks this plugin's structure, is retiring its Bronze, Silver and Gold tiers. The plugin now names the rules it keeps instead of a level. Every skill behaves as before, no evidence grade changes, and the registry stays at 166 evaluated methods. No eval ran.
+
+**Why a patch.** The release changes how the plugin is checked and described. It adds no skill, tool or registry row, and nothing existing breaks. In the published manifest files, the `tier` field is gone.
+
+**Standard re-pin review: both dials moved.** `library.json` goes from Standard 0.17 to 0.18, and CI goes from agent-skills-toolkit v1.22.0 to v1.24.0 (`b703d79`).
+
 ### Added
 
-- **A test keeps the library self-contained.** `tests/standalone-library.test.mjs` fails if a skill, library page, worked example, recipe, published data file or engine file names pm-skills. Past release notes, dated records and the README author line may still name it.
+- **A test keeps the library self-contained (#311).** `tests/standalone-library.test.mjs` fails if a skill, library page, worked example, recipe, published data file or engine file names pm-skills. Past release notes, dated records and the README author line may still name it.
 
 ### Changed
 
-- **CI now checks with agent-skills-toolkit v1.24.0 (`b703d79`).** The earlier pin was v1.22.0 (`49a03e0`). v1.24.0 is the first release that knows Standard edition 0.18, and it reports 0 errors and 0 warnings here.
-- **The trust page says that the catalog changed after the 2026-12-07 run.** The entries for five skills changed some of their "when not to use", anti-trigger or overlap lines in v0.26.0 and v0.27.1. No skill's description changed, and no eval ran.
-- **The plugin no longer declares a conformance tier, because agent-skills-toolkit is retiring its tiers.** The `tier` field is gone from `library.json` and its 92 components, and `library.json` declares Standard 0.18, the edition that makes the field optional. The README badge and the conformance page now say what is checked instead of naming a level. CI still runs the toolkit with 0 errors: its 13 core rules, plus the house rules this plugin keeps in the new `askit.config.json` (G4, S1, S3, S4, S5, S6 and S7). A skill whose name differs from its folder still fails the check. The toolkit's other house rules no longer run, such as the ones for folder READMEs, docs frontmatter and script headers. The gate's warning count goes from 7 to 0, because the rule behind those warnings (`U5`, description quality) is one of them. The gate now fails if a current page claims a tier or names another Standard edition. Every skill behaves as before, and no skill file changed. The evidence tiers that grade each method are a different thing and did not change.
+- **CI now checks with agent-skills-toolkit v1.24.0 (`b703d79`) (#312).** The earlier pin was v1.22.0 (`49a03e0`). v1.24.0 is the first release that knows Standard edition 0.18, and it reports 0 errors and 0 warnings here.
+- **The trust page says that the catalog changed after the 2026-12-07 run (#311).** The entries for five skills changed some of their "when not to use", anti-trigger or overlap lines in v0.26.0 and v0.27.1. No skill's description changed, and no eval ran.
+- **The plugin no longer declares a conformance tier, because agent-skills-toolkit is retiring its tiers (#312).** The `tier` field is gone from `library.json` and its 92 components, and `library.json` declares Standard 0.18, the edition that makes the field optional. The README badge and the conformance page now say what is checked instead of naming a level. CI still runs the toolkit with 0 errors: its 13 core rules, plus the house rules this plugin keeps in the new `askit.config.json` (G4, S1, S3, S4, S5, S6 and S7). A skill whose name differs from its folder still fails the check. The toolkit's other house rules no longer run, such as the ones for folder READMEs, docs frontmatter and script headers. The gate's warning count goes from 7 to 0, because the rule behind those warnings (`U5`, description quality) is one of them. The gate now fails if a current page claims a tier or names another Standard edition. Every skill behaves as before, and no skill file changed. The evidence tiers that grade each method are a different thing and did not change.
 
 ## [0.27.1] - 2026-12-24
 
@@ -1066,7 +1074,8 @@ The advisor-credibility milestone: the authored behavioral eval cases become an 
 - An Astro Starlight docs site (per-framework pages with 4-layer progressive disclosure, learning tracks, exploration lenses, an interactive chooser, an aggregated graded bibliography), deployed to GitHub Pages.
 - Listed in the Product on Purpose marketplace. Apache-2.0.
 
-[unreleased]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.27.1...HEAD
+[unreleased]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.27.2...HEAD
+[0.27.2]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.27.1...v0.27.2
 [0.27.1]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.27.0...v0.27.1
 [0.27.0]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.26.0...v0.27.0
 [0.26.0]: https://github.com/product-on-purpose/thinking-framework-skills/compare/v0.25.0...v0.26.0
