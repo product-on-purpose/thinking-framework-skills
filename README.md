@@ -12,7 +12,7 @@ Every method is reduced to its working mechanism, graded honestly on how strong 
   <img src="https://img.shields.io/badge/status-active-success?style=flat-square" alt="Status: Active">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/version-0.27.1-blue?style=flat-square" alt="Version 0.27.1">
-  <a href="#-conformance-what-advanced-gold-tier-means"><img src="https://img.shields.io/badge/tier-advanced%20(Gold)-B8860B?style=flat-square" alt="Conformance tier: advanced (Gold)"></a>
+  <a href="#-conformance-how-this-plugin-is-checked"><img src="https://img.shields.io/badge/checked%20by-agent--skills--toolkit-6b4fa8?style=flat-square" alt="Checked in CI by agent-skills-toolkit"></a>
   <a href="#-the-catalog"><img src="https://img.shields.io/badge/frameworks-66-brightgreen?style=flat-square" alt="Frameworks: 66"></a>
   <a href="#-tools-meta-skills"><img src="https://img.shields.io/badge/tools-4-brightgreen?style=flat-square" alt="Tools: 4"></a>
   <a href="#-recipes"><img src="https://img.shields.io/badge/recipes-9-brightgreen?style=flat-square" alt="Recipes: 9"></a>
@@ -35,7 +35,7 @@ Every method is reduced to its working mechanism, graded honestly on how strong 
 - [Recipes](#-recipes)
 - [Find your way in](#-find-your-way-in)
 - [Documentation](#-documentation)
-- [Conformance: what advanced (Gold) tier means](#-conformance-what-advanced-gold-tier-means)
+- [Conformance: how this plugin is checked](#-conformance-how-this-plugin-is-checked)
 - [Project status](#-project-status)
   - [At a glance](#at-a-glance) · [Repo structure](#repo-structure) · [Changelog](#changelog)
 - [Contributing](#-contributing)
@@ -427,37 +427,22 @@ Browse them on the [live site](https://thinking-framework-skills.productonpurpos
 
 ---
 
-## 🥇 Conformance: what advanced (Gold) tier means
+## ✅ Conformance: how this plugin is checked
 
-This plugin is built to the [agent-skills-toolkit](https://github.com/product-on-purpose/agent-skills-toolkit) **Advanced Skill Library Standard**, which grades a skill library on three tiers. Each tier includes everything below it:
+**Checked in CI by agent-skills-toolkit, 0 errors.** Every pull request runs the 13 core rules of [agent-skills-toolkit](https://github.com/product-on-purpose/agent-skills-toolkit), plus the house rules G4, S1, S3, S4, S5, S6 and S7. The core rules ask whether a plugin works. House rules are the toolkit's own conventions, and this plugin keeps the seven that catch a broken reference or a stale file. They are named in [`askit.config.json`](askit.config.json).
 
-| Tier | Name | What it certifies |
-|---|---|---|
-| 🥇 | **Advanced (Gold)** | The plugin proves itself - it ships CI that runs the Standard's own validators against it and passes (self-hosting), generates its `INDEX.md` and native manifests from a single authored source, and maintains release notes and a deprecation policy. |
-| 🥈 | **Convergent (Silver)** | The plugin declares its agent targets and emits each higher-order component (commands, workflows, chain contracts) correctly for both Claude Code and Codex, with a manifest that matches what is on disk. |
-| 🥉 | **Universal (Bronze)** | The skills are portable - valid frontmatter, an `AGENTS.md`, a manifest, references one level deep - so the identical files run on any agentskills.io-compatible agent. |
+**Two dials, and the difference matters.** The *pinned toolkit* is which validator runs, and [`.github/workflows/ci.yml`](.github/workflows/ci.yml) pins the exact commit. The *declared Standard* is which edition of the rules the library holds itself to: `library.json` sets `"standard": "0.18"`. A newer validator can run against an older declared edition, because it holds findings from later rules at `warn` rather than counting them as failures. Today the run reports **0 errors and 0 warnings**.
 
-`thinking-framework-skills` validates at **advanced (Gold) with 0 errors against Standard 0.17**, the version it declares (`library.json` sets `"standard": "0.17"`). [`.github/workflows/ci.yml`](.github/workflows/ci.yml) pins the exact toolkit commit CI grades with, and that commit is deliberately **newer** than the declared Standard.
+**One rule is left off on purpose.** The toolkit's `U5` rule scores how well a description invites use. The seven [contested lenses](#-the-catalog) score low on it, because their descriptions lead with an evidence caveat instead of a trigger phrase. This page used to carry seven warnings for that. `U5` is a house rule, so it no longer runs here, and the caveats stay as they were.
 
-**Two dials, and the difference matters.** The *pinned toolkit* is which validator runs. The *declared Standard* is which version of the rules the library holds itself to. Running a newer validator against an older declared Standard is supported by design: findings from rules introduced after the declared version are held at `warn` rather than counted as failures. At the current pin (Standard 0.17), that mechanism has no post-0.8 documentation debt left to hold: the run reports **0 errors and 7 warnings**, and every one of the 7 is the deliberate `U5` exception below, not version-ceiling debt.
+What stands behind the result:
 
-**What those warnings are, because a number without an explanation is not a disclosure.**
-
-- **0 are post-0.8 documentation requirements** (`G8` folder READMEs, `G7` docs frontmatter, `G10` Diataxis coverage, `G4` index drift), introduced at Standard 0.10 and later. That debt is fully paid off as of the Standard 0.17 re-pin: the 74 folder `README.md` files added across the plugin closed the `G8` gap, and `G4`/`G7`/`G10` were already clean. The one surviving counterfactual from before that re-pin, kept for the record: measured, declaring 0.13 instead returns convergent with 84 errors, which is why a Standard re-pin is always a deliberate project rather than a version bump.
-- **7 are `U5`** (description quality) on the seven [contested lenses](#-the-catalog), and they score low for the reason those skills exist: their descriptions lead with an evidence caveat instead of a trigger phrase, which a heuristic tuned for discoverability penalizes. The library keeps the caveat and carries the warnings rather than rewording seven descriptions to score better than they deserve.
-
-The error count is the number that gates, and it is zero. (For the record: the run was `0 errors, 0 warnings` through v0.10.0, became `0 errors, 7 warnings` when the contested lenses shipped in v0.11.0, and became `0 errors, 128 warnings` when the toolkit pin moved forward in v0.13.x, became `0 errors, 129 warnings` when the troubleshooting page shipped without taxonomy frontmatter, became `0 errors, 90 warnings` when the `G9` docblock sweep paid off all 39 source-docblock warnings, became `0 errors, 89 warnings` when `docs/reference/` gave the Diataxis reference quadrant its first page, and became `0 errors, 7 warnings` when the Standard 0.17 re-pin shipped the 74 folder READMEs that closed the remaining `G4`/`G7`/`G8`/`G10` gaps.)
-
-The Standard itself moves faster than this library re-pins, and that is a deliberate choice rather than an oversight: re-pinning is a release-sized decision here, so the tier claim above always names the Standard version it holds at rather than implying the newest one. Graded against a newer Standard, the result will differ until the next re-pin. Concretely, it earns Gold through:
-
-- **Self-hosting CI that passes.** Every pull request runs [`scripts/check.mjs`](scripts/check.mjs) (the Standard's validators) via [`.github/workflows/ci.yml`](.github/workflows/ci.yml), and `check` is a required status check on `main`. The same one command reproduces the result locally.
+- **The check runs on every pull request.** [`scripts/check.mjs`](scripts/check.mjs) runs the toolkit's rules and fourteen further layers written for this repo, and `check` is a required status check on `main`. The same one command reproduces the result locally.
 - **Generated INDEX and manifests.** [`INDEX.md`](INDEX.md), `.claude-plugin/plugin.json`, the Codex manifest, and `manifest.generated.json` are all generated from the authored [`library.json`](library.json) and drift-checked; a hand-edit is a CI error.
-- **Curated release notes.** [`RELEASE-NOTES.md`](RELEASE-NOTES.md) is maintained separately from the technical [`CHANGELOG.md`](CHANGELOG.md).
-- **Deprecation policy** and all Bronze and Silver requirements, by inclusion.
+- **Curated release notes.** [`RELEASE-NOTES.md`](RELEASE-NOTES.md) is maintained separately from the technical [`CHANGELOG.md`](CHANGELOG.md), and the gate fails if the two disagree about the latest version.
+- **Test cases for every skill.** Every skill carries its own `eval/cases.md`, and the gate checks that each one is well formed.
 
-Two Gold checks are **not applicable** here, and the library says so rather than papering over it: **hook documentation** and **chain/hook eval coverage** apply only to plugins that ship hooks or chained components. This library ships neither - its recipes are workflow chains of independent skills, not runtime chain contracts - so those checks pass vacuously. Every skill still carries its own `eval/cases.md`.
-
-> Full breakdown, check by check: [`docs/conformance.md`](docs/conformance.md) (also the canonical list of all `check.mjs` gate layers and how they relate to the Standard's G1-G7 Gold requirements). The Standard itself: [agent-skills-toolkit / STANDARD.md](https://github.com/product-on-purpose/agent-skills-toolkit/blob/main/STANDARD.md).
+> Full breakdown, rule by rule and layer by layer: [`docs/conformance.md`](docs/conformance.md). The Standard itself: [agent-skills-toolkit / STANDARD.md](https://github.com/product-on-purpose/agent-skills-toolkit/blob/main/STANDARD.md).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -477,7 +462,7 @@ Two Gold checks are **not applicable** here, and the library says so rather than
 | **Recipes** | 9 (skill chains shipped as workflow components), each runnable as a slash command |
 | **Commands** | 10 (one per recipe, plus `/think-research-framework`) |
 | **Subagents** | 3 for Claude Code (the research engine and two recipes: `think-stress-test-decision`, `think-audit-reasoning`) |
-| **Conformance** | [advanced (Gold)](#-conformance-what-advanced-gold-tier-means) at Standard 0.17 - **0 errors**, 7 non-gating warnings (0 post-0.8 docs rules held at warn, 7 caveat-first lenses), self-hosting CI |
+| **Structure check** | [Checked in CI by agent-skills-toolkit](#-conformance-how-this-plugin-is-checked), 0 errors, against Standard 0.18: its 13 core rules, plus the house rules G4, S1, S3, S4, S5, S6 and S7. Reproduce with `npm run check` |
 | **Evidence** | 11 skills at `S` / `S-M` tier; every skill graded and sourced |
 | **Spec** | [agentskills.io](https://agentskills.io/specification) |
 | **License** | [Apache-2.0](LICENSE) |
@@ -501,6 +486,7 @@ thinking-framework-skills/
 │   └── internal/            #   AUTHORING.md, specs/, release-plans/, research/
 ├── .github/workflows/       # CI: the self-hosting conformance gate + Pages deploy
 ├── library.json             # Authored manifest (the canonical component index)
+├── askit.config.json        # The agent-skills-toolkit house rules this plugin keeps
 ├── INDEX.md                 # Generated catalog index (drift-checked)
 ├── CHANGELOG.md             # Technical version history
 ├── RELEASE-NOTES.md         # Curated, user-facing release highlights

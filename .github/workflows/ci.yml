@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: product-on-purpose/agent-skills-toolkit
-          ref: 49a03e01f43455fbd614f2a0aa1a0f89f5bc96ee
+          ref: b703d7988349ac085416e44678f00ba8e3157194
           path: .agent-skills-toolkit
 
       - name: Setup Node (pinned via .nvmrc)

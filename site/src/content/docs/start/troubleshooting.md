@@ -46,8 +46,8 @@ Two specific behaviours that are **intended**, in case they look like faults:
 
 The gate runs the Standard's validators rather than holding its own copy, so it needs a toolkit checkout. If you see `agent-skills-toolkit (the validators) not found`, clone the ref that CI pins (it is in `.github/workflows/ci.yml`) into `.agent-skills-toolkit/` and run `npm ci` inside it.
 
-**Grade against the pinned ref, not an arbitrary checkout.** The Standard grows faster than this library re-pins, so a newer toolkit reports whole check families CI does not, and the run will look alarming for no reason.
+**Grade against the pinned ref, not an arbitrary checkout.** The toolkit grows faster than this library re-pins, so a newer one can report findings CI does not, and the run will look alarming for no reason.
 
-A run reporting **warnings** is not a failure: errors gate, warnings do not. See [conformance](https://github.com/product-on-purpose/thinking-framework-skills/blob/main/docs/conformance.md) for what the current warnings are and why they are carried deliberately.
+**Errors** always fail the gate. A **warning** fails it only when the number of warnings differs from the committed count. See [conformance](https://github.com/product-on-purpose/thinking-framework-skills/blob/main/docs/conformance.md) for the current count and how a new warning is recorded.
 
 The full contributor-facing version of this page, including every gate-layer failure and its fix, lives in [`docs/troubleshooting.md`](https://github.com/product-on-purpose/thinking-framework-skills/blob/main/docs/troubleshooting.md).

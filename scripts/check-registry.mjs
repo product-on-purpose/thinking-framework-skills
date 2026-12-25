@@ -44,11 +44,11 @@
 //                  (identity.status active/deprecated/archived, never draft/experimental), and
 //                  a skill with both eval stamps at measured-* carries maturity: measured.
 //  10. Workflows mirror (SPEC-09) - library.json components.workflows and _workflows/ describe
-//                  the same set, both directions. The toolkit's equivalent (ADR 0047, S3) is capped
-//                  at warn until Standard 0.15; this repo pins 0.8, so this local copy gates today.
+//                  the same set, both directions. The toolkit's equivalent (ADR 0047, S3) gates here
+//                  too, because askit.config.json sets S3 to error. This copy needs no toolkit.
 //  11. Manifest roster (SPEC-06, roadmap C1-4) - manifest.generated.json still names every on-disk
 //                  skill and command with its current path, description and maps-to, and carries
-//                  library.json's name / version / tier / standard. Field equality, no toolkit
+//                  library.json's name / version / standard and no tier. Field equality, no toolkit
 //                  needed; CI's regenerate-and-diff step is the byte-exact half.
 //  12. Confirm-note ratchet (2026-10-17) - the count of unresolved "confirm ... before a public
 //                  claim" notes across skill and library dossiers equals the committed baseline
@@ -307,9 +307,9 @@ for (const dir of readdirSync(resolve(ROOT, 'skills'))) {
 
 // --- 10. Workflows mirror (SPEC-09 phase 1a) --------------------------------
 // library.json's declared workflows and _workflows/ must describe the same set, both directions.
-// The toolkit enforces this too (ADR 0047, S3), but caps the finding at "warn" until a consumer
-// pins Standard 0.15 - and this repo pins 0.8, so the toolkit's version will not gate here for as
-// long as that holds. This gates today. Rules live in scripts/lib/workflow-mirror-lib.mjs.
+// The toolkit enforces this too (ADR 0047, S3), and askit.config.json sets S3 to error, so both
+// gate. This copy runs without a toolkit on disk, and it keeps gating if the config ever drops S3.
+// Rules live in scripts/lib/workflow-mirror-lib.mjs.
 {
   const lib = JSON.parse(readFileSync(resolve(ROOT, 'library.json'), 'utf8'));
   const declaredEntries = lib?.components?.workflows ?? [];
@@ -345,7 +345,7 @@ for (const dir of readdirSync(resolve(ROOT, 'skills'))) {
   if (!existsSync(manifestPath)) {
     fail('manifest: manifest.generated.json is missing.');
   } else {
-    const expected = { spine: { name: lib.name, version: lib.version, tier: lib.tier, standard: lib.standard }, skills, commands };
+    const expected = { spine: { name: lib.name, version: lib.version, standard: lib.standard }, skills, commands };
     for (const p of checkManifestRoster(JSON.parse(readFileSync(manifestPath, 'utf8')), expected)) fail(p);
   }
 }

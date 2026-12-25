@@ -78,4 +78,4 @@ implementation:
   skill_path: skills/think-backcasting/SKILL.md
   references_path: skills/think-backcasting/references/
   evidence_path: skills/think-backcasting/evidence/dossier.md
-  evals_path: skills/think-backcasting/eval/   # harness deferred to the Silver climb
+  evals_path: skills/think-backcasting/eval/   # harness deferred

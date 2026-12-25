@@ -79,4 +79,4 @@ implementation:
   skill_path: skills/think-iceberg-model/SKILL.md
   references_path: skills/think-iceberg-model/references/
   evidence_path: skills/think-iceberg-model/evidence/dossier.md
-  evals_path: skills/think-iceberg-model/eval/   # deferred to the Silver climb
+  evals_path: skills/think-iceberg-model/eval/   # harness deferred

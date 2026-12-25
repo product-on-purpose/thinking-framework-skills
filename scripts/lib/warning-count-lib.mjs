@@ -4,7 +4,7 @@
 // what-it-is:   the parser for the toolkit evaluator's totals and per-requirement tally, plus the
 //               list of every place the gate's numbers are published in prose.
 // what-it-does: reads `N error(s), M warning(s).` and the `[warn] <REQ>:` lines out of an evaluator
-//               run, derives the post-0.8 documentation subtotal, and names each present-tense
+//               run, compares the breakdown with the committed one, and names each present-tense
 //               published claim as a {label, where, pattern} surface that check-counts.mjs can
 //               assert with checkCountSurface.
 // why:          this number has gone stale FOUR times - at v0.11.0 when the contested lenses
@@ -15,35 +15,37 @@
 //               stale on N-1 of them, and CI already runs the evaluator, so the figure can be
 //               ASSERTED instead of re-typed.
 //
-//               The fourth time exposed a gap in the third fix: only the headline TOTAL was
-//               asserted. The three figures quoted BESIDE it - the post-0.8 subtotal, the
-//               per-requirement breakdown, and the Standard-0.13 counterfactual - were published
-//               in six live places and asserted in none, so the sweep would have left six freshly
-//               false sentences behind a green gate. They are asserted now too.
+//               The fourth time also showed that a TOTAL alone is not enough: the breakdown
+//               published beside it can go stale while the total still matches. So the
+//               per-requirement tally is asserted too, in both directions.
 // used-by:      scripts/check-counts.mjs; scripts/check.mjs; tests/warning-count-lib.test.mjs
 //
 // Two canonical files, each with one job:
 //   docs/internal/gate-warning-count.txt   the headline TOTAL, one integer. check.mjs proves a
 //                                          live run still matches it.
-//   docs/internal/gate-composition.json    the BREAKDOWN and the 0.13 counterfactual. check.mjs
-//                                          proves the live per-requirement tally matches, and
-//                                          that it sums to the total above.
-// The subtotal is DERIVED from the breakdown rather than stored, so the two cannot disagree.
+//   docs/internal/gate-composition.json    the BREAKDOWN per requirement. check.mjs proves the
+//                                          live tally matches, and that it sums to the total above.
 //
-// A deliberate non-goal: the HISTORICAL provenance sentences in README.md and
-// docs/conformance.md (how the count moved 0 -> 7 -> 128 -> 129 -> 90) are dated records. They
-// must keep their original numbers, so every pattern below matches only the present-tense claim.
+// Both read zero since 2026-12-25. The seven warnings before that came from U5 (description
+// quality), which is a house rule, and this plugin does not name U5 in askit.config.json. An empty
+// breakdown is therefore a valid state, and compositionProblems below is what keeps "no warnings"
+// apart from "the parser found nothing".
+//
+// Two more figures were published beside the total until 2026-12-25: a subtotal of documentation
+// warnings held back by the declared Standard edition, and a count of errors under an older
+// edition. Neither page states them any more, so their surfaces are gone from this file.
+//
+// A deliberate non-goal: the HISTORICAL provenance paragraph in docs/conformance.md (how the count
+// moved 0 -> 7 -> 128 -> 129 -> 90 and on) is a dated record. It must keep its original numbers,
+// so every pattern below matches only the present-tense claim.
+// docs/internal/backlog.md and the earlier reviews in docs/internal/release-process.md are dated
+// records as well, and are not surfaces for the same reason.
 // The same applies to site/src/content/docs/changelog/full.md, a dated mirror, which is out of
 // scope for every surface here.
 // =============================================================================
 
 export const COUNT_FILE = 'docs/internal/gate-warning-count.txt';
 export const COMPOSITION_FILE = 'docs/internal/gate-composition.json';
-
-// Requirement ids introduced at Standard 0.10 and later, held at `warn` by the declared-version
-// ceiling. Everything else in the tally (today: U5, the caveat-first description scores) is NOT
-// post-0.8 debt and must not be counted into that subtotal.
-const POST_08_PREFIX = /^G\d+$/;
 
 // The evaluator ends with a line of exactly `N error(s), M warning(s).`. Anchored to a whole
 // line so an individual `[warn]` message that happens to say "warning(s)" cannot match.
@@ -67,11 +69,6 @@ export const WARNING_SURFACES = [
     pattern: /the run reports \*\*0 errors and (\d+) warnings\*\*/g,
   },
   {
-    label: 'README conformance summary row',
-    where: 'README.md',
-    pattern: /\*\*0 errors\*\*, (\d+) non-gating warnings/g,
-  },
-  {
     label: 'conformance current-run claim',
     where: 'docs/conformance.md',
     pattern: /\*\*The current run: 0 errors, (\d+) warnings\.\*\*/g,
@@ -79,75 +76,16 @@ export const WARNING_SURFACES = [
   {
     label: 'conformance reproduce block',
     where: 'docs/conformance.md',
-    pattern: /`Tier: advanced` with `0 error\(s\), (\d+) warning\(s\)`/g,
-  },
-  {
-    label: 'release-process debt measurement',
-    where: 'docs/internal/release-process.md',
-    pattern: /returns advanced \/ 0 errors \/ (\d+) warnings/g,
-  },
-  {
-    label: 'backlog Standard-pin measurement',
-    where: 'docs/internal/backlog.md',
-    pattern: /returns advanced with 0 errors and (\d+) warnings/g,
-  },
-];
-
-// The post-0.8 documentation subtotal, published beside the total and previously asserted nowhere.
-// Derived from the committed breakdown, never stored twice.
-export const POST_08_SURFACES = [
-  {
-    label: 'README post-0.8 subtotal',
-    where: 'README.md',
-    pattern: /\*\*(\d+) are post-0\.8 documentation requirements\*\*/g,
-  },
-  {
-    label: 'README conformance summary parenthetical',
-    where: 'README.md',
-    pattern: /\((\d+) post-0\.8 docs rules held at warn/g,
-  },
-  {
-    label: 'conformance post-0.8 subtotal',
-    where: 'docs/conformance.md',
-    pattern: /\*\*(\d+) are post-0\.8 documentation requirements\*\*/g,
-  },
-];
-
-// The Standard-0.13 counterfactual. It cannot be asserted against a normal run - producing it
-// requires temporarily declaring 0.13, which CI must not do - so the canonical value is
-// hand-measured at each cut and these surfaces are asserted against THAT. The gate therefore
-// proves the prose agrees with the recorded measurement, not that the measurement is current;
-// re-measuring is a release-process step, and gate-composition.json says so in those words.
-export const ERRORS_AT_013_SURFACES = [
-  {
-    label: 'README 0.13 counterfactual',
-    where: 'README.md',
-    pattern: /declaring 0\.13 instead returns convergent with (\d+) errors/g,
-  },
-  {
-    label: 'conformance 0.13 counterfactual',
-    where: 'docs/conformance.md',
-    pattern: /returns \*\*convergent, (\d+) errors, 7 warnings\*\*/g,
-  },
-  {
-    label: 'release-process 0.13 counterfactual',
-    where: 'docs/internal/release-process.md',
-    pattern: /returns convergent \/ (\d+) errors/g,
-  },
-  {
-    label: 'backlog 0.13 counterfactual',
-    where: 'docs/internal/backlog.md',
-    pattern: /returns convergent with (\d+) errors/g,
+    pattern: /Expected: `0 error\(s\), (\d+) warning\(s\)\.`/g,
   },
 ];
 
 /**
  * Tally an evaluator run's `[warn] <REQ>: ...` lines by requirement id.
  *
- * Returns {} for text with no warn lines, which the caller must treat as suspicious rather than
- * as "zero warnings": a parser that silently yields nothing would let the composition assertion
- * pass forever without checking anything, which is the failure mode parseEvaluatorTotals'
- * null-return already guards against on the totals line.
+ * Returns {} for text with no warn lines. That is ambiguous on its own - a clean run, or a parser
+ * that has fallen behind the format - so the caller must weigh it against the totals line.
+ * compositionProblems does that.
  */
 export function parseEvaluatorComposition(text) {
   const out = {};
@@ -156,13 +94,6 @@ export function parseEvaluatorComposition(text) {
     if (m) out[m[1]] = (out[m[1]] || 0) + 1;
   }
   return out;
-}
-
-/** The post-0.8 documentation subtotal: every G-prefixed requirement in the breakdown. */
-export function postStandard08(byRequirement) {
-  return Object.entries(byRequirement || {})
-    .filter(([req]) => POST_08_PREFIX.test(req))
-    .reduce((n, [, count]) => n + count, 0);
 }
 
 /**
@@ -183,6 +114,27 @@ export function diffComposition(live, committed) {
     if (!c) problems.push(`${req}: the run reports ${l} warning(s) but ${COMPOSITION_FILE} does not list ${req} at all`);
     else if (!l) problems.push(`${req}: ${COMPOSITION_FILE} says ${c} but the run reports none - if the debt was paid off, remove ${req} from the breakdown and update the prose`);
     else problems.push(`${req}: the run reports ${l} warning(s) but ${COMPOSITION_FILE} says ${c}`);
+  }
+  return problems;
+}
+
+/**
+ * Everything wrong with one run's breakdown: against its own totals line, then against the
+ * committed breakdown.
+ *
+ * The totals line decides what an empty tally means. With 0 warnings an empty tally is the clean
+ * run it looks like. With any other total it means the `[warn]` parser no longer matches the
+ * evaluator's output, and treating that as "no warnings" would let this assertion pass forever
+ * without comparing anything.
+ */
+export function compositionProblems({ live, warnings, committed }) {
+  const sum = Object.values(live || {}).reduce((n, v) => n + v, 0);
+  if (sum === 0 && warnings > 0) {
+    return [`could not parse any \`[warn] <REQ>:\` line although the totals line says ${warnings} warning(s); the composition was not compared`];
+  }
+  const problems = diffComposition(live, committed);
+  if (sum !== warnings) {
+    problems.push(`the per-requirement tally sums to ${sum} but the totals line says ${warnings} warning(s) - the warn-line parser may no longer match the evaluator's format`);
   }
   return problems;
 }

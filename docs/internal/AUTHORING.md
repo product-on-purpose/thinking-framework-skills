@@ -64,10 +64,10 @@ skills/think-<method>/
    CI enforces shipped-entry <-> skill-dir parity both ways and tier consistency, so a skill without a matching entry (or a tier that disagrees with the SKILL.md `evidence-tier`) fails the gate. Each generator also takes `--check`, which is exactly what CI runs; if you are unsure whether you missed one, run the gate rather than guessing.
 9. **Validate to zero errors at the conformance gate:**
    ```
-   node scripts/check.mjs        # advanced tier at Standard 0.8, 0 errors (a three-figure count of non-gating warnings is expected; docs/conformance.md has the number)
+   node scripts/check.mjs        # 0 errors, and the warning count that docs/conformance.md states
    npm test                      # the node --test suites
    ```
-   The gate resolves the `agent-skills-toolkit` at the CI-pinned ref (clone it next to this repo, or as a `.agent-skills-toolkit` worktree). Require `advanced` and `0 error(s)` across every layer. Do **not** require zero warnings: post-0.8 documentation rules are held at `warn` by the declared-version ceiling and the seven caveat-first lenses each carry a `U5`, so a green run is a three-figure warning count. Errors gate; warnings do not. For a site-affecting change also run `npm --prefix site run build` and the link/route guards (`scripts/check-rendered-links.mjs`, `scripts/check-route-parity.mjs`). Fix anything flagged.
+   The gate resolves the `agent-skills-toolkit` at the CI-pinned ref (clone it next to this repo, or as a `.agent-skills-toolkit` worktree). Require `0 error(s)` and a green result from every layer. A toolkit warning is not an error, but the gate compares the number of warnings with the committed count, so a new one fails the run until you fix it or record it (see [conformance](../conformance.md)). A contested lens may lead with its caveat: the toolkit rule that would mark its description down (`U5`) is not switched on here. For a site-affecting change also run `npm --prefix site run build` and the link/route guards (`scripts/check-rendered-links.mjs`, `scripts/check-route-parity.mjs`). Fix anything flagged.
 10. **Commit** on a branch, open a PR, merge. Then record the method as `shipped` in the registry status (the catalog/roadmap is the generated view of it).
 
 > **Vetting a candidate first.** Rather than research a method by hand, run the `think-research-framework` engine (the `/think-research-framework` command, or its subagent): it grades the evidence conservatively, proves distinctness against the catalog, drafts the dossier to `frameworks/_proposed/<slug>/`, and prints a schema-valid proposed registry entry. It never writes the registry - you admit the entry, then build the skill with the loop above. Note the **frameworks vs tools** split: a graded thinking method gets a registry entry and ships under `/frameworks/`; a meta-skill (router/applicator like the advisor, top3, random-frameworks, or the engine itself) gets NO registry entry, is added to the `META_SKILLS` set in `check-registry.mjs` + `gen-recommendable.mjs`, and renders under `/tools/`.
@@ -78,7 +78,7 @@ skills/think-<method>/
 
 `library.json` (repo root) is the **hand-authored source of truth** for the library: the
 plugin identity (name, version, description, license, keywords), the build/distribution
-settings (the `standard` version, `tier`, the `think-` install `prefix`, the `agent-targets`),
+settings (the `standard` version, the `think-` install `prefix`, the `agent-targets`),
 and the roster - `components.skills`, each entry wiring a `name` to its `SKILL.md` `path`.
 Edit it directly when you add, rename, retire, or re-grade a skill (the per-skill loop above,
 step 8). A stale or wrong entry here silently drops a skill from the docs site and the
@@ -146,7 +146,7 @@ Applied 2026-10-20 to four skills: `think-brainwriting`, `think-veil-of-ignoranc
 
 - A working session is not "done" unless it changed a file under `skills/` or committed product. Design-only sessions end by naming the single next build action, not a new decision.
 - Reject any proposal to add a meta-skill pipeline, schema enforcement, catalog generators, CI, or more governance until a concrete pain from a shipped skill demands it. The template + this loop + the evaluator are the whole system for now. (Realized exception, 2026-06-01: `think-framework-advisor` is a router whose one unforgivable failure is naming a skill that does not exist, so it ships with `scripts/gen-recommendable.mjs` - a tiny, single-purpose generator that derives the valid-name set from `library.json` + frontmatter. That is the "concrete pain demanded it" bar being met, not a general license to add generators.)
-- Open questions (license confirmation, MVP weighting, the Silver climb, going public) are parallel/later, never gates on the next skill.
+- Open questions (license confirmation, MVP weighting, going public) are parallel/later, never gates on the next skill.
 
 ---
 

@@ -6,11 +6,9 @@
 // what-it-does: given the declared names and the on-disk names, returns problem strings.
 // why:          a workflow on disk but undeclared ships invisibly to installers; a declared
 //               workflow with no file cannot be delivered. The toolkit enforces this too
-//               (agent-skills-toolkit ADR 0047, S3), but its finding is CAPPED AT WARN until a
-//               consumer pins Standard 0.15 - and this repo pins 0.8. So the toolkit's version
-//               will not gate here for as long as the pin holds, which could be several releases.
-//               This local copy gates today. Same argument that justifies check-counts guarding
-//               README surfaces the toolkit does not read.
+//               (agent-skills-toolkit ADR 0047, S3), and it gates here because askit.config.json
+//               sets S3 to error. S3 is a house rule, so it stops running if that line is ever
+//               dropped. This local copy gates either way, and it needs no toolkit on disk.
 // used-by:      scripts/check-registry.mjs (gate layer 3, section 10);
 //               tests/workflow-mirror-lib.test.mjs
 //

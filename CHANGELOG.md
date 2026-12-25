@@ -10,7 +10,9 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Changed
 
+- **CI now checks with agent-skills-toolkit v1.24.0 (`b703d79`).** The earlier pin was v1.22.0 (`49a03e0`). v1.24.0 is the first release that knows Standard edition 0.18, and it reports 0 errors and 0 warnings here.
 - **The trust page says that the catalog changed after the 2026-12-07 run.** The entries for five skills changed some of their "when not to use", anti-trigger or overlap lines in v0.26.0 and v0.27.1. No skill's description changed, and no eval ran.
+- **The plugin no longer declares a conformance tier, because agent-skills-toolkit is retiring its tiers.** The `tier` field is gone from `library.json` and its 92 components, and `library.json` declares Standard 0.18, the edition that makes the field optional. The README badge and the conformance page now say what is checked instead of naming a level. CI still runs the toolkit with 0 errors: its 13 core rules, plus the house rules this plugin keeps in the new `askit.config.json` (G4, S1, S3, S4, S5, S6 and S7). A skill whose name differs from its folder still fails the check. The toolkit's other house rules no longer run, such as the ones for folder READMEs, docs frontmatter and script headers. The gate's warning count goes from 7 to 0, because the rule behind those warnings (`U5`, description quality) is one of them. The gate now fails if a current page claims a tier or names another Standard edition. Every skill behaves as before, and no skill file changed. The evidence tiers that grade each method are a different thing and did not change.
 
 ## [0.27.1] - 2026-12-24
 

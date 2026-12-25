@@ -75,7 +75,7 @@ test('the name is the basename, not frontmatter', () => {
 // --- entry shape ------------------------------------------------------------------------------
 
 test('a well-formed entry passes', () => {
-  const entries = [{ name: 'think-pdca-a3', path: '_workflows/think-pdca-a3.md', version: '0.1.0', tier: 'convergent', status: 'active' }];
+  const entries = [{ name: 'think-pdca-a3', path: '_workflows/think-pdca-a3.md', version: '0.1.0', status: 'active' }];
   assert.deepEqual(checkWorkflowEntryShape(entries), []);
 });
 

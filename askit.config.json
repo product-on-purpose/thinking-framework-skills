@@ -1,0 +1,13 @@
+{
+  "profile": "plain-plugin",
+  "rules": {
+    "U4": "error",
+    "G4": "error",
+    "S1": "error",
+    "S3": "error",
+    "S4": "error",
+    "S5": "error",
+    "S6": "error",
+    "S7": "error"
+  }
+}
