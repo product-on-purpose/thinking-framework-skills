@@ -1,6 +1,6 @@
 ---
 name: think-REPLACE-method
-description: REPLACE with one sentence. Lead with an action verb (Generates / Produces / Evaluates / Audits / Checks), name the artifact it produces, and include a "Use when ..." clause with concrete trigger words. Third person. Do NOT use first person ("you can", "you should", "we "). Keep under 1024 characters. This text is the activation trigger and is scored by the toolkit (U5).
+description: REPLACE with one sentence. Lead with an action verb (Generates / Produces / Evaluates / Audits / Checks), name the artifact it produces, and include a "Use when ..." clause with concrete trigger words. Third person. Do NOT use first person ("you can", "you should", "we "). Keep under 1024 characters. This text is the activation trigger. No gate scores it, but the site build and npm test fail for a shipped framework skill that has no "Use when" (or "Use only when") clause.
 license: Apache-2.0
 metadata:
   id: thinking-framework-skills.REPLACE-method

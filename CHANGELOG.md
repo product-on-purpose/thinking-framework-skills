@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Fixed
+
+- **Two notes for contributors no longer name rules that do not run.** The skill template said that the toolkit scores a description. No gate does since v0.27.2, and the template now names the check that does apply. Twenty-five skill README files said that a toolkit rule checks `eval/cases.md`. That was never so: gate layer 2, `scripts/eval-cases.mjs`, checks it.
+
 ## [0.27.2] - 2026-12-25
 
 **The plugin no longer declares a quality tier, and CI still checks it (#312).** agent-skills-toolkit, which checks this plugin's structure, is retiring its Bronze, Silver and Gold tiers. The plugin now names the rules it keeps instead of a level. Every skill behaves as before, no evidence grade changes, and the registry stays at 166 evaluated methods. No eval ran.
